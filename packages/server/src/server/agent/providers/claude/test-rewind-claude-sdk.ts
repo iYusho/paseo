@@ -6,6 +6,7 @@ export class FakeClaudeSdk implements ClaudeRewindSdk {
 
   private nextSessionId = "forked-session-1";
   forkError: Error | null = null;
+  fileRewindError: Error | null = null;
 
   setNextSessionId(sessionId: string): void {
     this.nextSessionId = sessionId;
@@ -31,6 +32,7 @@ export class FakeClaudeSdk implements ClaudeRewindSdk {
     return {
       rewindFiles: async (userMessageId: string) => {
         this.recordedFileRewinds.push({ userMessageId });
+        if (this.fileRewindError) throw this.fileRewindError;
         return { canRewind: true };
       },
     };

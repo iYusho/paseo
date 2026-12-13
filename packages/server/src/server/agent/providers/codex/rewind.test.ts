@@ -3,6 +3,8 @@ import { describe, expect, test } from "vitest";
 import type {
   CodexThreadForkParams,
   CodexThreadForkResponse,
+  CodexThreadRevertParams,
+  CodexThreadRevertResponse,
   CodexThreadRollbackParams,
   CodexThreadRollbackResponse,
 } from "./app-server-transport.js";
@@ -15,7 +17,20 @@ import {
 
 class FakeCodex implements CodexRewindClient {
   readonly recordedForks: CodexThreadForkParams[] = [];
+  readonly recordedReverts: CodexThreadRevertParams[] = [];
   readonly recordedRollbacks: CodexThreadRollbackParams[] = [];
+
+  async revertThread(params: CodexThreadRevertParams): Promise<CodexThreadRevertResponse> {
+    this.recordedReverts.push(params);
+    return {
+      thread: {
+        id: params.threadId,
+        sessionId: "source-session",
+        forkedFromId: null,
+        turns: [],
+      },
+    };
+  }
 
   async forkThread(params: CodexThreadForkParams): Promise<CodexThreadForkResponse> {
     this.recordedForks.push(params);
@@ -152,17 +167,13 @@ describe("Codex Rewind", () => {
     expect(reboundThreadId).toBe("forked-thread");
   });
 
-  test("rewinds a paginated conversation with one bounded fork and no rollback", async () => {
+  test("rewinds a paginated conversation by reverting the thread in place", async () => {
     class PaginatedCodex extends FakeCodex {
       override request(method: string): Promise<unknown> {
         if (method === "thread/read") {
           return Promise.resolve({ thread: { id: "source-thread", historyMode: "paginated" } });
         }
         throw new Error(`Unexpected request: ${method}`);
-      }
-
-      override rollbackThread(): Promise<CodexThreadRollbackResponse> {
-        throw new Error("paginated threads do not support thread/rollback");
       }
     }
 
@@ -193,19 +204,13 @@ describe("Codex Rewind", () => {
       },
     });
 
-    expect(codex.recordedForks).toEqual([
-      {
-        threadId: "source-thread",
-        beforeTurnId: "turn-first",
-        cwd: "/workspace/project",
-        model: "gpt-5.4-mini",
-        serviceTier: null,
-        excludeTurns: true,
-        persistExtendedHistory: true,
-      },
+    expect(codex.recordedReverts).toEqual([
+      { threadId: "source-thread", beforeTurnId: "turn-first" },
     ]);
+    expect(codex.recordedForks).toEqual([]);
     expect(codex.recordedRollbacks).toEqual([]);
-    expect(reboundThreadId).toBe("forked-thread");
+    // The revert truncates in place, so the session keeps its original thread id.
+    expect(reboundThreadId).toBe("source-thread");
   });
 
   test("does not fork a paginated thread when the target turn id is unavailable", async () => {
@@ -238,6 +243,7 @@ describe("Codex Rewind", () => {
       }),
     ).rejects.toThrow("Codex could not find the turn containing user message codex-first");
 
+    expect(codex.recordedReverts).toEqual([]);
     expect(codex.recordedForks).toEqual([]);
     expect(codex.recordedRollbacks).toEqual([]);
     expect(reboundThreadId).toBeNull();

@@ -101,9 +101,8 @@ import {
 } from "./query.js";
 import {
   findSteeredMessageParent,
-  realClaudeRewindSdk,
-  revertClaudeConversation,
   revertClaudeFiles,
+  truncateClaudeConversationAndFilesAt,
   type ClaudeRewindSdk,
 } from "./rewind.js";
 import { normalizeProviderReplayTimestamp } from "../../provider-history-timestamps.js";
@@ -1809,7 +1808,6 @@ export class ClaudeAgentClient implements AgentClient {
   ) => Promise<string | null>;
   private version: Promise<string | undefined> | undefined;
   private readonly lookupLatestRelease: LatestReleaseLookup;
-  private readonly rewindSdk: ClaudeRewindSdk;
   private readonly scheduleImportDescriptors = createImportDescriptorScheduler(
     (candidate: ClaudeSessionCandidate, signal) => this.readImportDescriptor(candidate, signal),
   );
@@ -1840,7 +1838,6 @@ export class ClaudeAgentClient implements AgentClient {
           ...input,
           configDir: claudeConfigDir(this.buildProviderEnv()),
         }));
-    this.rewindSdk = options.rewindSdk ?? realClaudeRewindSdk;
   }
 
   resolveConfiguredModel(model: AgentModelDefinition): AgentModelDefinition {
@@ -1865,7 +1862,6 @@ export class ClaudeAgentClient implements AgentClient {
       resolveBinary: this.resolveBinary,
       independentUltracode: await this.supportsIndependentUltracode(),
       checkMcpServersLaunchVersion: (launch) => this.checkMcpServersLaunchVersion(launch),
-      rewindSdk: this.rewindSdk,
     });
   }
 
@@ -1897,7 +1893,6 @@ export class ClaudeAgentClient implements AgentClient {
       resolveBinary: this.resolveBinary,
       independentUltracode: await this.supportsIndependentUltracode(),
       checkMcpServersLaunchVersion: (launch) => this.checkMcpServersLaunchVersion(launch),
-      rewindSdk: this.rewindSdk,
     });
     try {
       await session.ensureHistoryReady();
@@ -2635,6 +2630,12 @@ class ClaudeAgentSession implements AgentSession {
   /** Human steers whose text has not reached Claude yet and therefore supersede blocking cards. */
   private readonly permissionClearingSteerUuids = new Set<string>();
   private claudeSessionId: string | null;
+  /**
+   * The transcript entry the next query must truncate at (SDK `resumeSessionAt`), set by a
+   * conversation rewind and cleared once the truncating launch starts. The CLI drops every
+   * entry after it, so the rewind keeps the session id.
+   */
+  private truncatedResumeSessionAt: string | null = null;
   private persistence: AgentPersistenceHandle | null;
   private currentMode: PermissionMode;
   private planResumeMode: PermissionMode | null = null;
@@ -2736,7 +2737,6 @@ class ClaudeAgentSession implements AgentSession {
   private userMessageIds: string[] = [];
   private readonly emittedUserMessageIds = new Set<string>();
   private readonly rewindTurnAnchors: ClaudeRewindTurnAnchor[] = [];
-  private readonly rewindSdk: ClaudeRewindSdk;
   private pendingFreshSessionId: string | null = null;
   private recentStderr = "";
   private closed = false;
@@ -2757,7 +2757,6 @@ class ClaudeAgentSession implements AgentSession {
     this.resolveBinary = options.resolveBinary;
     this.independentUltracode = options.independentUltracode;
     this.checkMcpServersLaunchVersion = options.checkMcpServersLaunchVersion;
-    this.rewindSdk = options.rewindSdk ?? realClaudeRewindSdk;
     this.contextUsage = new ClaudeContextUsageState(
       getClaudeContextWindowMaxTokens(this.config.model),
     );
@@ -3616,31 +3615,99 @@ class ClaudeAgentSession implements AgentSession {
       this.startFreshConversationSession();
       return { kind: "after", retainedMessageId: null };
     }
-    // A fork leaves the original session as it was; the rewind happened once this session
-    // continues the fork instead.
-    const currentSessionId = this.claudeSessionId;
+    // The rewind truncates the conversation in place: the session keeps its id, so the rewind
+    // target stays addressable and everything keyed on the session id (usage attribution,
+    // prompt-cache affinity) survives. The next query resumes the same session with
+    // resumeSessionAt, which makes the CLI drop every entry after the fork point. The discarded
+    // entries stay in the transcript file.
     let failure: unknown = null;
     try {
-      await revertClaudeConversation({
-        sdk: this.rewindSdk,
-        sessionId: currentSessionId,
-        transcriptPath: currentSessionId ? await this.resolveHistoryPath(currentSessionId) : null,
+      const q = await this.ensureQuery();
+      const truncated = await truncateClaudeConversationAndFilesAt({
+        query: q,
         messageId: target.messageId,
         resolveMessageId: (messageId) => this.resolveClaudeMessageId(messageId),
-        setSessionId: (sessionId) => this.rebindConversationSession(sessionId),
       });
+      this.truncatedResumeSessionAt = truncated.messageId;
+      this.queryRestartNeeded = true;
     } catch (error) {
       failure = error;
     }
-    if (this.claudeSessionId === currentSessionId) {
-      throw RewindNotAppliedError.from(
-        failure ?? new Error("Claude did not switch to the rewound session"),
-      );
-    }
     if (failure) {
-      this.logger.warn({ err: failure }, "Claude rewound the conversation but failed afterwards");
+      throw RewindNotAppliedError.from(failure);
     }
+    // Snapshot the cutoff before the truncated launch consumes it; the history reload filters
+    // with the same point.
+    const cutoff = this.truncatedResumeSessionAt;
+    const reload = this.reloadTruncatedHistory(cutoff);
+    try {
+      await this.retireQuery();
+    } catch (error) {
+      this.logger.warn(
+        { err: error, sessionId: this.claudeSessionId },
+        "Failed to retire the Claude query after rewind",
+      );
+      throw error;
+    }
+    await reload;
     return target.cut;
+  }
+
+  /**
+   * Reload the persisted history after a conversation rewind, keeping only the entries up to and
+   * including the truncation point. The session id is unchanged, so no session-changed notice is
+   * emitted; readers waiting on history get the truncated timeline.
+   */
+  /**
+   * Drop persisted timeline entries after the truncation point recorded by a rewind, so the
+   * replayed timeline shows only the retained turns. The transcript file keeps every entry;
+   * only this session's replay is truncated, mirroring what the CLI does at resume time.
+   */
+  private filterPersistedHistoryToTruncation(cutoff: string | null): void {
+    if (!cutoff) return;
+    // Entry uuids are not monotonic, so find the cutoff entry and cut there instead of
+    // comparing message ids. Entries without an id (tool calls, notifications) stay with the
+    // turn they belong to; the cut lands after the cutoff entry itself.
+    const cutIndex = this.persistedHistory.findIndex((entry) => {
+      const item = entry.item as { messageId?: string };
+      return item.messageId === cutoff;
+    });
+    if (cutIndex < 0) return;
+    const kept = this.persistedHistory.slice(0, cutIndex + 1);
+    this.persistedHistory = kept;
+    this.historyPending = kept.length > 0;
+  }
+
+  private async reloadTruncatedHistory(cutoff: string | null): Promise<void> {
+    const sessionId = this.claudeSessionId;
+    if (!sessionId) return;
+    const previousReady = this.ensureHistoryReady();
+    const reload = (async () => {
+      await previousReady;
+      if (this.closed) return;
+      this.persistedHistory = [];
+      this.persistedProviderSubagentEvents = [];
+      this.historyPending = false;
+      this.userMessageIds = [];
+      this.emittedUserMessageIds.clear();
+      this.rewindTurnAnchors.length = 0;
+      this.taskState.reset();
+      this.historySessionId = sessionId;
+      await this.loadPersistedHistory(sessionId);
+      this.filterPersistedHistoryToTruncation(cutoff);
+    })();
+    const tracked = reload.catch((error) => {
+      this.logger.warn({ err: error, sessionId }, "Failed to reload truncated Claude history");
+      if (this.historySessionId === sessionId) {
+        if (this.historyReady === tracked) {
+          this.historyReady = null;
+        }
+        throw error;
+      }
+    });
+    tracked.catch(() => {});
+    this.historyReady = tracked;
+    return reload;
   }
 
   async revertFiles(input: { messageId: string }): Promise<void> {
@@ -3821,59 +3888,6 @@ class ClaudeAgentSession implements AgentSession {
     }
 
     return candidates;
-  }
-
-  private rebindConversationSession(sessionId: string): Promise<void> {
-    const previousReady = this.ensureHistoryReady();
-    const rebind = (async () => {
-      await previousReady;
-      await this.retireQuery();
-      if (this.closed) return;
-      const oldSessionId = this.claudeSessionId;
-      this.claudeSessionId = sessionId;
-      this.pendingFreshSessionId = null;
-      this.persistence = null;
-      this.cachedRuntimeInfo = null;
-      this.queryRestartNeeded = true;
-      this.persistedHistory = [];
-      this.persistedProviderSubagentEvents = [];
-      this.historyPending = false;
-      this.userMessageIds = [];
-      this.emittedUserMessageIds.clear();
-      this.rewindTurnAnchors.length = 0;
-      this.taskState.reset();
-      this.historySessionId = sessionId;
-      await this.loadPersistedHistory(sessionId);
-      if (this.closed) return;
-      if (oldSessionId && oldSessionId !== sessionId) {
-        this.dispatchEvents([
-          {
-            type: "timeline",
-            provider: "claude",
-            item: this.createClaudeSessionChangedNotice(oldSessionId, sessionId),
-          },
-          {
-            type: "thread_started",
-            provider: "claude",
-            sessionId,
-          },
-        ]);
-      }
-    })();
-    const tracked = rebind.catch((error) => {
-      this.logger.warn({ err: error, sessionId }, "Failed to rebind Claude session");
-      if (this.historySessionId === sessionId) {
-        if (this.historyReady === tracked) {
-          this.historyReady = null;
-        }
-        throw error;
-      }
-    });
-    // Avoid an unhandled rejection if no reader is awaiting `historyReady`, while still
-    // propagating the read error to any reader already waiting on the rebound history.
-    tracked.catch(() => {});
-    this.historyReady = tracked;
-    return rebind;
   }
 
   private startFreshConversationSession(): void {
@@ -4303,11 +4317,18 @@ class ClaudeAgentSession implements AgentSession {
     } else if (this.claudeSessionId) {
       sessionBinding.resume = this.claudeSessionId;
     }
+    // A conversation rewind truncates at the recorded entry instead of forking to a new session.
+    // Consume it here so only this launch truncates; later launches resume the whole session.
+    const resumeSessionAt = this.truncatedResumeSessionAt;
+    this.truncatedResumeSessionAt = null;
+    // The history reload filters with the same cutoff; snapshot it before buildOptions consumes it.
+    this.truncatedResumeSessionAt = resumeSessionAt;
 
     const base: ClaudeOptions = {
       cwd: this.config.cwd,
       includePartialMessages: true,
       permissionMode,
+      ...(resumeSessionAt ? { resumeSessionAt } : {}),
       // Dynamic mode switching can recreate the underlying Claude query. Keep the
       // bypass launch capability available so later setPermissionMode("bypassPermissions")
       // calls do not fail after a model/thinking/rewind-driven restart.

@@ -77,6 +77,9 @@ describe("ClaudeAgentSession persisted history load", () => {
         async supportedCommands() {
           return [];
         },
+        async rewindFiles() {
+          return { canRewind: true };
+        },
         [Symbol.asyncIterator]() {
           return this;
         },
@@ -317,15 +320,6 @@ describe("ClaudeAgentSession persisted history load", () => {
     ];
     mkdirSync(path.dirname(transcriptPath()), { recursive: true });
     writeFileSync(transcriptPath(), entries.map((entry) => JSON.stringify(entry)).join("\n"));
-    const forkId = "rebound-history";
-    const forkFile = path.join(path.dirname(transcriptPath()), `${forkId}.jsonl`);
-    writeFileSync(
-      forkFile,
-      entries
-        .slice(0, 2)
-        .map((entry) => JSON.stringify(entry))
-        .join("\n"),
-    );
     const forks: unknown[] = [];
     const late = {
       type: "assistant",
@@ -371,6 +365,9 @@ describe("ClaudeAgentSession persisted history load", () => {
         async supportedCommands() {
           return [];
         },
+        async rewindFiles() {
+          return { canRewind: true };
+        },
         [Symbol.asyncIterator]() {
           return this;
         },
@@ -379,7 +376,7 @@ describe("ClaudeAgentSession persisted history load", () => {
     const session = await resume(queryFactory, {
       async forkSession(sessionId, options) {
         forks.push({ sessionId, ...options });
-        return { sessionId: forkId };
+        return { sessionId: "rebound-history" };
       },
     });
     try {
@@ -408,24 +405,13 @@ describe("ClaudeAgentSession persisted history load", () => {
       await rewind;
       subscription();
       expect(retired).toBe(true);
+      // The rewind truncates in place: no session-changed notice, the session keeps its id.
       expect(
         emitted.filter(
           (event) => event.type === "timeline" && event.item.type === "assistant_message",
         ),
-      ).toEqual([
-        {
-          type: "timeline",
-          provider: "claude",
-          item: {
-            type: "assistant_message",
-            text: `Claude switched to a new session: ${SESSION_ID} -> ${forkId}`,
-          },
-        },
-      ]);
-      expect(forks).toEqual([
-        { sessionId: SESSION_ID, upToMessageId: "a1", transcriptPath: transcriptPath() },
-      ]);
-      expect(session.id).toBe(forkId);
+      ).toEqual([]);
+      expect(session.id).toBe(SESSION_ID);
       const [history, secondRead] = await Promise.all([reading, readingAgain]);
       expect(history).toEqual(original.slice(0, 2));
       expect(secondRead).toEqual([]);
@@ -496,8 +482,8 @@ describe("ClaudeAgentSession persisted history load", () => {
       expect(records).toContainEqual(
         expect.objectContaining({
           level: pino.levels.values.warn,
-          msg: "Failed to rebind Claude session",
-          sessionId: "failed-rebind",
+          msg: "Failed to retire the Claude query after rewind",
+          sessionId: SESSION_ID,
           err: expect.objectContaining({ message: "retirement failed" }),
         }),
       );
@@ -562,6 +548,9 @@ describe("ClaudeAgentSession persisted history load", () => {
         },
         async supportedCommands() {
           return [];
+        },
+        async rewindFiles() {
+          return { canRewind: true };
         },
         [Symbol.asyncIterator]() {
           return this;
@@ -912,10 +901,8 @@ describe("ClaudeAgentSession persisted history load", () => {
     mkdirSync(path.dirname(transcriptPath()), { recursive: true });
     writeFileSync(transcriptPath(), entries.map((entry) => JSON.stringify(entry)).join("\n"));
 
-    const forkId = "retryable-fork";
-    const forkFile = path.join(path.dirname(transcriptPath()), `${forkId}.jsonl`);
-    // Make the forked transcript unreadable on the initial rebind read.
-    mkdirSync(forkFile, { recursive: true });
+    // The rewind truncates in place, so the reload reads the session's own transcript. Make it
+    // unreadable (a directory) right before the rewind so the reload hits EISDIR.
 
     let releaseRetirement!: () => void;
     const retirementGate = new Promise<void>((resolve) => {
@@ -953,6 +940,9 @@ describe("ClaudeAgentSession persisted history load", () => {
         async supportedCommands() {
           return [];
         },
+        async rewindFiles() {
+          return { canRewind: true };
+        },
         [Symbol.asyncIterator]() {
           return this;
         },
@@ -968,21 +958,25 @@ describe("ClaudeAgentSession persisted history load", () => {
       await Array.fromAsync(session.streamHistory());
       await collectSessionTurnEvents(session, "before rewind");
 
+      // Swap the transcript for a directory so the reload's read fails with EISDIR.
+      rmSync(transcriptPath(), { force: true });
+      mkdirSync(transcriptPath(), { recursive: true });
+
       const rewind = session.revertConversation!({ messageId: "u2" });
       await retiring;
-      // Attach a reader while rebind is in flight; it must receive the EISDIR error, not [].
+      // Attach a reader while the reload is in flight; it must receive the EISDIR error, not [].
       const waitingRead = Array.fromAsync(session.streamHistory());
       releaseRetirement();
-      await rewind;
       await expect(waitingRead).rejects.toThrow(/EISDIR/);
+      await expect(rewind).rejects.toThrow(/EISDIR/);
 
       // A subsequent read while still unreadable also rejects (no empty latching).
       await expect(Array.fromAsync(session.streamHistory())).rejects.toThrow(/EISDIR/);
 
-      // Restoring the transcript lets a retry on the same session load full forked history.
-      rmSync(forkFile, { recursive: true, force: true });
+      // Restoring the transcript lets a retry on the same session load the truncated history.
+      rmSync(transcriptPath(), { recursive: true, force: true });
       writeFileSync(
-        forkFile,
+        transcriptPath(),
         entries
           .slice(0, 2)
           .map((entry) => JSON.stringify(entry))

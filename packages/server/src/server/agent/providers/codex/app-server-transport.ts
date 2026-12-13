@@ -154,6 +154,30 @@ export function parseCodexThreadForkResponse(response: unknown): CodexThreadFork
   return CodexThreadForkResponseSchema.parse(response);
 }
 
+export interface CodexThreadRevertParams {
+  threadId: string;
+  beforeTurnId: string;
+}
+
+const CodexThreadRevertResponseSchema = z
+  .object({
+    thread: z
+      .object({
+        id: z.string(),
+        sessionId: z.string().optional(),
+        forkedFromId: z.string().nullable().optional(),
+        turns: z.array(z.unknown()).optional(),
+      })
+      .passthrough(),
+  })
+  .passthrough();
+
+export type CodexThreadRevertResponse = z.infer<typeof CodexThreadRevertResponseSchema>;
+
+export function parseCodexThreadRevertResponse(response: unknown): CodexThreadRevertResponse {
+  return CodexThreadRevertResponseSchema.parse(response);
+}
+
 export interface CodexThreadRollbackParams {
   threadId: string;
   numTurns: number;
@@ -339,6 +363,10 @@ export class CodexAppServerClient {
 
   async forkThread(params: CodexThreadForkParams): Promise<CodexThreadForkResponse> {
     return parseCodexThreadForkResponse(await this.request("thread/fork", params));
+  }
+
+  async revertThread(params: CodexThreadRevertParams): Promise<CodexThreadRevertResponse> {
+    return parseCodexThreadRevertResponse(await this.request("thread/revert", params));
   }
 
   async rollbackThread(params: CodexThreadRollbackParams): Promise<CodexThreadRollbackResponse> {

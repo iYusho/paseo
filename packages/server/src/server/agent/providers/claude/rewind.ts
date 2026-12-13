@@ -75,8 +75,8 @@ function isSessionStoreEntry(value: unknown): value is SessionStoreEntry {
 /**
  * The entry a message steered into a running turn follows. Claude Code gives such a message no
  * entry of its own: it records a queued_command attachment, under the uuid Paseo minted for the
- * message, hung off the entry it was read after. Forking at that entry drops the message and
- * everything after it. Null when the transcript holds no such attachment.
+ * message, hung off the entry it was read after. Forking (or truncating) at that entry drops the
+ * message and everything after it. Null when the transcript holds no such attachment.
  */
 export async function findSteeredMessageParent(
   transcriptPath: string,
@@ -120,6 +120,20 @@ export async function findSteeredMessageParent(
   return null;
 }
 
+/**
+ * Truncate the conversation in place at the message just before the fork point, keeping the
+ * session id. The caller must arrange for the next query to resume with `resume: sessionId` and
+ * `resumeSessionAt: messageId`; the CLI then drops every entry after it. The old entries stay in
+ * the transcript file, so the discarded turns remain recoverable from disk.
+ */
+export async function truncateClaudeConversationAt(input: {
+  messageId: string;
+  resolveMessageId?: (messageId: string) => string | Promise<string>;
+}): Promise<{ messageId: string }> {
+  const messageId = (await input.resolveMessageId?.(input.messageId)) ?? input.messageId;
+  return { messageId };
+}
+
 export async function revertClaudeConversation(input: {
   sdk: ClaudeRewindSdk;
   sessionId: string | null;
@@ -131,9 +145,8 @@ export async function revertClaudeConversation(input: {
   if (!input.sessionId || !input.transcriptPath) {
     throw new Error("Claude session is not ready for rewind");
   }
-  const messageId = (await input.resolveMessageId?.(input.messageId)) ?? input.messageId;
   const fork = await input.sdk.forkSession(input.sessionId, {
-    upToMessageId: messageId,
+    upToMessageId: (await input.resolveMessageId?.(input.messageId)) ?? input.messageId,
     transcriptPath: input.transcriptPath,
   });
   await input.setSessionId(fork.sessionId);
@@ -166,4 +179,20 @@ export async function revertClaudeConversationAndFiles(input: {
     resolveMessageId: input.resolveMessageId,
   });
   await revertClaudeConversation(input);
+}
+
+export async function truncateClaudeConversationAndFilesAt(input: {
+  query: Query;
+  messageId: string;
+  resolveMessageId?: (messageId: string) => string | Promise<string>;
+}): Promise<{ messageId: string }> {
+  await revertClaudeFiles({
+    query: input.query,
+    messageId: input.messageId,
+    resolveMessageId: input.resolveMessageId,
+  });
+  return truncateClaudeConversationAt({
+    messageId: input.messageId,
+    resolveMessageId: input.resolveMessageId,
+  });
 }

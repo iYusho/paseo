@@ -1,11 +1,14 @@
 import type {
   CodexThreadForkParams,
   CodexThreadForkResponse,
+  CodexThreadRevertParams,
+  CodexThreadRevertResponse,
   CodexThreadRollbackParams,
   CodexThreadRollbackResponse,
 } from "./app-server-transport.js";
 import {
   parseCodexThreadForkResponse,
+  parseCodexThreadRevertResponse,
   parseCodexThreadRollbackResponse,
 } from "./app-server-transport.js";
 import { readCodexThreadHistoryMode } from "./thread-history.js";
@@ -13,6 +16,7 @@ import type { ConversationRewindCut } from "../../agent-sdk-types.js";
 
 export interface CodexRewindClient {
   forkThread?(params: CodexThreadForkParams): Promise<CodexThreadForkResponse>;
+  revertThread?(params: CodexThreadRevertParams): Promise<CodexThreadRevertResponse>;
   rollbackThread?(params: CodexThreadRollbackParams): Promise<CodexThreadRollbackResponse>;
   request(method: string, params?: unknown, timeoutMs?: number): Promise<unknown>;
 }
@@ -81,6 +85,16 @@ async function rollbackCodexThread(
   return parseCodexThreadRollbackResponse(await client.request("thread/rollback", params));
 }
 
+async function revertCodexThreadInPlace(
+  client: CodexRewindClient,
+  params: CodexThreadRevertParams,
+): Promise<CodexThreadRevertResponse> {
+  if (client.revertThread) {
+    return client.revertThread(params);
+  }
+  return parseCodexThreadRevertResponse(await client.request("thread/revert", params));
+}
+
 export async function revertCodexConversation(input: {
   client: CodexRewindClient;
   threadId: string | null;
@@ -124,10 +138,23 @@ export async function revertCodexConversation(input: {
     persistExtendedHistory: true,
   };
 
-  if (
-    !input.threadRollbackAvailable ||
-    (await readCodexThreadHistoryMode(input.client, input.threadId)) === "paginated"
-  ) {
+  const historyMode = await readCodexThreadHistoryMode(input.client, input.threadId);
+  if (historyMode === "paginated") {
+    if (!targetTurn.turnId) {
+      throw new Error(`Codex could not find the turn containing user message ${input.messageId}`);
+    }
+    // Paginated threads support thread/revert, which truncates in place: the thread keeps its id,
+    // so the session id (and any prompt-cache key derived from it) survives the rewind. The old
+    // turns are no longer visible through the thread, but the rollout keeps their bytes.
+    const reverted = await revertCodexThreadInPlace(input.client, {
+      threadId: input.threadId,
+      beforeTurnId: targetTurn.turnId,
+    });
+    await input.setThreadId(reverted.thread.id);
+    return rewindCut(messages, targetTurn.index, turnStart(messages, targetTurn.index));
+  }
+
+  if (!input.threadRollbackAvailable) {
     if (!targetTurn.turnId) {
       throw new Error(`Codex could not find the turn containing user message ${input.messageId}`);
     }

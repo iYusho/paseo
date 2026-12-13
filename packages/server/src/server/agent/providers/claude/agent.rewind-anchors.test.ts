@@ -104,7 +104,10 @@ interface Conversation {
   userMessageIds: string[];
 }
 
-function createConversation(outcomes: TurnOutcome[]): Conversation {
+function createConversation(
+  outcomes: TurnOutcome[],
+  rewindSdk?: FakeClaudeSdk,
+): Conversation {
   const userMessageIds: string[] = [];
   const queryFactory = vi.fn(({ prompt }: { prompt: AsyncIterable<unknown> }) => {
     const queued: Array<Record<string, unknown>> = [];
@@ -168,7 +171,10 @@ function createConversation(outcomes: TurnOutcome[]): Conversation {
       setModel: vi.fn(async () => undefined),
       supportedModels: vi.fn(async () => []),
       supportedCommands: vi.fn(async () => []),
-      rewindFiles: vi.fn(async () => ({ canRewind: true })),
+      rewindFiles: vi.fn(async () => {
+        if (rewindSdk?.fileRewindError) throw rewindSdk.fileRewindError;
+        return { canRewind: true };
+      }),
       [Symbol.asyncIterator]() {
         return this;
       },
@@ -181,17 +187,27 @@ async function createSession(
   conversation: Conversation,
   rewindSdk: FakeClaudeSdk,
 ): Promise<AgentSession> {
+  const launches: Array<Record<string, unknown>> = [];
   const client = new ClaudeAgentClient({
     logger: createTestLogger(),
-    queryFactory: conversation.queryFactory as never,
+    queryFactory: ((launch: { options: Record<string, unknown> }) => {
+      launches.push(launch.options);
+      return conversation.queryFactory(launch as never);
+    }) as never,
     resolveBinary: async () => "/test/claude/bin",
     rewindSdk,
   });
-  return client.createSession({
+  const session = await client.createSession({
     provider: "claude",
     cwd: process.cwd(),
     model: "claude-sonnet-4-6",
   });
+  return Object.assign(session, { launches });
+}
+
+/** The launch options recorded for the most recent query launch. */
+function lastLaunch(session: AgentSession & { launches: Array<Record<string, unknown>> }) {
+  return session.launches.at(-1) ?? {};
 }
 
 async function runTurns(session: AgentSession, count: number): Promise<void> {
@@ -216,12 +232,18 @@ describe("Claude rewind across a turn that produced no response", () => {
     try {
       await runTurns(session, 3);
       cut = await session.revertConversation?.({ messageId: conversation.userMessageIds[2] });
+      // The rewind truncates in place; the next launch resumes the same session at the
+      // last entry of the turn that produced a response.
+      await session.listCommands();
     } finally {
       await session.close();
     }
 
-    expect(rewindSdk.recordedForks).toEqual([{ upToMessageId: "assistant-1" }]);
-    // The unanswered turn goes with the target, so the fork keeps only the first prompt.
+    expect(lastLaunch(session)).toMatchObject({
+      resume: SESSION_ID,
+      resumeSessionAt: "assistant-1",
+    });
+    // The unanswered turn goes with the target, so the truncation keeps only the first prompt.
     expect(cut).toEqual({ kind: "after", retainedMessageId: conversation.userMessageIds[0] });
   });
 
@@ -234,6 +256,7 @@ describe("Claude rewind across a turn that produced no response", () => {
     try {
       await runTurns(session, 2);
       cut = await session.revertConversation?.({ messageId: conversation.userMessageIds[1] });
+      await session.listCommands();
     } finally {
       await session.close();
     }
@@ -254,23 +277,30 @@ describe("Claude rewind across a turn that produced no response", () => {
     try {
       await runTurns(session, 2);
       cut = await session.revertConversation?.({ messageId: conversation.userMessageIds[1] });
+      await session.listCommands();
     } finally {
       await session.close();
     }
 
-    expect(rewindSdk.recordedForks).toEqual([{ upToMessageId: "assistant-1" }]);
+    expect(lastLaunch(session)).toMatchObject({
+      resume: SESSION_ID,
+      resumeSessionAt: "assistant-1",
+    });
     expect(cut).toEqual({ kind: "at_target" });
   });
 });
 
 describe("Claude rewind outcome", () => {
-  test("a failed fork leaves the session on its conversation and reports nothing applied", async () => {
-    const conversation = createConversation([
-      { assistantMessageId: "assistant-1" },
-      { assistantMessageId: "assistant-2" },
-    ]);
+  test("a failed file rewind leaves the session on its conversation and reports nothing applied", async () => {
     const rewindSdk = new FakeClaudeSdk();
-    rewindSdk.forkError = new Error("transcript is locked");
+    rewindSdk.fileRewindError = new Error("transcript is locked");
+    const conversation = createConversation(
+      [
+        { assistantMessageId: "assistant-1" },
+        { assistantMessageId: "assistant-2" },
+      ],
+      rewindSdk,
+    );
     const session = await createSession(conversation, rewindSdk);
 
     try {
@@ -311,11 +341,15 @@ describe("Claude rewind after a turn whose last assistant message came from a su
     try {
       await runTurns(session, 2);
       await session.revertConversation?.({ messageId: conversation.userMessageIds[1] });
+      await session.listCommands();
     } finally {
       await session.close();
     }
 
-    expect(rewindSdk.recordedForks).toEqual([{ upToMessageId: "assistant-1" }]);
+    expect(lastLaunch(session)).toMatchObject({
+      resume: SESSION_ID,
+      resumeSessionAt: "assistant-1",
+    });
   });
 });
 
@@ -351,6 +385,7 @@ describe("Claude rewind to a message steered into a running turn", () => {
       );
 
       await session.revertConversation?.({ messageId: "steered-message-1" });
+      await session.listCommands();
     } finally {
       await session.close();
       if (previousConfigDir === undefined) {
@@ -361,6 +396,9 @@ describe("Claude rewind to a message steered into a running turn", () => {
       rmSync(configDir, { recursive: true, force: true });
     }
 
-    expect(rewindSdk.recordedForks).toEqual([{ upToMessageId: "tool-result-1" }]);
+    expect(lastLaunch(session)).toMatchObject({
+      resume: SESSION_ID,
+      resumeSessionAt: "tool-result-1",
+    });
   });
 });
