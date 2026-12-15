@@ -2,8 +2,12 @@ name: Fork Sync
 
 # Merges upstream/getpaseo/paseo main into the fork daily. On conflict it opens
 # (or updates) an issue with the conflicting files instead of failing silently.
-# A successful merge pushes main, which triggers the normal release workflows
-# (v* tags publish npm + desktop releases from this repo).
+#
+# After a successful merge it checks whether upstream shipped a new stable tag
+# (vX.Y.Z). If the merged tree's version is newer than the newest release tag
+# on this fork, it cuts a release/vX.Y.Z branch and pushes the vX.Y.Z tag,
+# which triggers NPM Release, Desktop Release, Docker, and the rest from this
+# repo — fully automatic stable releases.
 
 on:
   schedule:
@@ -33,8 +37,10 @@ jobs:
           git config user.email "fork-bot@users.noreply.github.com"
           git remote add upstream https://github.com/getpaseo/paseo.git
 
-      - name: Fetch upstream
-        run: git fetch upstream --no-tags
+      - name: Fetch upstream (branches and tags)
+        run: |
+          git fetch upstream --tags
+          git fetch origin --tags
 
       - name: Merge upstream/main
         id: merge
@@ -42,19 +48,14 @@ jobs:
           if git merge-base --is-ancestor upstream/main HEAD; then
             echo "already up to date"
             echo "state=uptodate" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if git merge upstream/main --no-edit; then
+          elif git merge upstream/main --no-edit; then
             echo "state=merged" >> "$GITHUB_OUTPUT"
+            git push origin main
           else
             echo "state=conflict" >> "$GITHUB_OUTPUT"
             git diff --name-only --diff-filter=U > /tmp/conflicts.txt
             echo "conflicts:"; cat /tmp/conflicts.txt
           fi
-
-      - name: Push merge
-        if: steps.merge.outputs.state == 'merged'
-        run: git push origin main
 
       - name: Open or update conflict issue
         if: steps.merge.outputs.state == 'conflict'
@@ -62,10 +63,38 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           title="Fork sync conflict — upstream/main did not merge cleanly"
-          body=$(printf 'The daily fork sync hit a merge conflict.\n\nConflicting files:\n```\n%s\n```\n\nResolve locally:\n```\ngit fetch upstream\ngit merge upstream/main\n# fix, then\ngit push origin main\n```\n' "$(cat /tmp/conflicts.txt)")
+          body=$(printf 'The daily fork sync hit a merge conflict.\n\nConflicting files:\n```\n%s\n```\n\nResolve locally:\n```\ngit fetch upstream --tags\ngit merge upstream/main\n# fix, then\ngit push origin main\n```\n' "$(cat /tmp/conflicts.txt)")
           existing=$(gh issue list --search "in:title $title" --state open --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body "Conflict persists at $(git rev-parse --short HEAD). Files:\n$(cat /tmp/conflicts.txt)"
           else
             gh issue create --title "$title" --body "$body"
           fi
+
+      - name: Cut a stable release when upstream shipped a new version
+        if: steps.merge.outputs.state == 'merged' || steps.merge.outputs.state == 'uptodate'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          # Newest stable v* tag already on this fork (skip pre-releases like v0.9.1-beta.2).
+          newest=$(git tag --list 'v[0-9]*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
+          newest_version=${newest#v}
+          echo "merged version=$version, newest release tag=${newest:-none}"
+          # Release only when the merged tree's version is strictly newer than the newest tag.
+          # sort -V puts the smaller version first; equal means nothing to release.
+          if [ -n "$newest" ]; then
+            smaller=$(printf '%s\n%s\n' "$newest_version" "$version" | sort -V | head -1)
+            if [ "$smaller" != "$version" ]; then
+              echo "version $version is not newer than $newest_version; skipping release"
+              exit 0
+            fi
+          fi
+          # Release branches are the upstream convention: cut release/vX.Y.Z, push the tag.
+          branch="release/v$version"
+          git checkout -b "$branch"
+          git push origin "$branch"
+          git tag "v$version"
+          git push origin "v$version"
+          echo "released v$version from $branch"
