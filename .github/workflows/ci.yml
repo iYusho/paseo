@@ -309,7 +309,7 @@ jobs:
         name: Install dependencies
         run: >-
           node scripts/npm-retry.mjs ci --include-workspace-root
-          --workspace=@iYusho/server --workspace=@iYusho/cli --workspace=@getpaseo/builtin-plugins
+          --workspace=@iYusho/server --workspace=@iYusho/paseo-cli --workspace=@getpaseo/builtin-plugins
 
       - &server_agent_clis
         name: Install agent CLIs for provider tests
@@ -603,7 +603,7 @@ jobs:
       - name: Build server and static web export
         run: |
           npx concurrently --kill-others-on-fail --names server,web \
-            "npm run build --workspace=@iYusho/server && npm run build --workspace=@iYusho/cli" \
+            "npm run build --workspace=@iYusho/server && npm run build --workspace=@iYusho/paseo-cli" \
             "cd packages/app && PASEO_WEB_PROFILING=1 npx expo export --platform web"
 
       - name: Package E2E build outputs
@@ -800,7 +800,7 @@ jobs:
 
       # The local runner builds its dependencies and shards its own E2E files.
       - name: Run CLI E2E tests
-        run: npm run test:local --workspace=@iYusho/cli
+        run: npm run test:local --workspace=@iYusho/paseo-cli
         env:
           NODE_COMPILE_CACHE: ${{ runner.temp }}/node-compile-cache
 
@@ -808,7 +808,7 @@ jobs:
       # (shorter than shard 2/3's E2E load), after its runner has built the server stack.
       - name: Run CLI source tests
         if: ${{ env.PASEO_CLI_TEST_SHARD == '1' }}
-        run: npm run test:unit --workspace=@iYusho/cli
+        run: npm run test:unit --workspace=@iYusho/paseo-cli
 
       # The dependency watchers write build outputs, so run them after the parallel CLI tests.
       - name: Run dev watch shutdown regression

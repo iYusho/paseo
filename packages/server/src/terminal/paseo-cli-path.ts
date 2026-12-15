@@ -6,7 +6,7 @@ import { dirname, join, resolve as resolvePath } from "node:path";
 // apart from terminal.ts so the daemon can resolve it without loading node-pty.
 
 const require = createRequire(import.meta.url);
-const PASEO_CLI_BIN_ENTRY = "@iYusho/cli/bin/paseo";
+const PASEO_CLI_BIN_ENTRY = "@iYusho/paseo-cli/bin/paseo";
 
 export function resolveExternalProcessPath(filePath: string): string {
   return filePath.replace(/\.asar(?=[/\\]|$)/, ".asar.unpacked");

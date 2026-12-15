@@ -15,5 +15,5 @@ export function resolveCliVersion(): string {
   if (typeof packageJson.version === "string" && packageJson.version.trim().length > 0) {
     return packageJson.version.trim();
   }
-  throw new Error("Unable to resolve @iYusho/cli version from package.json.");
+  throw new Error("Unable to resolve @iYusho/paseo-cli version from package.json.");
 }

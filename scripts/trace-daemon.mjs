@@ -158,14 +158,14 @@ async function main() {
   // manifests and workspace symlinks used by Node's resolution.
   const runtimeDependencies = new Map([
     ["packages/cli/dist/index.js", ["@iYusho/server"]],
-    [terminalModule, ["@iYusho/cli/bin/paseo", "node-pty/package.json"]],
+    [terminalModule, ["@iYusho/paseo-cli/bin/paseo", "node-pty/package.json"]],
     [sherpaModule, ["sherpa-onnx-node"]],
     [sherpaEnvModule, [`${sherpaPlatformPackageName()}/package.json`]],
     ...(traceDesktop
       ? [
           ["packages/desktop/dist/daemon/runtime-paths.js", ["@iYusho/server"]],
-          ["packages/desktop/dist/daemon/cli/entrypoints.js", ["@iYusho/cli/dist/run.js"]],
-          ["packages/desktop/dist/integrations/cli-install/paths.js", ["@iYusho/cli/bin/paseo"]],
+          ["packages/desktop/dist/daemon/cli/entrypoints.js", ["@iYusho/paseo-cli/dist/run.js"]],
+          ["packages/desktop/dist/integrations/cli-install/paths.js", ["@iYusho/paseo-cli/bin/paseo"]],
         ]
       : []),
   ]);

@@ -168,7 +168,7 @@ describe("desktop packaging", () => {
     };
     const deps = pkg.dependencies ?? {};
 
-    for (const required of ["@iYusho/cli", "@iYusho/server"]) {
+    for (const required of ["@iYusho/paseo-cli", "@iYusho/server"]) {
       expect(deps[required], `${required} must be declared in dependencies`).toBe("*");
     }
   });
@@ -187,7 +187,7 @@ describe("desktop packaging", () => {
       expect(result.stdout).toContain(`plugin-helper env=1/production cli=${bundle.shimPath}`);
       expect(result.stdout).toContain("node-entrypoint-runner.js");
       expect(result.stdout).toContain("node-script");
-      expect(result.stdout).toContain("@iYusho/cli/dist/index.js");
+      expect(result.stdout).toContain("@iYusho/paseo-cli/dist/index.js");
       expect(result.stdout).toContain("--version");
       expect(result.stdout).not.toContain("main-executable");
       expect(result.stdout).not.toContain("generic-helper-executable");

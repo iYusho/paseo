@@ -16,7 +16,7 @@ export const PUBLISH_WORKSPACES = [
   "@iYusho/client",
   "@iYusho/plugin",
   "@iYusho/server",
-  "@iYusho/cli",
+  "@iYusho/paseo-cli",
 ];
 
 const PUBLISH_ATTEMPTS = 4;
@@ -344,7 +344,7 @@ async function publishCanary(options, version, { dryRun, otp }, deps) {
 
 /**
  * Nightlies publish every workspace under the `nightly` dist-tag only, so
- * `npm install -g @iYusho/cli` keeps resolving Stable.
+ * `npm install -g @iYusho/paseo-cli` keeps resolving Stable.
  */
 async function publishNightly(version, { dryRun, otp, tag, beta }, deps) {
   if (beta || tag) {

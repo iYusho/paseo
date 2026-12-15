@@ -1412,7 +1412,7 @@ function ServerInstallButton() {
       trigger={trigger}
       title={t("landing.getStarted.serverInstallTitle")}
       description={t("landing.getStarted.serverInstallDescription")}
-      command="npm install -g @iYusho/cli && paseo"
+      command="npm install -g @iYusho/paseo-cli && paseo"
       footnote={footnote}
     />
   );

@@ -18,6 +18,6 @@ export function getBundledCliShimPath(): string {
     platform: process.platform,
     isPackaged: app.isPackaged,
     executablePath: app.getPath("exe"),
-    resolveWorkspaceCli: () => createRequire(__filename).resolve("@iYusho/cli/bin/paseo"),
+    resolveWorkspaceCli: () => createRequire(__filename).resolve("@iYusho/paseo-cli/bin/paseo"),
   });
 }

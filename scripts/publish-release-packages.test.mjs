@@ -100,7 +100,7 @@ test("skips already-published packages cleanly so partial failures can be rerun"
     "@iYusho/client",
     "@iYusho/plugin",
     "@iYusho/server",
-    "@iYusho/cli",
+    "@iYusho/paseo-cli",
   ]);
 });
 
@@ -472,7 +472,7 @@ test("canary rejects unsafe suffixes and non-leaf targets", async () => {
       publishReleasePackages({
         version: "0.17.0-canary.1",
         canarySuffix: "canary.1",
-        package: "@iYusho/cli",
+        package: "@iYusho/paseo-cli",
       }),
     /package/i,
   );

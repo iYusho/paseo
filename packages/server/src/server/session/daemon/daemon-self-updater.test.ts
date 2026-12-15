@@ -26,7 +26,7 @@ type RuntimeCall = "inspect" | "install";
 
 const globalRoot = "/global/lib";
 const globalNodeModules = `${globalRoot}/node_modules`;
-const cliPackagePath = `${globalNodeModules}/@iYusho/cli`;
+const cliPackagePath = `${globalNodeModules}/@iYusho/paseo-cli`;
 const npmServerPackageRoot = `${cliPackagePath}/node_modules/@iYusho/server`;
 const sourceServerPackageRoot = "/repo/packages/server";
 
@@ -126,7 +126,7 @@ describe("DaemonSelfUpdater", () => {
         stderr: "",
         stdout: JSON.stringify({
           path: root,
-          dependencies: { "@iYusho/cli": { version, path: packagePath } },
+          dependencies: { "@iYusho/paseo-cli": { version, path: packagePath } },
         }),
       };
     });
@@ -165,7 +165,7 @@ describe("DaemonSelfUpdater", () => {
           stderr: "",
           stdout: JSON.stringify({
             path: root,
-            dependencies: { "@iYusho/cli": { version, path: packagePath } },
+            dependencies: { "@iYusho/paseo-cli": { version, path: packagePath } },
           }),
         };
       });
@@ -181,7 +181,7 @@ describe("DaemonSelfUpdater", () => {
       });
       expect(result).toMatchObject({ success: true, error: null });
     }
-    expect(installs).toEqual(["@iYusho/cli@nightly", "@iYusho/cli@latest"]);
+    expect(installs).toEqual(["@iYusho/paseo-cli@nightly", "@iYusho/paseo-cli@latest"]);
   });
 
   test("refuses a Desktop-managed daemon without touching npm", async () => {
@@ -221,13 +221,13 @@ describe("DaemonSelfUpdater", () => {
     const calls: RuntimeCall[] = [];
     const runtime = createRuntime({
       calls,
-      inspections: [new Error("@iYusho/cli is not installed with npm -g on this host")],
+      inspections: [new Error("@iYusho/paseo-cli is not installed with npm -g on this host")],
     });
 
     const { result, phases } = await runUpdate({ runtime });
 
     expect(result.success).toBe(false);
-    expect(result.error).toBe("@iYusho/cli is not installed with npm -g on this host");
+    expect(result.error).toBe("@iYusho/paseo-cli is not installed with npm -g on this host");
     expect(phases).toEqual(["starting"]);
     expect(calls).toEqual(["inspect"]);
   });
@@ -244,7 +244,7 @@ describe("DaemonSelfUpdater", () => {
     expect(result).toEqual({
       success: false,
       error:
-        "This daemon is not running from the npm global @iYusho/cli install (global npm has 0.1.15, daemon is 0.1.96).",
+        "This daemon is not running from the npm global @iYusho/paseo-cli install (global npm has 0.1.15, daemon is 0.1.96).",
       newVersion: null,
     });
     expect(calls).toEqual(["inspect"]);
@@ -262,7 +262,7 @@ describe("DaemonSelfUpdater", () => {
 
     expect(result).toEqual({
       success: false,
-      error: "This daemon is not running from the npm global @iYusho/cli install.",
+      error: "This daemon is not running from the npm global @iYusho/paseo-cli install.",
       newVersion: null,
     });
     expect(calls).toEqual(["inspect"]);
@@ -278,7 +278,7 @@ describe("DaemonSelfUpdater", () => {
     expect(result).toEqual({
       success: false,
       error:
-        "The global @iYusho/cli install is linked; self-update only supports normal npm global installs.",
+        "The global @iYusho/paseo-cli install is linked; self-update only supports normal npm global installs.",
       newVersion: null,
     });
   });
