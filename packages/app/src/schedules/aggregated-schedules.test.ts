@@ -1,4 +1,4 @@
-import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
+import type { ScheduleSummary } from "@iYusho/protocol/schedule/types";
 import { describe, expect, it } from "vitest";
 import {
   ALL_SCHEDULE_HOSTS_FAILED_MESSAGE,

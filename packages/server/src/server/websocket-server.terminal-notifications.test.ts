@@ -4,7 +4,7 @@ import path from "node:path";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationKind,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@iYusho/protocol/notification-preferences";
 import { createWorkspaceRuntimeStore } from "./workspace-runtime-store/index.js";
 import { SessionDelivery } from "./session/owned-subscriptions/index.js";
 import { afterEach, describe, expect, it, vi } from "vitest";

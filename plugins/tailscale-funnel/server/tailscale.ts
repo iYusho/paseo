@@ -4,7 +4,7 @@ import {
   terminateProcess,
   type TunnelProviderRegistration,
   type TunnelProviderStatus,
-} from "@getpaseo/plugin/server";
+} from "@iYusho/plugin/server";
 
 export const TAILSCALE_FUNNEL_PORTS = [443, 8443, 10000] as const;
 

@@ -1,8 +1,8 @@
-import type { AgentSnapshotPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import type { AgentSnapshotPayload, SessionOutboundMessage } from "@iYusho/protocol/messages";
 import {
   deriveAgentStateBucket,
   getWorkspaceStateBucketPriority,
-} from "@getpaseo/protocol/agent-state-bucket";
+} from "@iYusho/protocol/agent-state-bucket";
 
 type AgentEntry = Extract<
   SessionOutboundMessage,

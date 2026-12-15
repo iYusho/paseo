@@ -15,8 +15,8 @@ import {
   type MarkdownRenderers,
 } from "react-native-enriched-markdown";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import { buildInternalLinkRoute } from "@getpaseo/protocol/internal-link";
-import { classifyLink } from "@getpaseo/protocol/link-classification";
+import { buildInternalLinkRoute } from "@iYusho/protocol/internal-link";
+import { classifyLink } from "@iYusho/protocol/link-classification";
 import { isExternalHref, parseFileProtocolUrl } from "@/assistant-file-links/parse";
 import { useFileLink } from "@/assistant-file-links";
 import {

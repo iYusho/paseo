@@ -3,7 +3,7 @@ import type {
   PaseoMetadataGeneration,
   PaseoMetadataGenerationEntry,
   PaseoScriptEntryRaw,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 
 export type LifecycleOriginalKind = "string" | "array" | "missing";
 

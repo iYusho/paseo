@@ -1,7 +1,7 @@
 import { contextBridge, ipcRenderer, webUtils } from "electron";
 import type { BrowserKeyboardPolicy } from "./features/browser-keyboard/index.js";
-import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
-import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
+import type { HostTransportSpec } from "@iYusho/protocol/host-target";
+import type { PaseoInternalLinkTarget } from "@iYusho/protocol/internal-link";
 import type { BrowserProxyStatusSnapshot } from "./features/browser-proxy/index.js";
 import type { DesktopWindowChromeMode } from "./window/chrome.js";
 

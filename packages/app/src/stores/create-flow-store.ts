@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { AttachmentMetadata } from "@/attachments/types";
-import type { AgentAttachment } from "@getpaseo/protocol/messages";
+import type { AgentAttachment } from "@iYusho/protocol/messages";
 
 export type CreateFlowLifecycleState = "active" | "abandoned" | "sent";
 

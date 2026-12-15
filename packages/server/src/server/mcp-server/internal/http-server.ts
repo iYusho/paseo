@@ -3,7 +3,7 @@ import express from "express";
 import type { Logger } from "pino";
 import { createMcpHandler, type McpServer } from "@modelcontextprotocol/server";
 import { toNodeHandler } from "@modelcontextprotocol/node";
-import type { DaemonPermission, McpServerAuthSettings } from "@getpaseo/protocol/messages";
+import type { DaemonPermission, McpServerAuthSettings } from "@iYusho/protocol/messages";
 import type { CredentialStore } from "./credential-store.js";
 
 const MCP_BODY_LIMIT = "4mb";

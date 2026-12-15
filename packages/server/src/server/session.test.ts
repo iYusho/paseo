@@ -26,15 +26,15 @@ import {
   assertPullRequestAutoMergeDisableReady,
   assertPullRequestAutoMergeEnableReady,
 } from "../services/github-service.js";
-import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import type { UsageReportEntry, WorkspaceDescriptorPayload } from "@getpaseo/protocol/messages";
+import { PARENT_AGENT_ID_LABEL } from "@iYusho/protocol/agent-labels";
+import { CLIENT_CAPS } from "@iYusho/protocol/client-capabilities";
+import type { UsageReportEntry, WorkspaceDescriptorPayload } from "@iYusho/protocol/messages";
 import {
   decodeFileTransferFrame,
   encodeFileTransferFrame,
   FileTransferOpcode,
   type FileTransferFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@iYusho/protocol/binary-frames/index";
 import { Session } from "./session.js";
 import { createAgentQueueBackend, type AgentQueueBackend } from "./session/agent-queue-source.js";
 import {

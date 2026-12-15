@@ -1,4 +1,4 @@
-import type { PluginPanelTargetParams } from "@getpaseo/plugin/client";
+import type { PluginPanelTargetParams } from "@iYusho/plugin/client";
 import { z } from "zod";
 import { isAbsolutePath } from "@/utils/path";
 import { normalizeWorkspaceTabTarget } from "@/workspace-tabs/identity";

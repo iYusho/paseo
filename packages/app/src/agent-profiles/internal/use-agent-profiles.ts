@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import type { AgentProfile, MutableDaemonConfig } from "@getpaseo/protocol/messages";
+import type { AgentProfile, MutableDaemonConfig } from "@iYusho/protocol/messages";
 import { daemonConfigQueryKey } from "@/data/daemon-config";
 import { useDaemonConfig } from "@/hooks/use-daemon-config";
 import { useSessionStore } from "@/stores/session-store";

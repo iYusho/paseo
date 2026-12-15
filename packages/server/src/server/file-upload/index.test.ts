@@ -22,7 +22,7 @@ import {
   encodeFileTransferFrame,
   FileTransferOpcode,
   type FileTransferFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@iYusho/protocol/binary-frames/index";
 import type { FileUploadResponse } from "../messages.js";
 import { FileUploadStore } from "./index.js";
 

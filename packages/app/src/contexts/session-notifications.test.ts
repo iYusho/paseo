@@ -2,7 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@iYusho/protocol/notification-preferences";
 import { describe, expect, it } from "vitest";
 import { APP_SETTINGS_QUERY_KEY, DEFAULT_CLIENT_SETTINGS } from "@/hooks/use-settings/storage";
 import {

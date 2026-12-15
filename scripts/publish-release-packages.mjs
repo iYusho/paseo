@@ -10,13 +10,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
 export const PUBLISH_WORKSPACES = [
-  "@getpaseo/highlight",
-  "@getpaseo/relay",
-  "@getpaseo/protocol",
-  "@getpaseo/client",
-  "@getpaseo/plugin",
-  "@getpaseo/server",
-  "@getpaseo/cli",
+  "@iYusho/highlight",
+  "@iYusho/relay",
+  "@iYusho/protocol",
+  "@iYusho/client",
+  "@iYusho/plugin",
+  "@iYusho/server",
+  "@iYusho/cli",
 ];
 
 const PUBLISH_ATTEMPTS = 4;
@@ -294,7 +294,7 @@ function validateCanary(suffix, target) {
   ) {
     throw new Error("Invalid canary suffix.");
   }
-  if (target !== "all" && target !== "@getpaseo/highlight") {
+  if (target !== "all" && target !== "@iYusho/highlight") {
     throw new Error("Invalid canary package target.");
   }
 }
@@ -344,7 +344,7 @@ async function publishCanary(options, version, { dryRun, otp }, deps) {
 
 /**
  * Nightlies publish every workspace under the `nightly` dist-tag only, so
- * `npm install -g @getpaseo/cli` keeps resolving Stable.
+ * `npm install -g @iYusho/cli` keeps resolving Stable.
  */
 async function publishNightly(version, { dryRun, otp, tag, beta }, deps) {
   if (beta || tag) {

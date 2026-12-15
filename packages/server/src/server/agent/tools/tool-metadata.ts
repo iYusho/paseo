@@ -2,7 +2,7 @@ import {
   BUILTIN_TOOL_GROUPS,
   type BuiltInToolGroup,
   type DaemonPermission,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import type { PaseoToolGroup, PaseoToolScope } from "./types.js";
 
 export interface PaseoToolMetadata {

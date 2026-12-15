@@ -9,8 +9,8 @@ import {
   type SessionInboundMessage,
   type SessionOutboundMessage,
   type ServerInfoStatusPayload,
-} from "@getpaseo/protocol/messages";
-import { CLIENT_CAPS, type ClientCapability } from "@getpaseo/protocol/client-capabilities";
+} from "@iYusho/protocol/messages";
+import { CLIENT_CAPS, type ClientCapability } from "@iYusho/protocol/client-capabilities";
 import type { DaemonProtocolCodec } from "../daemon-protocol-codec.js";
 
 export class ConnectionSubscriptions extends OwnedSubscriptions {

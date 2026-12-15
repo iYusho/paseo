@@ -10,7 +10,7 @@ import type {
   BrowserAutomationExecuteResponse,
   BrowserAutomationExecuteRequest,
   BrowserAutomationNetworkLogEntry,
-} from "@getpaseo/protocol/browser-automation/rpc-schemas";
+} from "@iYusho/protocol/browser-automation/rpc-schemas";
 import type { BrowserWorkspaceScope } from "../browser-webviews/registry.js";
 import { waitForActionableTarget, type ActionabilityResult } from "./actionability.js";
 import type { PointerFocusGuardResult } from "./focus-guard.js";

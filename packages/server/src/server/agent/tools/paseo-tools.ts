@@ -15,8 +15,8 @@ import { AgentDirectory } from "../directory.js";
 import { randomUUID } from "node:crypto";
 import { stat } from "node:fs/promises";
 import { z } from "zod";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import { resolveWorkspaceIsolation } from "@getpaseo/protocol/workspace-isolation";
+import type { JsonValue } from "@iYusho/protocol/agent-types";
+import { resolveWorkspaceIsolation } from "@iYusho/protocol/workspace-isolation";
 import { ensureValidJson } from "../../json-utils.js";
 import { CompactUsageReportSchema, projectCompactUsageReport } from "./usage-projection.js";
 import type { TargetUsageReport } from "../../plugins/usage-sources/index.js";
@@ -29,7 +29,7 @@ import {
   AgentActiveTurnBehaviorSchema,
   AgentProfileSchema,
   type DaemonPermission,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import type { DaemonConfigStore } from "../../daemon-config-store.js";
 import { normalizeDaemonToolGroups, type ResolvedDaemonToolsConfig } from "../../tools-config.js";
 import {
@@ -38,7 +38,7 @@ import {
   isToolAllowedInScope,
   type BuiltInToolName,
 } from "./tool-metadata.js";
-import { featuresFromControls } from "@getpaseo/protocol/option-controls";
+import { featuresFromControls } from "@iYusho/protocol/option-controls";
 import {
   AgentFeatureSchema,
   AgentPermissionRequestPayloadSchema,
@@ -69,11 +69,11 @@ import { createAgentCommand } from "../create-agent/create.js";
 import { inheritWorkspaceBackground } from "../create-agent/intent.js";
 import type { VoiceCallerContext, VoiceSpeakHandler } from "../../voice-types.js";
 import type { FirstAgentContext } from "../../messages.js";
-import { everyMsToFiveFieldCron } from "@getpaseo/protocol/schedule/cadence";
+import { everyMsToFiveFieldCron } from "@iYusho/protocol/schedule/cadence";
 import { expandUserPath, isSameOrDescendantPath, resolvePathFromBase } from "../../path-utils.js";
 import type { TerminalManager } from "../../../terminal/terminal-manager.js";
-import { encodeTerminalKeyInput } from "@getpaseo/protocol/terminal-key-input";
-import { TerminalInputModeTracker } from "@getpaseo/protocol/terminal-input-mode";
+import { encodeTerminalKeyInput } from "@iYusho/protocol/terminal-key-input";
+import { TerminalInputModeTracker } from "@iYusho/protocol/terminal-input-mode";
 import type { CreatePaseoWorktreeWorkflowFn } from "../../worktree-session.js";
 import { computeNextRunAt, validateScheduleCadence } from "../../schedule/cron.js";
 import {
@@ -88,7 +88,7 @@ import {
   StoredScheduleSchema,
   type ScheduleCadence,
   type UpdateScheduleInput,
-} from "@getpaseo/protocol/schedule/types";
+} from "@iYusho/protocol/schedule/types";
 import type { ProviderSnapshotManager } from "../provider-snapshot-manager.js";
 import {
   AgentModelSchema,
@@ -144,7 +144,7 @@ import {
   type PaseoToolExecutionContext,
   type PaseoToolResult,
 } from "./types.js";
-import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
+import type { ProviderPaseoToolsPolicy } from "@iYusho/protocol/provider-config";
 import { isPaseoToolEnabled } from "../paseo-tool-policy.js";
 import { createAgentCallerPolicy } from "../agent-caller-policy.js";
 

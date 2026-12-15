@@ -1,5 +1,5 @@
-import type { QueuedAgentMessagePayload, QueuedMessageSender } from "@getpaseo/protocol/messages";
-import { AgentQueueCollection } from "@getpaseo/protocol/sync/resources";
+import type { QueuedAgentMessagePayload, QueuedMessageSender } from "@iYusho/protocol/messages";
+import { AgentQueueCollection } from "@iYusho/protocol/sync/resources";
 import type {
   AgentMessageDelivery,
   PersistedQueuedMessage,

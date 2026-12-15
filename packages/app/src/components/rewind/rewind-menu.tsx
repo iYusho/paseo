@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { type RewindMode, useRewindMenuItems } from "./use-rewind-capabilities";
-import type { AgentCapabilityFlags } from "@getpaseo/protocol/agent-types";
+import type { AgentCapabilityFlags } from "@iYusho/protocol/agent-types";
 
 interface RewindMenuProps {
   capabilities: AgentCapabilityFlags;

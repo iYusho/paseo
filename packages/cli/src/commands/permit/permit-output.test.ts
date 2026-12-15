@@ -1,5 +1,5 @@
-import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import type { AgentPermissionRequest } from "@iYusho/protocol/agent-types";
+import type { AgentSnapshotPayload } from "@iYusho/protocol/messages";
 import { describe, expect, it } from "vitest";
 import { render } from "../../output/render.js";
 import { permitResponseSchema, toPermissionResponseItem } from "./allow.js";

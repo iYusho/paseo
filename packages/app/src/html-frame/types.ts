@@ -4,4 +4,4 @@ export type {
   HtmlFrameErrorEvent,
   HtmlFrameHandle,
   HtmlFrameProps,
-} from "@getpaseo/plugin/client/ui";
+} from "@iYusho/plugin/client/ui";

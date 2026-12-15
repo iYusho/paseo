@@ -1,4 +1,4 @@
-import type { PaseoAgentQueueItem } from "@getpaseo/client";
+import type { PaseoAgentQueueItem } from "@iYusho/client";
 import type { TFunction } from "i18next";
 import type { AgentQueueSnapshot } from "@/agent-queue";
 

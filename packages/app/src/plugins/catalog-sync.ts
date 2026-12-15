@@ -1,5 +1,5 @@
 import type { AudioEngine } from "@/audio";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import { hostSupportsFeature } from "@/runtime/host-features";
 import { isHostRuntimeConnected, type HostRuntimeSnapshot } from "@/runtime/host-runtime";
 import type { DaemonServerInfo } from "@/stores/session-store";

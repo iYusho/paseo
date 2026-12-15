@@ -1,4 +1,4 @@
-import type { MarkdownProps } from "@getpaseo/plugin/client/ui";
+import type { MarkdownProps } from "@iYusho/plugin/client/ui";
 import { MarkdownRenderer } from "@/components/markdown/renderer";
 import { useHostRuntimeClient } from "@/runtime/host-runtime";
 import { usePluginInstallationServerId } from "../installation-provider";

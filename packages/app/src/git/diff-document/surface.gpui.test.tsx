@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
+import type { ParsedDiffFile } from "@iYusho/protocol/messages";
 import { DiffSurface } from "./surface.gpui";
 import type { DiffPalette, DiffSurfaceProps } from "./types";
 

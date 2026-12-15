@@ -3,13 +3,13 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, onTestFinished, vi } from "vitest";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+import { CLIENT_CAPS } from "@iYusho/protocol/client-capabilities";
+import type { SessionOutboundMessage } from "@iYusho/protocol/messages";
 import {
   AgentProviderSwitchError,
   DaemonClient,
   type WebSocketLike,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@iYusho/client/internal/daemon-client";
 import { WebSocket } from "ws";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 import type {

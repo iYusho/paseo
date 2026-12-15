@@ -14,7 +14,7 @@ import Check from "lucide-react-native/icons/check";
 import Download from "lucide-react-native/icons/download";
 import Languages from "lucide-react-native/icons/languages";
 import Trash2 from "lucide-react-native/icons/trash";
-import type { LocalSpeechModel, SpeechSettingsPatch } from "@getpaseo/protocol/speech/rpc-schemas";
+import type { LocalSpeechModel, SpeechSettingsPatch } from "@iYusho/protocol/speech/rpc-schemas";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import {
   SettingsCard,

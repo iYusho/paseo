@@ -13,7 +13,7 @@ import type {
   McpServerStatus,
   McpServerTunnelStatus,
   TunnelExposure,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import type { DaemonDatabase } from "../database/index.js";
 import type { DaemonMcpServerAuthConfig, DaemonMcpServerConfig } from "../persisted-config.js";
 import type { TunnelManager } from "../tunnels/manager.js";

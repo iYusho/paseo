@@ -1,8 +1,8 @@
 import type {
   CreateWorkspaceRequestOptions,
   DaemonClient,
-} from "@getpaseo/client/internal/daemon-client";
-import type { ServerInfoStatusPayload } from "@getpaseo/protocol/messages";
+} from "@iYusho/client/internal/daemon-client";
+import type { ServerInfoStatusPayload } from "@iYusho/protocol/messages";
 import { describe, expect, it } from "vitest";
 import type { HostProjectListItem } from "@/projects/host-projects";
 import type { WorkspaceDescriptor } from "@/stores/session-store";

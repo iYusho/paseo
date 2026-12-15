@@ -1,4 +1,4 @@
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
+import type { TerminalDefaultColors } from "@iYusho/protocol/messages";
 import type { TerminalSession } from "./terminal.js";
 import { resolveTerminalPalette, terminalPalettesEqual } from "./terminal-palette.js";
 

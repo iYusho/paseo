@@ -1,5 +1,5 @@
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { PluginTheme } from "@getpaseo/plugin";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { PluginTheme } from "@iYusho/plugin";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Text } from "react-native";

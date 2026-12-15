@@ -1,4 +1,4 @@
-import { PARENT_AGENT_ID_LABEL, PARENT_SERVER_ID_LABEL } from "@getpaseo/protocol/agent-labels";
+import { PARENT_AGENT_ID_LABEL, PARENT_SERVER_ID_LABEL } from "@iYusho/protocol/agent-labels";
 
 export interface CreateAgentCaller {
   id: string;

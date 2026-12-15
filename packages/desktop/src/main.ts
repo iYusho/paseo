@@ -132,7 +132,7 @@ import {
   buildInternalLinkRoute,
   parseInternalLink,
   type PaseoInternalLinkTarget,
-} from "@getpaseo/protocol/internal-link";
+} from "@iYusho/protocol/internal-link";
 import { InternalNavigationInbox, parseInternalLinkFromArgv } from "./agent-navigation.js";
 
 const DEV_SERVER_URL = process.env.EXPO_DEV_URL ?? "http://localhost:8081";

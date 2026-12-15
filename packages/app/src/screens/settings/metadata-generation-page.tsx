@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Alert, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native-unistyles";
-import type { AgentProvider } from "@getpaseo/protocol/agent-types";
-import type { MutableDaemonConfigPatch } from "@getpaseo/protocol/messages";
+import type { AgentProvider } from "@iYusho/protocol/agent-types";
+import type { MutableDaemonConfigPatch } from "@iYusho/protocol/messages";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import { CombinedModelSelector } from "@/components/combined-model-selector";
 import {

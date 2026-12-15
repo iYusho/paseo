@@ -3,7 +3,7 @@ import { Text, View } from "react-native";
 import RotateCw from "lucide-react-native/icons/rotate-cw";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import { useTranslation } from "react-i18next";
-import type { TunnelProviderInfo } from "@getpaseo/protocol/tunnels";
+import type { TunnelProviderInfo } from "@iYusho/protocol/tunnels";
 import type { WorkspaceDescriptor } from "@/stores/session-store";
 import type { Theme } from "@/styles/theme";
 import { DropdownMenuHint, DropdownMenuItem } from "@/components/ui/dropdown-menu";

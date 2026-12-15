@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import { deliverUnarchiveError } from "@/components/archived-agent-callout";
 import { runAgentUnarchive } from "@/hooks/use-unarchive-agent";
 import { useSessionStore } from "@/stores/session-store";

@@ -8,7 +8,7 @@ import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontex
 import pino from "pino";
 import { z } from "zod";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import type { DaemonPermission, McpServerStatus } from "@getpaseo/protocol/messages";
+import type { DaemonPermission, McpServerStatus } from "@iYusho/protocol/messages";
 import { OWNER_PERMISSIONS } from "../authorization/index.js";
 import { openDaemonDatabase, type DaemonDatabase } from "../database/index.js";
 import type { DaemonMcpServerConfig } from "../persisted-config.js";

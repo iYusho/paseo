@@ -1,6 +1,6 @@
 import type { ChildProcess } from "node:child_process";
-import { spawnProcess, terminateProcess } from "@getpaseo/plugin/server";
-import type { ProviderLaunch } from "@getpaseo/plugin/server/provider";
+import { spawnProcess, terminateProcess } from "@iYusho/plugin/server";
+import type { ProviderLaunch } from "@iYusho/plugin/server/provider";
 import { z } from "zod";
 
 export const DEFAULT_OMP_USAGE_TIMEOUT_MS = 10_000;

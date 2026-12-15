@@ -5,14 +5,14 @@ import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Image, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { PluginListItem, PluginUpdatePreview } from "@getpaseo/protocol/messages";
+import type { PluginListItem, PluginUpdatePreview } from "@iYusho/protocol/messages";
 import {
   pluginAuthorCount,
   pluginRevisions,
   selectRelatedPlugins,
   type PluginListing,
   type PluginListingDetail,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@iYusho/protocol/plugin-registry";
 import { AttachmentLightbox, type ImageLightboxSource } from "@/components/attachment-lightbox";
 import { useMarkdownParserReady } from "@/components/markdown/parser-ready";
 import { MarkdownRenderer } from "@/components/markdown/renderer";

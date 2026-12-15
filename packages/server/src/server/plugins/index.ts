@@ -3,7 +3,7 @@ import type { PluginLifecycle } from "./lifecycle/index.js";
 import path from "node:path";
 import { stat, rm } from "node:fs/promises";
 import type pino from "pino";
-import type { ProviderInstallation, ProviderRegistration } from "@getpaseo/plugin/server/provider";
+import type { ProviderInstallation, ProviderRegistration } from "@iYusho/plugin/server/provider";
 import {
   PluginIdSchema,
   type PluginLogEntry,
@@ -15,10 +15,10 @@ import {
   type PluginUpdateProposal,
   type PluginUpdatePreview,
   type PluginUpdateResult,
-} from "@getpaseo/protocol/messages";
-import { parsePluginSourceReference } from "@getpaseo/protocol/plugin-source-reference";
-import { assertPluginCompatibility } from "@getpaseo/protocol/plugin-requirements";
-import { BUILTIN_PROVIDER_IDS } from "@getpaseo/protocol/provider-manifest";
+} from "@iYusho/protocol/messages";
+import { parsePluginSourceReference } from "@iYusho/protocol/plugin-source-reference";
+import { assertPluginCompatibility } from "@iYusho/protocol/plugin-requirements";
+import { BUILTIN_PROVIDER_IDS } from "@iYusho/protocol/provider-manifest";
 import type { DaemonConfigStore } from "../daemon-config-store.js";
 import { type ManagedPluginCandidate, ManagedPluginSources } from "./managed-source.js";
 import { readPluginManifest } from "./manifest.js";
@@ -41,7 +41,7 @@ import {
   type UsageObservation,
   UsageSourceRegistry,
 } from "./usage-sources/index.js";
-import type { UsageReportEntry } from "@getpaseo/protocol/messages";
+import type { UsageReportEntry } from "@iYusho/protocol/messages";
 
 const BUILTIN_PROVIDER_ID_SET: ReadonlySet<string> = new Set(BUILTIN_PROVIDER_IDS);
 

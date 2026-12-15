@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import type { AgentBackgroundWorkSummary } from "@getpaseo/protocol/messages";
+import type { AgentBackgroundWorkSummary } from "@iYusho/protocol/messages";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { useSessionStore, type Agent } from "@/stores/session-store";
 import type { AggregatedSchedule, FetchAggregatedSchedulesState } from "./aggregated-schedules";

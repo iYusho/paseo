@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { TailscaleStatus } from "@getpaseo/protocol/messages";
+import type { TailscaleStatus } from "@iYusho/protocol/messages";
 import { resolveTailscaleControlState, type TailscaleControlStateInput } from "./tailscale-state";
 
 const baseInput: TailscaleControlStateInput = {

@@ -201,7 +201,7 @@ function Download() {
 
         <div className="divide-y divide-border">
           <PlatformRow icon={TerminalIcon} label="npm">
-            <CodeBlock size="sm">npm install -g @getpaseo/cli && paseo</CodeBlock>
+            <CodeBlock size="sm">npm install -g @iYusho/cli && paseo</CodeBlock>
           </PlatformRow>
 
           <PlatformRow icon={TerminalIcon} label="Nix">
@@ -308,7 +308,7 @@ function NightlyDownload({ nightly }: { nightly: NightlyRelease }) {
         <div className="divide-y divide-border">
           <PlatformRow icon={TerminalIcon} label="npm" version={nightly.npm}>
             {nightly.npm ? (
-              <CodeBlock size="sm">npm install -g @getpaseo/cli@nightly && paseo</CodeBlock>
+              <CodeBlock size="sm">npm install -g @iYusho/cli@nightly && paseo</CodeBlock>
             ) : (
               unavailable
             )}

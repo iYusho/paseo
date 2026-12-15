@@ -8,7 +8,7 @@ import {
   type AgentSnapshotPayload,
   type CreationSnapshot,
   type WorkspaceDescriptorPayload,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import { writeFileAtomic } from "../atomic-file.js";
 import { toWireError } from "../wire-error.js";
 import { generateWorkspaceId } from "../workspace-registry-model.js";

@@ -1,5 +1,5 @@
-import type { PluginIconProps } from "@getpaseo/plugin";
-import type { SidebarRowProps } from "@getpaseo/plugin/client/ui";
+import type { PluginIconProps } from "@iYusho/plugin";
+import type { SidebarRowProps } from "@iYusho/plugin/client/ui";
 import {
   useCallback,
   useEffect,

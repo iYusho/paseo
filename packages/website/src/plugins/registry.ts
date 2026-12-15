@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import type { z } from "zod";
-import { pluginOverviewUrl } from "@getpaseo/protocol/plugin-overview";
+import { pluginOverviewUrl } from "@iYusho/protocol/plugin-overview";
 import {
   pluginAuthorCount,
   pluginFirstMediaImage,
@@ -16,8 +16,8 @@ import {
   selectRelatedPlugins,
   type PublishedPluginDetailSchema,
   type PublishedPluginSchema,
-} from "@getpaseo/protocol/plugin-registry";
-import { scoreTextFields } from "@getpaseo/protocol/search/text-match";
+} from "@iYusho/protocol/plugin-registry";
+import { scoreTextFields } from "@iYusho/protocol/search/text-match";
 import { DEFAULT_LOCALE, type Locale } from "~/i18n";
 import type { LocalizedMarkdown } from "~/markdown-content";
 import {

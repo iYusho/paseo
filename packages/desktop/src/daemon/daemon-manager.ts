@@ -11,7 +11,7 @@ import {
   isSameDaemonInstance,
   readLocalCredentialForTarget,
   type DaemonInstance,
-} from "@getpaseo/server/daemon-control";
+} from "@iYusho/server/daemon-control";
 import {
   createDesktopAttachmentManager,
   type DesktopAttachmentManager,

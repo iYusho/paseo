@@ -2,7 +2,7 @@ import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
-import { deriveAgentStateBucket } from "@getpaseo/protocol/agent-state-bucket";
+import { deriveAgentStateBucket } from "@iYusho/protocol/agent-state-bucket";
 import { AgentManager } from "../agent/agent-manager.js";
 import { AgentStorage } from "../agent/agent-storage.js";
 import { createAgentCommand } from "../agent/create-agent/create.js";
@@ -44,7 +44,7 @@ import type {
   CreateScheduleInput,
   ScheduleExecutionResult,
   StoredSchedule,
-} from "@getpaseo/protocol/schedule/types";
+} from "@iYusho/protocol/schedule/types";
 
 interface ScheduleServiceInternals {
   executeSchedule(schedule: StoredSchedule, runId: string): Promise<ScheduleExecutionResult>;

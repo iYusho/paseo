@@ -6,8 +6,8 @@ import {
   normalizeHelloRejection,
   type DaemonAuthFailureReason,
   type DaemonHelloRejection,
-} from "@getpaseo/client/internal/daemon-client";
-import type { DaemonClientConfig } from "@getpaseo/client/internal/daemon-client";
+} from "@iYusho/client/internal/daemon-client";
+import type { DaemonClientConfig } from "@iYusho/client/internal/daemon-client";
 import type { HostConnection } from "@/types/host-connection";
 import { createAppFrameCodecs } from "@/runtime/frame-codecs";
 import { createAppWebSocketFactory } from "@/runtime/websocket-factory";

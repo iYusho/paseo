@@ -1,10 +1,10 @@
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+import { PluginTranslationRuntime } from "@iYusho/plugin/client/host";
 import { i18n } from "@/i18n/i18next";
 import type { AudioEngine } from "@/audio";
 import { useMemo, useSyncExternalStore } from "react";
 import { QueryClient } from "@tanstack/react-query";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { assertPluginCompatibility } from "@getpaseo/protocol/plugin-requirements";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import { assertPluginCompatibility } from "@iYusho/protocol/plugin-requirements";
 import { resolveAppVersion } from "@/utils/app-version";
 import { createPluginClientRuntime } from "./client-runtime";
 import {
@@ -35,7 +35,7 @@ export class PluginRegistry {
 
   constructor(
     private readonly dependencies: {
-      localeSource: import("@getpaseo/plugin/client/host").PluginLocaleSource;
+      localeSource: import("@iYusho/plugin/client/host").PluginLocaleSource;
       version: string | null;
       createRuntime: typeof createPluginClientRuntime;
       /**

@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 
-import type { ProjectIconSource } from "@getpaseo/protocol/messages";
+import type { ProjectIconSource } from "@iYusho/protocol/messages";
 
 import { writeFileAtomic } from "../server/atomic-file.js";
 import { DaemonStateGuard } from "../server/daemon-state-guard.js";

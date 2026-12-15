@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { WebSocketServer, type WebSocket } from "ws";
-import { KNOWN_HELLO_REJECTED_REASONS } from "@getpaseo/protocol/messages";
+import { KNOWN_HELLO_REJECTED_REASONS } from "@iYusho/protocol/messages";
 import {
   exportPublicKey,
   generateKeyPair,
   openDaemonSecureChannel,
   type Transport,
-} from "@getpaseo/relay/e2ee";
+} from "@iYusho/relay/e2ee";
 import { leanProtocolCodec } from "../daemon-protocol-codec-lean.js";
 import { strictProtocolCodec } from "../daemon-protocol-codec-strict.js";
 import { createLeanHostClient } from "./lean.js";

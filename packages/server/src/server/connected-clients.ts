@@ -8,7 +8,7 @@ import type {
   HelloClientInfo,
   HelloClientPlatform,
   WSClientType,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 
 export interface ConnectedClientIdentity {
   transport: "direct" | "relay" | "hub";

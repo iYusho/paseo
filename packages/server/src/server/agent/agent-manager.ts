@@ -5,7 +5,7 @@ import type {
   SessionOpenWireRequest,
 } from "../plugins/agent-tools.js";
 import { LaunchWrapUnsupportedError, ProviderOptionsValidationError } from "./provider-options.js";
-import type { AgentToolResult } from "@getpaseo/plugin/server";
+import type { AgentToolResult } from "@iYusho/plugin/server";
 import type { RuntimeCleanupCandidate } from "./idle-runtime-cleanup/index.js";
 import { AgentNotFoundError, ensureAgentLoaded } from "./agent-loading.js";
 import { AgentTurnBusyError, AgentTurnChangedError } from "./agent-prompt.js";
@@ -17,14 +17,14 @@ import { applyRecordPatch } from "../record-patch.js";
 import type {
   PluginSessionOpenCapabilities,
   PluginSessionOpenRequest,
-} from "@getpaseo/plugin/server";
+} from "@iYusho/plugin/server";
 import { randomUUID } from "node:crypto";
 import { basename, resolve } from "node:path";
 import { stat } from "node:fs/promises";
 import {
   AGENT_LIFECYCLE_STATUSES,
   type AgentLifecycleStatus,
-} from "@getpaseo/protocol/agent-lifecycle";
+} from "@iYusho/protocol/agent-lifecycle";
 import {
   getParentAgentIdFromLabels,
   hasOpenAgentTab,
@@ -32,9 +32,9 @@ import {
   isOpenAgentTabLabel,
   PARENT_AGENT_ID_LABEL,
   PARENT_SERVER_ID_LABEL,
-} from "@getpaseo/protocol/agent-labels";
+} from "@iYusho/protocol/agent-labels";
 import type { Logger } from "pino";
-import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
+import type { ProviderPaseoToolsPolicy } from "@iYusho/protocol/provider-config";
 import { z } from "zod";
 import type { TerminalManager } from "../../terminal/terminal-manager.js";
 
@@ -79,7 +79,7 @@ import {
   RewindNotAppliedError,
 } from "./agent-sdk-types.js";
 import { buildArchivedAgentRecord, type ArchivedStoredAgentRecord } from "./agent-archive.js";
-import type { JsonValue, ProviderOptions, UploadedImage } from "@getpaseo/protocol/agent-types";
+import type { JsonValue, ProviderOptions, UploadedImage } from "@iYusho/protocol/agent-types";
 import { sessionCanSteer, toStoredAgentRecord } from "./agent-projections.js";
 import { sanitizeAgentMetrics, withModelMetric } from "./agent-metrics.js";
 import {
@@ -172,7 +172,7 @@ import {
   type DaemonBackgroundWorkInput,
   type DaemonBackgroundWorkKey,
 } from "./background-work/index.js";
-import { countedBackgroundWork } from "@getpaseo/protocol/agent-state-bucket";
+import { countedBackgroundWork } from "@iYusho/protocol/agent-state-bucket";
 import { withTimeout } from "../../utils/promise-timeout.js";
 import { buildSessionConfig, extractAttention } from "../persistence-hooks.js";
 

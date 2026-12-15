@@ -4,7 +4,7 @@ import {
   type BuiltInToolGroup,
   type MutableDaemonConfig,
   type MutableDaemonConfigPatch,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 
 export type AgentToolGroupId = BuiltInToolGroup;
 export type AgentToolGroupsState = Record<AgentToolGroupId, boolean>;

@@ -1,7 +1,7 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
 import { beforeEach, expect, it, vi } from "vitest";
-import type { PluginNewWorkspace, PluginPaseoApi } from "@getpaseo/plugin/client";
+import type { PluginNewWorkspace, PluginPaseoApi } from "@iYusho/plugin/client";
 import {
   PaseoApiProvider,
   PluginNewWorkspaceProvider,
@@ -11,8 +11,8 @@ import {
   usePluginRuntimeContextBridge,
   type PluginRuntimeContextBridge,
   type PluginSubscribe,
-} from "@getpaseo/plugin/client/host";
-import { useNewWorkspace } from "@getpaseo/plugin/client";
+} from "@iYusho/plugin/client/host";
+import { useNewWorkspace } from "@iYusho/plugin/client";
 
 // App sources compile against the classic JSX runtime, which expects React on the global, as the
 // other browser tests here arrange.

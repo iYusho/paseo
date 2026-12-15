@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useIsFocused } from "expo-router/react-navigation";
-import type { PluginIcon, PluginScreenParams, PluginScreenProps } from "@getpaseo/plugin/client";
-import type { PluginTheme } from "@getpaseo/plugin";
+import type { PluginIcon, PluginScreenParams, PluginScreenProps } from "@iYusho/plugin/client";
+import type { PluginTheme } from "@iYusho/plugin";
 import X from "lucide-react-native/icons/x";
 import { useCallback, useMemo, type ComponentType } from "react";
 import { useTranslation } from "react-i18next";

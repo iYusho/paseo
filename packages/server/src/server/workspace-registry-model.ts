@@ -4,7 +4,7 @@ import { isRealpathInsideRoot } from "../utils/path.js";
 import type {
   ProjectCheckoutLitePayload,
   ProjectPlacementPayload,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import type { PersistedWorkspaceRecord } from "./workspace-registry.js";
 
 export type PersistedProjectKind = "git" | "non_git";

@@ -3,14 +3,14 @@ import { Buffer } from "buffer";
 import {
   normalizeAgentModelCatalog,
   type ProviderSnapshotEntry,
-} from "@getpaseo/protocol/agent-types";
+} from "@iYusho/protocol/agent-types";
 import {
   expandProviderSnapshot,
   type CompactProviderSnapshot,
-} from "@getpaseo/protocol/provider-snapshot-codec";
-import { CompactProviderSnapshotSchema } from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/provider-snapshot-codec";
+import { CompactProviderSnapshotSchema } from "@iYusho/protocol/messages";
 import { z } from "zod";
-import type { GetProvidersSnapshotResponseMessage } from "@getpaseo/protocol/messages";
+import type { GetProvidersSnapshotResponseMessage } from "@iYusho/protocol/messages";
 type SnapshotPayload = GetProvidersSnapshotResponseMessage["payload"];
 
 const CACHE_VERSION = 2;

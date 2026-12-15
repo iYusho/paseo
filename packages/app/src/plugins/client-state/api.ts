@@ -1,4 +1,4 @@
-import { createPluginReferenceApi } from "@getpaseo/plugin/client/host";
+import { createPluginReferenceApi } from "@iYusho/plugin/client/host";
 import { router } from "expo-router";
 import { i18n } from "@/i18n/i18next";
 import { getHostRuntimeStore } from "@/runtime/host-runtime";

@@ -2,8 +2,8 @@ import {
   parseMcpToolName,
   type AcpToolCallSnapshot,
   type AcpTransformer,
-} from "@getpaseo/plugin/server/acp";
-import type { ProviderToolCallDetail } from "@getpaseo/plugin/server/provider";
+} from "@iYusho/plugin/server/acp";
+import type { ProviderToolCallDetail } from "@iYusho/plugin/server/provider";
 import { z } from "zod";
 
 const wrappedMcpInput = z.object({

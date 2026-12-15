@@ -22,7 +22,7 @@ async function createWorkspaceFixture() {
     JSON.stringify({ name: "fixture-root", private: true }),
   );
 
-  // Server workspace with package exports (mirrors @getpaseo/server).
+  // Server workspace with package exports (mirrors @iYusho/server).
   await writeFixtureFile(
     root,
     "packages/server/package.json",

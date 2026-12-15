@@ -1,0 +1,71 @@
+name: Fork Sync
+
+# Merges upstream/getpaseo/paseo main into the fork daily. On conflict it opens
+# (or updates) an issue with the conflicting files instead of failing silently.
+# A successful merge pushes main, which triggers the normal release workflows
+# (v* tags publish npm + desktop releases from this repo).
+
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: fork-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Configure git
+        run: |
+          git config user.name "paseo-fork-bot"
+          git config user.email "fork-bot@users.noreply.github.com"
+          git remote add upstream https://github.com/getpaseo/paseo.git
+
+      - name: Fetch upstream
+        run: git fetch upstream --no-tags
+
+      - name: Merge upstream/main
+        id: merge
+        run: |
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "already up to date"
+            echo "state=uptodate" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git merge upstream/main --no-edit; then
+            echo "state=merged" >> "$GITHUB_OUTPUT"
+          else
+            echo "state=conflict" >> "$GITHUB_OUTPUT"
+            git diff --name-only --diff-filter=U > /tmp/conflicts.txt
+            echo "conflicts:"; cat /tmp/conflicts.txt
+          fi
+
+      - name: Push merge
+        if: steps.merge.outputs.state == 'merged'
+        run: git push origin main
+
+      - name: Open or update conflict issue
+        if: steps.merge.outputs.state == 'conflict'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Fork sync conflict — upstream/main did not merge cleanly"
+          body=$(printf 'The daily fork sync hit a merge conflict.\n\nConflicting files:\n```\n%s\n```\n\nResolve locally:\n```\ngit fetch upstream\ngit merge upstream/main\n# fix, then\ngit push origin main\n```\n' "$(cat /tmp/conflicts.txt)")
+          existing=$(gh issue list --search "in:title $title" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Conflict persists at $(git rev-parse --short HEAD). Files:\n$(cat /tmp/conflicts.txt)"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi

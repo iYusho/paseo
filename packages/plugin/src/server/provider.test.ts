@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findStrictObjectPaths } from "@getpaseo/protocol/validation/wire-schema-audit";
+import { findStrictObjectPaths } from "@iYusho/protocol/validation/wire-schema-audit";
 import {
   ProviderEventSchema,
   ProviderInputSchema,

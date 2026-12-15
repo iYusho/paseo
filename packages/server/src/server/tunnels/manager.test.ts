@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { TunnelEvent, TunnelProviderStatus, TunnelTarget } from "@getpaseo/plugin/server";
+import type { TunnelEvent, TunnelProviderStatus, TunnelTarget } from "@iYusho/plugin/server";
 import { TunnelError, TunnelManager, type TunnelManagerEvent } from "./manager.js";
 
 function createFakeProvider(options: {

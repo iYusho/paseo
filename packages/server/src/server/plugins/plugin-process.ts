@@ -1,7 +1,7 @@
 import { PluginAgentTools } from "./agent-tools.js";
 import { PluginHookHandlers } from "./lifecycle/index.js";
 import { evaluateBundle } from "./bundle-evaluator.js";
-import { safeParseSkippingUnknownVariants } from "@getpaseo/protocol/validation/unknown-variants";
+import { safeParseSkippingUnknownVariants } from "@iYusho/protocol/validation/unknown-variants";
 import {
   PluginProcessRequestSchema,
   TunnelEventSchema,
@@ -10,12 +10,12 @@ import {
   type PluginProcessRequest,
   type PluginTunnelProviderMetadata,
 } from "./plugin-process-protocol.js";
-import type { UsageSourceRegistration } from "@getpaseo/plugin/server/usage";
+import type { UsageSourceRegistration } from "@iYusho/plugin/server/usage";
 import type {
   SettingsDefinition,
   PluginRpcContract,
   PluginSubscriptionContract,
-} from "@getpaseo/plugin";
+} from "@iYusho/plugin";
 import type {
   PluginHandlerContext,
   PluginNotificationSendInput,
@@ -28,9 +28,9 @@ import type {
   PluginWorktreeRestoreRequest,
   TunnelProviderRegistration,
   WorktreeManagerRegistration,
-} from "@getpaseo/plugin/server";
+} from "@iYusho/plugin/server";
 import { randomUUID } from "node:crypto";
-import { assertPluginWireValue } from "@getpaseo/protocol/binary-frames/index";
+import { assertPluginWireValue } from "@iYusho/protocol/binary-frames/index";
 import {
   PluginSubscriptionHandlers,
   type PluginSubscriptionHandler,
@@ -47,9 +47,9 @@ import {
   ProviderUpdateCheckSchema,
   ProviderUpdateReportSchema,
   ProviderUpdateResultSchema,
-} from "@getpaseo/plugin/server/provider";
-import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@iYusho/plugin/server/provider";
+import { createPaseoApi, type PaseoApi } from "@iYusho/client";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import { createPluginDaemonTransportFactory } from "./daemon-transport.js";
 import { createPluginClientId } from "./plugin-session-identity.js";
 

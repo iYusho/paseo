@@ -7,14 +7,14 @@ import {
   PluginIdSchema,
   type PluginListItem,
   type PluginLogEntry,
-} from "@getpaseo/protocol/messages";
-import { readDaemonInstance } from "@getpaseo/server/daemon-control";
-import { readPersistedConfig, savePersistedConfig } from "@getpaseo/server/configuration";
+} from "@iYusho/protocol/messages";
+import { readDaemonInstance } from "@iYusho/server/daemon-control";
+import { readPersistedConfig, savePersistedConfig } from "@iYusho/server/configuration";
 import {
   formatPluginSourceReference,
   parsePluginSourceReference,
   formatPluginIdentity,
-} from "@getpaseo/protocol/plugin-source-reference";
+} from "@iYusho/protocol/plugin-source-reference";
 import type { CommandOptions, ListResult, OutputSchema, SingleResult } from "../../output/index.js";
 import { withOutput } from "../../output/index.js";
 import { addJsonAndDaemonHostOptions, addJsonOption } from "../../utils/command-options.js";

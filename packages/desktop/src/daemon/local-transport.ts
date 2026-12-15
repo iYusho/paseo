@@ -1,4 +1,4 @@
-import { validatePort, validateSshHost } from "@getpaseo/protocol/ssh-transport";
+import { validatePort, validateSshHost } from "@iYusho/protocol/ssh-transport";
 import { BrowserWindow } from "electron";
 import { WebSocket, type RawData } from "ws";
 import {

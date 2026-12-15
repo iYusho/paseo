@@ -5,7 +5,7 @@ import {
   DaemonPermissionSchema,
   type DaemonPermission,
   type McpServerCredential,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import type { DaemonDatabase, SchemaModule } from "../../database/index.js";
 
 const TOKEN_PREFIX = "pmcp";

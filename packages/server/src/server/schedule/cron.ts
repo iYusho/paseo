@@ -2,8 +2,8 @@ import {
   parseCronExpression,
   type ParsedCronExpression,
   validateCronExpression,
-} from "@getpaseo/protocol/schedule/cron-expression";
-import type { ScheduleCadence } from "@getpaseo/protocol/schedule/types";
+} from "@iYusho/protocol/schedule/cron-expression";
+import type { ScheduleCadence } from "@iYusho/protocol/schedule/types";
 
 const MINUTE_MS = 60_000;
 const DAY_MS = 24 * 60 * MINUTE_MS;

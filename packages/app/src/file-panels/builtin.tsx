@@ -1,4 +1,4 @@
-import { useWorkspace, useFileUrl } from "@getpaseo/plugin/client";
+import { useWorkspace, useFileUrl } from "@iYusho/plugin/client";
 import type { BuiltinFilePanelProps } from "./panels";
 import { useCallback, useState } from "react";
 import { ScrollView, Text, View } from "react-native";

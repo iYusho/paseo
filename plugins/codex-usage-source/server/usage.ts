@@ -21,7 +21,7 @@ import {
   windowFromReportedDuration,
   type UsageReport,
   type UsageWindow,
-} from "@getpaseo/plugin/server/usage";
+} from "@iYusho/plugin/server/usage";
 import { z } from "zod";
 import type { CodexUsageInput } from "../shared/input.js";
 

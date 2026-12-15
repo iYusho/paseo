@@ -1,4 +1,4 @@
-import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
+import type { ProviderOptions } from "@iYusho/protocol/agent-types";
 import { mapCustomMessageToToolCall } from "../custom-message.js";
 import {
   MessageContentStream,

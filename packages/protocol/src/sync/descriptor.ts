@@ -1,4 +1,4 @@
-// Zero-Zod sync contract. @getpaseo/client and thin CLI commands import this module at startup,
+// Zero-Zod sync contract. @iYusho/client and thin CLI commands import this module at startup,
 // so it must never import zod or ../messages.js at runtime. Wire schemas live in ./schemas.ts.
 
 /** Where a subscriber left off: the partition's epoch and the last sequence it applied. */

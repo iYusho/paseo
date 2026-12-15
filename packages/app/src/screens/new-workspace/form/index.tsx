@@ -10,7 +10,7 @@ import {
 import { View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native-unistyles";
-import type { CheckoutWorktree, TerminalProfile } from "@getpaseo/protocol/messages";
+import type { CheckoutWorktree, TerminalProfile } from "@iYusho/protocol/messages";
 import { Combobox, type ComboboxOption, type ComboboxProps } from "@/components/ui/combobox";
 import { HostPicker } from "@/components/hosts/host-picker";
 import { HostStatusIcon } from "@/hosts/host-status-icon";

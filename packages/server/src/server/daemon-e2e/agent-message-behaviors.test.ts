@@ -1,7 +1,7 @@
 import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import path from "node:path";
-import { createPaseoApi } from "@getpaseo/client";
-import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { createPaseoApi } from "@iYusho/client";
+import { CLIENT_CAPS } from "@iYusho/protocol/client-capabilities";
 import { expect, test } from "vitest";
 
 import { createTestLogger } from "../../test-utils/test-logger.js";

@@ -1,7 +1,7 @@
-import { NIGHTLY_RELEASE_TAG } from "@getpaseo/protocol/release-track";
+import { NIGHTLY_RELEASE_TAG } from "@iYusho/protocol/release-track";
 import type { AppReleaseChannel } from "./app-update-rollout.js";
 
-const REPOSITORY = { owner: "getpaseo", repo: "paseo" } as const;
+const REPOSITORY = { owner: "iYusho", repo: "paseo" } as const;
 
 type AppUpdateFeedProvider =
   | { provider: "github"; owner: string; repo: string }

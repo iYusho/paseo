@@ -5,7 +5,7 @@ import {
   createWorkspaceFileCache,
   type WorkspaceFileCacheStorage,
 } from "@/attachments/workspace-file-cache";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import { createDaemonFileSession } from "./daemon-session";
 import { FileHandle } from "./handle";
 

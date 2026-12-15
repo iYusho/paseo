@@ -1,4 +1,4 @@
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
+import type { TerminalDefaultColors } from "@iYusho/protocol/messages";
 
 export interface RgbColor {
   readonly red: number;

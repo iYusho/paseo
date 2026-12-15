@@ -1,6 +1,6 @@
 import type { BrowserWindow, HandlerDetails, WindowOpenHandlerResponse } from "electron";
-import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
-import { classifyLink } from "@getpaseo/protocol/link-classification";
+import type { PaseoInternalLinkTarget } from "@iYusho/protocol/internal-link";
+import { classifyLink } from "@iYusho/protocol/link-classification";
 import type { ExternalProtocolPolicy } from "./external-protocol-policy.js";
 import { extractOrigin } from "./session-permissions.js";
 

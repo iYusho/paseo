@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { TailscaleStatus } from "@getpaseo/protocol/messages";
+import type { TailscaleStatus } from "@iYusho/protocol/messages";
 import { i18n } from "@/i18n/i18next";
 import { describeTailscale } from "./tailscale-hint";
 

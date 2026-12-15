@@ -8,7 +8,7 @@ import {
   NetworkTunnelCloseReason,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
+} from "@iYusho/protocol/network-tunnel";
 import { TunnelSession, type TunnelSocketLike } from "./tunnel-session.js";
 
 class InMemoryTunnelSocket implements TunnelSocketLike {

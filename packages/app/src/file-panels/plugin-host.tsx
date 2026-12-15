@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { PluginFilePanelProps } from "@getpaseo/plugin/client";
+import type { PluginFilePanelProps } from "@iYusho/plugin/client";
 import { StyleSheet } from "react-native-unistyles";
 import { MarkdownOccurrenceContext } from "@/components/markdown/occurrence-context";
 import { BottomSafeAreaInset } from "@/components/ui/bottom-safe-area-inset";

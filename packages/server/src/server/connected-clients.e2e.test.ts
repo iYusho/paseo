@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { createPaseoApi, type DaemonClientsSnapshot } from "@getpaseo/client";
-import { createHostClient } from "@getpaseo/client/node";
+import { createPaseoApi, type DaemonClientsSnapshot } from "@iYusho/client";
+import { createHostClient } from "@iYusho/client/node";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 
 const cleanup: Array<() => Promise<unknown>> = [];

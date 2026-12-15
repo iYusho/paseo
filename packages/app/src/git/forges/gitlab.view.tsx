@@ -4,7 +4,7 @@ import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import CircleCheck from "lucide-react-native/icons/circle-check";
 import ExternalLink from "lucide-react-native/icons/external-link";
 import { useTranslation } from "react-i18next";
-import type { CheckoutPipelineJob, CheckoutPipelineStage } from "@getpaseo/protocol/messages";
+import type { CheckoutPipelineJob, CheckoutPipelineStage } from "@iYusho/protocol/messages";
 import { GitLabIcon } from "@/components/icons/gitlab-icon";
 import {
   definePaneContribution,

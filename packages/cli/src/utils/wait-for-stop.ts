@@ -1,4 +1,4 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import type { CommandError } from "../output/index.js";
 
 export interface WaitForStopOptions {

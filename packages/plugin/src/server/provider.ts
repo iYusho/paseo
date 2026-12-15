@@ -3,9 +3,9 @@ import {
   type AgentModePermissionTier,
   type JsonValue,
   type McpToolIdentity,
-} from "@getpaseo/protocol/agent-types";
+} from "@iYusho/protocol/agent-types";
 import { z } from "zod";
-import { safeParseSkippingUnknownVariants } from "@getpaseo/protocol/validation/unknown-variants";
+import { safeParseSkippingUnknownVariants } from "@iYusho/protocol/validation/unknown-variants";
 
 export type { McpToolIdentity };
 

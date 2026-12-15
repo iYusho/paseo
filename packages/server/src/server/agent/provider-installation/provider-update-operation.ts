@@ -3,8 +3,8 @@ import type {
   ProviderInstallationUpdateOperation,
   ProviderInstallationUpdateOutput,
   ProviderInstallationUpdateProgress,
-} from "@getpaseo/protocol/messages";
-import type { ProviderUpdateResult } from "@getpaseo/plugin/server/provider";
+} from "@iYusho/protocol/messages";
+import type { ProviderUpdateResult } from "@iYusho/plugin/server/provider";
 
 interface ProviderUpdateOperationOptions {
   id: string;

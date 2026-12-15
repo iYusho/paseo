@@ -1,4 +1,4 @@
-import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
+import { DaemonConnectionError } from "@iYusho/client/internal/daemon-client";
 import type { StartupBlocker } from "@/navigation/host-runtime-bootstrap";
 
 export interface OpenProjectHostChoiceReadiness {

@@ -1,8 +1,8 @@
 import { type Command, Option } from "commander";
-import type { AgentActiveTurnBehavior } from "@getpaseo/protocol/messages";
+import type { AgentActiveTurnBehavior } from "@iYusho/protocol/messages";
 import { collectMultiple } from "../../utils/command-options.js";
 import { connectToDaemon } from "../../utils/client.js";
-import type { AgentMessageReceipt } from "@getpaseo/client/internal/daemon-client";
+import type { AgentMessageReceipt } from "@iYusho/client/internal/daemon-client";
 import type {
   CommandOptions,
   SingleResult,

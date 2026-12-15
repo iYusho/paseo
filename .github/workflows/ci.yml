@@ -107,7 +107,7 @@ jobs:
 
       - name: Run relay tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.relay != 'false') }}
-        run: npm run test --workspace=@getpaseo/relay
+        run: npm run test --workspace=@iYusho/relay
 
       - name: Build client dependencies
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
@@ -119,19 +119,19 @@ jobs:
 
       - name: Run plugin SDK tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/plugin
+        run: npm run test --workspace=@iYusho/plugin
 
       - name: Run protocol tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/protocol
+        run: npm run test --workspace=@iYusho/protocol
 
       - name: Run client tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/client
+        run: npm run test --workspace=@iYusho/client
 
       - name: Run highlight tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run test --workspace=@getpaseo/highlight
+        run: npm run test --workspace=@iYusho/highlight
 
       - name: Build workflows package
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
@@ -143,7 +143,7 @@ jobs:
 
       - name: Typecheck client examples
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.sdk != 'false') }}
-        run: npm run typecheck:examples --workspace=@getpaseo/client
+        run: npm run typecheck:examples --workspace=@iYusho/client
 
       - name: Install Nix
         if: ${{ !cancelled() && steps.install.outcome == 'success' && (needs.changes.outputs.full != 'false' || needs.changes.outputs.nix_hash != 'false') }}
@@ -170,13 +170,13 @@ jobs:
           cache: "npm"
 
       - name: Install dependencies
-        run: node scripts/npm-retry.mjs ci --include-workspace-root --workspace=@getpaseo/plugin
+        run: node scripts/npm-retry.mjs ci --include-workspace-root --workspace=@iYusho/plugin
 
       - name: Build plugin SDK
         run: npm run build:client && npm run build:plugin
 
       - name: Run plugin SDK tests
-        run: npm run test --workspace=@getpaseo/plugin
+        run: npm run test --workspace=@iYusho/plugin
 
   typecheck:
     name: typecheck
@@ -211,9 +211,9 @@ jobs:
 
       - name: Verify public package contents
         run: |
-          npm pack --dry-run --ignore-scripts --workspace=@getpaseo/protocol
-          npm pack --dry-run --ignore-scripts --workspace=@getpaseo/client
-          npm pack --dry-run --ignore-scripts --workspace=@getpaseo/server
+          npm pack --dry-run --ignore-scripts --workspace=@iYusho/protocol
+          npm pack --dry-run --ignore-scripts --workspace=@iYusho/client
+          npm pack --dry-run --ignore-scripts --workspace=@iYusho/server
 
   # The locked Playwright installers do not support ubuntu-latest's Ubuntu 26.04.
   website-tests:
@@ -309,7 +309,7 @@ jobs:
         name: Install dependencies
         run: >-
           node scripts/npm-retry.mjs ci --include-workspace-root
-          --workspace=@getpaseo/server --workspace=@getpaseo/cli --workspace=@getpaseo/builtin-plugins
+          --workspace=@iYusho/server --workspace=@iYusho/cli --workspace=@getpaseo/builtin-plugins
 
       - &server_agent_clis
         name: Install agent CLIs for provider tests
@@ -322,7 +322,7 @@ jobs:
 
       - name: Run server tests
         if: ${{ needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false' }}
-        run: npm run test --workspace=@getpaseo/server
+        run: npm run test --workspace=@iYusho/server
         env: &server_test_env
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
 
@@ -334,7 +334,7 @@ jobs:
       - &server_hub_contract
         name: Run Hub CLI/daemon contract
         if: ${{ needs.changes.outputs.full == 'false' && needs.changes.outputs.server == 'false' && needs.changes.outputs.hub != 'false' }}
-        run: npm run test:hub-cli-contract --workspace=@getpaseo/server
+        run: npm run test:hub-cli-contract --workspace=@iYusho/server
 
   server-tests-windows:
     name: server-tests (windows-latest)
@@ -352,7 +352,7 @@ jobs:
 
       - name: Run server unit tests (shard 2/2)
         if: ${{ needs.changes.outputs.full != 'false' || needs.changes.outputs.server != 'false' }}
-        run: npm run test:unit --workspace=@getpaseo/server -- --shard=2/2
+        run: npm run test:unit --workspace=@iYusho/server -- --shard=2/2
         env: *server_test_env
 
       - *server_plugin_tests
@@ -375,11 +375,11 @@ jobs:
       - *server_build
 
       - name: Run server unit tests (shard 1/2)
-        run: npm run test:unit --workspace=@getpaseo/server -- --shard=1/2
+        run: npm run test:unit --workspace=@iYusho/server -- --shard=1/2
         env: *server_test_env
 
       - name: Run server integration tests
-        run: npm run test:integration --workspace=@getpaseo/server
+        run: npm run test:integration --workspace=@iYusho/server
         env: *server_test_env
 
   # Keep this job scoped to regressions reported on macOS.
@@ -403,7 +403,7 @@ jobs:
 
       - name: Run macOS regression tests
         run: |
-          npm run test:unit --workspace=@getpaseo/server -- \
+          npm run test:unit --workspace=@iYusho/server -- \
             src/server/file-observer \
             src/server/workspace-reconciliation-observation.test.ts \
             src/utils/checkout-git-identity.test.ts \
@@ -419,7 +419,7 @@ jobs:
 
       - name: Verify plugin compiler children are reaped
         run: |
-          npm run test:unit --workspace=@getpaseo/server -- \
+          npm run test:unit --workspace=@iYusho/server -- \
             src/server/plugins/index.posix.test.ts \
             -t "reaps compiler children" --bail=1
 
@@ -603,7 +603,7 @@ jobs:
       - name: Build server and static web export
         run: |
           npx concurrently --kill-others-on-fail --names server,web \
-            "npm run build --workspace=@getpaseo/server && npm run build --workspace=@getpaseo/cli" \
+            "npm run build --workspace=@iYusho/server && npm run build --workspace=@iYusho/cli" \
             "cd packages/app && PASEO_WEB_PROFILING=1 npx expo export --platform web"
 
       - name: Package E2E build outputs
@@ -800,7 +800,7 @@ jobs:
 
       # The local runner builds its dependencies and shards its own E2E files.
       - name: Run CLI E2E tests
-        run: npm run test:local --workspace=@getpaseo/cli
+        run: npm run test:local --workspace=@iYusho/cli
         env:
           NODE_COMPILE_CACHE: ${{ runner.temp }}/node-compile-cache
 
@@ -808,7 +808,7 @@ jobs:
       # (shorter than shard 2/3's E2E load), after its runner has built the server stack.
       - name: Run CLI source tests
         if: ${{ env.PASEO_CLI_TEST_SHARD == '1' }}
-        run: npm run test:unit --workspace=@getpaseo/cli
+        run: npm run test:unit --workspace=@iYusho/cli
 
       # The dependency watchers write build outputs, so run them after the parallel CLI tests.
       - name: Run dev watch shutdown regression

@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import type { UsageReportEntry } from "@getpaseo/protocol/messages";
+import type { UsageReportEntry } from "@iYusho/protocol/messages";
 import { UsageSourceRegistry } from "./index.js";
 import {
   CLAUDE_ISOLATING_FLAGS as SERVER_CLAUDE_ISOLATING_FLAGS,

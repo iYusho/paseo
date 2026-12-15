@@ -1,5 +1,5 @@
 {
-  "name": "@getpaseo/protocol",
+  "name": "@iYusho/protocol",
   "version": "0.21.4",
   "description": "Paseo shared protocol schemas and wire types",
   "license": "Apache-2.0",

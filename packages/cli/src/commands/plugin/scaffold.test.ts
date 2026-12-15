@@ -138,7 +138,7 @@ export async function hashFile(filePath: string) {
         ],
         scripts: { typecheck: "tsc --noEmit" },
         devDependencies: {
-          "@getpaseo/plugin": cliPackageJson.version,
+          "@iYusho/plugin": cliPackageJson.version,
           "@tanstack/react-query": "^5.90.11",
           "@types/node": "^20.9.0",
           "@types/react": "~19.2.0",
@@ -192,7 +192,7 @@ export async function hashFile(filePath: string) {
     await Promise.all([
       writeFile(
         path.join(directory, "shared", "inspect.ts"),
-        `import { defineRpc } from "@getpaseo/plugin";
+        `import { defineRpc } from "@iYusho/plugin";
 import { z } from "zod";
 
 export const inspect = defineRpc({
@@ -204,8 +204,8 @@ export const inspect = defineRpc({
       ),
       writeFile(
         path.join(directory, "server", "inspect.ts"),
-        `import type { PluginHandlerContext } from "@getpaseo/plugin/server";
-import type { RpcInput } from "@getpaseo/plugin";
+        `import type { PluginHandlerContext } from "@iYusho/plugin/server";
+import type { RpcInput } from "@iYusho/plugin";
 import { inspect } from "../shared/inspect";
 
 export async function inspectConfig(
@@ -220,8 +220,8 @@ export async function inspectConfig(
         path.join(directory, "client", "main.tsx"),
         `import React from "react";
 import { Text } from "react-native";
-import { Icon, Modal, useToast } from "@getpaseo/plugin/client/ui";
-import { type PluginAgentPanelProps, type PluginClientContext, type PluginSurfaceProps, useAgent, usePaseo, useWorkspace } from "@getpaseo/plugin/client";
+import { Icon, Modal, useToast } from "@iYusho/plugin/client/ui";
+import { type PluginAgentPanelProps, type PluginClientContext, type PluginSurfaceProps, useAgent, usePaseo, useWorkspace } from "@iYusho/plugin/client";
 import { inspect } from "../shared/inspect";
 
 export function Surface({ navigation }: PluginSurfaceProps) {
@@ -292,7 +292,7 @@ export function contributeClient(client: PluginClientContext) {
       ),
       writeFile(
         path.join(directory, "index.client.tsx"),
-        `import type { PluginClientContext } from "@getpaseo/plugin/client";
+        `import type { PluginClientContext } from "@iYusho/plugin/client";
 import { AgentPanel, contributeClient, Surface } from "./client/main";
 import { inspect } from "./shared/inspect";
 
@@ -322,7 +322,7 @@ export default function contribute(client: PluginClientContext) {
       ),
       writeFile(
         path.join(directory, "index.server.ts"),
-        `import type { PluginServerContext } from "@getpaseo/plugin/server";
+        `import type { PluginServerContext } from "@iYusho/plugin/server";
 import { inspectConfig } from "./server/inspect";
 import { inspect } from "./shared/inspect";
 
@@ -345,7 +345,7 @@ export default function contribute(server: PluginServerContext) {
     await writeFile(
       path.join(directory, "index.client.tsx"),
       `
-import type { PluginClientContext, PluginComposerPillProps } from "@getpaseo/plugin/client";
+import type { PluginClientContext, PluginComposerPillProps } from "@iYusho/plugin/client";
 
 export default function contribute(client: PluginClientContext) {
   const oldPill = {
@@ -428,7 +428,7 @@ export default function contribute(client: PluginClientContext) {
         ],
         scripts: { typecheck: "tsc --noEmit" },
         devDependencies: {
-          "@getpaseo/plugin": cliPackageJson.version,
+          "@iYusho/plugin": cliPackageJson.version,
           "@types/node": "^20.9.0",
           typescript: "^5.9.3",
           zod: "^4.4.3",

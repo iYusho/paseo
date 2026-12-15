@@ -101,7 +101,7 @@ import {
   resolveReleaseChannelStatus,
   type ReleaseChannelStatus,
 } from "@/desktop/updates/desktop-updates";
-import { NIGHTLY_RELEASE_TAG } from "@getpaseo/protocol/release-track";
+import { NIGHTLY_RELEASE_TAG } from "@iYusho/protocol/release-track";
 import { buildBugReportUrl } from "@/utils/bug-report";
 import { resolveAppVersion } from "@/utils/app-version";
 import { openChangelog } from "@/changelog";

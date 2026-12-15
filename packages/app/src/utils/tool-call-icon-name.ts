@@ -2,8 +2,8 @@ import type {
   McpToolIdentity,
   ToolCallDetail,
   ToolCallIconName,
-} from "@getpaseo/protocol/agent-types";
-import { isPaseoToolName } from "@getpaseo/protocol/tool-name-normalization";
+} from "@iYusho/protocol/agent-types";
+import { isPaseoToolName } from "@iYusho/protocol/tool-name-normalization";
 
 export type ToolCallIcon = ToolCallIconName | "paseo";
 

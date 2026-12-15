@@ -1,4 +1,4 @@
-import type { ConnectionOffer } from "@getpaseo/protocol/connection-offer";
+import type { ConnectionOffer } from "@iYusho/protocol/connection-offer";
 import {
   normalizeHostPort,
   normalizeLoopbackToLocalhost,
@@ -6,17 +6,17 @@ import {
   serializeConnectionUri,
   serializeRelayConnectionUri,
   shouldUseTlsForDefaultHostedRelay,
-} from "@getpaseo/protocol/daemon-endpoints";
+} from "@iYusho/protocol/daemon-endpoints";
 import {
   DirectTcpHostConnectionSchema,
   type DirectTcpHostConnection as WireDirectTcpHostConnection,
-} from "@getpaseo/protocol/host-connection-schema";
+} from "@iYusho/protocol/host-connection-schema";
 import {
   DEFAULT_SSH_DAEMON_PORT,
   serializeSshTransportUri,
   validatePort,
   validateSshHost,
-} from "@getpaseo/protocol/ssh-transport";
+} from "@iYusho/protocol/ssh-transport";
 import {
   type HostAppearance,
   defaultHostAppearance,
@@ -461,7 +461,7 @@ export function connectionFromListen(listen: string): HostConnection | null {
 }
 
 /**
- * The host connection string (`@getpaseo/protocol/host-target` grammar) that dials
+ * The host connection string (`@iYusho/protocol/host-target` grammar) that dials
  * this connection, or null for a routed connection, which has no address of its own.
  */
 export function hostConnectionUri(connection: HostConnection, serverId: string): string | null {

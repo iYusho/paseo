@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { PluginListingIndex, PluginListing } from "@getpaseo/protocol/plugin-registry";
+import type { PluginListingIndex, PluginListing } from "@iYusho/protocol/plugin-registry";
 import {
   ALL_CATEGORIES,
   featuredListings,

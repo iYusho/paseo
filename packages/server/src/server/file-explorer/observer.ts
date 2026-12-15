@@ -1,5 +1,5 @@
 import path from "node:path";
-import type { FileVersion } from "@getpaseo/protocol/messages";
+import type { FileVersion } from "@iYusho/protocol/messages";
 import { watchDirectory } from "../../utils/watch-directory.js";
 import { getExplorerFileVersion, resolveExplorerFilePath } from "./service.js";
 

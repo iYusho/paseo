@@ -6,7 +6,7 @@ import {
   StoredScheduleSchema,
   type ScheduleTarget,
   type StoredSchedule,
-} from "@getpaseo/protocol/schedule/types";
+} from "@iYusho/protocol/schedule/types";
 import { isPathInsideRoot } from "../../utils/path.js";
 import { writeJsonFileAtomic } from "../atomic-file.js";
 

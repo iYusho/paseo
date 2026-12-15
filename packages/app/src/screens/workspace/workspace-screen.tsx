@@ -23,7 +23,7 @@ import {
   useComposerTabFullscreen,
 } from "@/composer/editing-session";
 import { SheetHostScope } from "@/components/ui/isolated-bottom-sheet-modal";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { JsonValue } from "@iYusho/protocol/agent-types";
 import {
   memo,
   useCallback,
@@ -218,7 +218,7 @@ import { BAR_HEIGHT, supportsDesktopPaneSplits, useIsCompactFormFactor } from "@
 import { getIsElectron, isNative, isWeb } from "@/constants/platform";
 import { buildHostRootRoute, buildSettingsHostRoute } from "@/utils/host-routes";
 import { useWorkspaceTerminals } from "@/screens/workspace/terminals/use-workspace-terminals";
-import type { TerminalProfile } from "@getpaseo/protocol/messages";
+import type { TerminalProfile } from "@iYusho/protocol/messages";
 import {
   WorkspaceHeaderMenuDesktop,
   WorkspaceHeaderMenuMobile,

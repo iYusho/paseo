@@ -10,9 +10,9 @@ import {
   createHostTransportFactory,
   parseHostTarget,
   HostTransportBudget,
-} from "@getpaseo/client/node";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { DaemonTransportFactory } from "@getpaseo/client/internal/daemon-client-transport-types";
+} from "@iYusho/client/node";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { DaemonTransportFactory } from "@iYusho/client/internal/daemon-client-transport-types";
 import {
   HostSummarySchema,
   HostAddSchema,
@@ -21,13 +21,13 @@ import {
   type HostSummary,
   type HostAdd,
   type HostUpdate,
-} from "@getpaseo/protocol/hosts";
+} from "@iYusho/protocol/hosts";
 import {
   WSTunnelHelloMessageSchema,
   type DaemonPermission,
   type HelloClientPlatform,
   type WSHelloMessage,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import { webSocketProxyAgent } from "../network/index.js";
 
 function resolveNodeHostOs(platform: NodeJS.Platform): {

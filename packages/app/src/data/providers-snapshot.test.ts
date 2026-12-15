@@ -1,8 +1,8 @@
 import { createRequire } from "node:module";
 import { QueryClient, CancelledError, QueryObserver } from "@tanstack/react-query";
-import type { ProviderSnapshotEntry } from "@getpaseo/protocol/agent-types";
-import type { GetProvidersSnapshotResponseMessage } from "@getpaseo/protocol/messages";
-import { compactProviderSnapshot } from "@getpaseo/protocol/provider-snapshot-codec";
+import type { ProviderSnapshotEntry } from "@iYusho/protocol/agent-types";
+import type { GetProvidersSnapshotResponseMessage } from "@iYusho/protocol/messages";
+import { compactProviderSnapshot } from "@iYusho/protocol/provider-snapshot-codec";
 import { applyProvidersSnapshotUpdate } from "./push-router";
 import { createProviderSnapshotCache } from "./provider-snapshot-cache";
 import { providerSnapshotIcons, replaceProviderSnapshotIcons } from "@/data/provider-icons";

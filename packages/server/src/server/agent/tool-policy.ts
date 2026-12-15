@@ -1,4 +1,4 @@
-import type { McpToolRef, ToolPolicy, ToolRef } from "@getpaseo/protocol/agent-types";
+import type { McpToolRef, ToolPolicy, ToolRef } from "@iYusho/protocol/agent-types";
 import type { AgentPermissionRequest, AgentPermissionResponse } from "./agent-sdk-types.js";
 
 // Never blank: some providers abort the turn on a refusal that carries no message.

@@ -1,4 +1,4 @@
-import type { AgentAddress } from "@getpaseo/protocol/addresses";
+import type { AgentAddress } from "@iYusho/protocol/addresses";
 import { useHosts } from "@/runtime/host-runtime";
 import { DEFAULT_HOST_ICON, type HostBadgeModel } from "@/hosts/appearance";
 import { useHostBadges } from "@/hosts/use-host-badges";

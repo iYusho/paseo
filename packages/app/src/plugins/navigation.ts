@@ -5,7 +5,7 @@ import type {
   PluginOpenScreenInput,
   PluginPanelLocation,
   PluginScreenParams,
-} from "@getpaseo/plugin/client";
+} from "@iYusho/plugin/client";
 import { navigateToWorkspace } from "@/stores/navigation-active-workspace-store";
 import { usePanelStore } from "@/stores/panel-store";
 import { useWorkspaceLayoutStore } from "@/stores/workspace-layout-store";

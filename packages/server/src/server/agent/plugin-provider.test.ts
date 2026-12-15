@@ -14,7 +14,7 @@ import { createIdleRuntimeCleanup } from "./idle-runtime-cleanup/index.js";
 import { relative } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { runAcpProvider, type AcpStreamMessage } from "@getpaseo/plugin/server/acp";
+import { runAcpProvider, type AcpStreamMessage } from "@iYusho/plugin/server/acp";
 import type {
   ProviderCapability,
   ProviderConnection,
@@ -22,9 +22,9 @@ import type {
   ProviderEvent,
   ProviderInput,
   ProviderRegistration,
-} from "@getpaseo/plugin/server/provider";
+} from "@iYusho/plugin/server/provider";
 import { sendPreparedPromptToAgent, startAgentRun } from "./agent-prompt.js";
-import type { ToolPolicy } from "@getpaseo/protocol/agent-types";
+import type { ToolPolicy } from "@iYusho/protocol/agent-types";
 import { setImmediate as nextTurn } from "node:timers/promises";
 import { describe, expect, test, vi } from "vitest";
 import { createTestLogger } from "../../test-utils/test-logger.js";
@@ -36,7 +36,7 @@ import {
 import { toStoredAgentRecord } from "./agent-projections.js";
 import { AgentManager } from "./agent-manager.js";
 import { buildProviderRegistry } from "./provider-registry.js";
-import { ProviderOverrideSchema } from "@getpaseo/protocol/provider-config";
+import { ProviderOverrideSchema } from "@iYusho/protocol/provider-config";
 import { PluginAgentClientRegistry } from "./plugin-provider.js";
 import { runProviderRefreshWithDeadline } from "./provider-refresh-deadline.js";
 import {

@@ -1,5 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { isAgentTurnRunning } from "@getpaseo/protocol/agent-state-bucket";
+import { isAgentTurnRunning } from "@iYusho/protocol/agent-state-bucket";
 import { useSessionStore, type Agent } from "@/stores/session-store";
 import {
   isScheduleListForHost,

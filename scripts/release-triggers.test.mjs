@@ -263,7 +263,7 @@ test("a Nightly npm dispatch runs the publish job", () => {
   const inputs = {
     nightly_version: NIGHTLY_VERSION,
     nightly_commit: "0123456789abcdef0123456789abcdef01234567",
-    package: "@getpaseo/highlight",
+    package: "@iYusho/highlight",
     dry_run: false,
   };
   const github = { event_name: "workflow_dispatch", ref: "refs/heads/main", ref_name: "main" };

@@ -11,9 +11,9 @@ on:
       package:
         description: Package to publish
         type: choice
-        default: "@getpaseo/highlight"
+        default: "@iYusho/highlight"
         options:
-          - "@getpaseo/highlight"
+          - "@iYusho/highlight"
           - all
       canary_suffix:
         description: "Canary suffix (default: canary.<run_id>.<run_attempt>)"

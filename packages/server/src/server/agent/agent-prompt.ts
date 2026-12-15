@@ -6,8 +6,8 @@ import {
 import type { DirectSendResult } from "./agent-messages/delivery.js";
 import type { Logger } from "pino";
 
-import type { UploadedImage } from "@getpaseo/protocol/agent-types";
-import type { ActiveTurnBehavior, AgentAttachment } from "@getpaseo/protocol/messages";
+import type { UploadedImage } from "@iYusho/protocol/agent-types";
+import type { ActiveTurnBehavior, AgentAttachment } from "@iYusho/protocol/messages";
 import type { AgentPromptInput, AgentRunOptions } from "./agent-sdk-types.js";
 import type { AgentManager, AgentPromptSubmissionOptions, ManagedAgent } from "./agent-manager.js";
 import { ForegroundPromptStart } from "./agent-run-state.js";

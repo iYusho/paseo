@@ -1,8 +1,8 @@
 import { QueryClient } from "@tanstack/react-query";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { PluginNotificationOpenHandler } from "@getpaseo/plugin/client";
+import { PluginTranslationRuntime } from "@iYusho/plugin/client/host";
+import { createPaseoApi } from "@iYusho/client";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { PluginNotificationOpenHandler } from "@iYusho/plugin/client";
 import { describe, expect, it } from "vitest";
 import {
   openPluginNotification,

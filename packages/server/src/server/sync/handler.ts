@@ -6,8 +6,8 @@ import type {
   SyncResponseMeta,
   SyncResponsePayload,
   SyncUpdatePayload,
-} from "@getpaseo/protocol/sync/descriptor";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/sync/descriptor";
+import type { SessionOutboundMessage } from "@iYusho/protocol/messages";
 import type { OwnedSubscription, SessionDelivery } from "../session/owned-subscriptions/index.js";
 
 /** One change a backend publishes, at its sequence within the partition's epoch. */

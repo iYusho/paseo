@@ -1,4 +1,4 @@
-import type { PaseoAgentQueueItem } from "@getpaseo/client";
+import type { PaseoAgentQueueItem } from "@iYusho/client";
 import { afterEach, describe, expect, it } from "vitest";
 import { createAgentQueueModel } from "@/agent-queue/model";
 import { startAgentQueueDaemon, type AgentQueueDaemon } from "@/test/agent-queue-daemon";

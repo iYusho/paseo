@@ -5,9 +5,9 @@ import { hostname, tmpdir } from "node:os";
 import path from "node:path";
 import type { Command } from "commander";
 import { WebSocketServer } from "ws";
-import { readPersistedConfig } from "@getpaseo/server/configuration";
-import { readDaemonInstance } from "@getpaseo/server/daemon-control";
-import { isBearerTokenValidAsync } from "@getpaseo/server/auth";
+import { readPersistedConfig } from "@iYusho/server/configuration";
+import { readDaemonInstance } from "@iYusho/server/daemon-control";
+import { isBearerTokenValidAsync } from "@iYusho/server/auth";
 import {
   persistDaemonPasswordHash,
   runSetPasswordCommand,

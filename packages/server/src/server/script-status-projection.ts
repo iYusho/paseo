@@ -3,8 +3,8 @@ import type {
   ScriptStatusUpdateMessage,
   SessionOutboundMessage,
   WorkspaceScriptPayload,
-} from "@getpaseo/protocol/messages";
-import type { PaseoConfig } from "@getpaseo/protocol/paseo-config-schema";
+} from "@iYusho/protocol/messages";
+import type { PaseoConfig } from "@iYusho/protocol/paseo-config-schema";
 import { readPaseoConfigOrLastKnown } from "../utils/paseo-config-file.js";
 import { getScriptConfigs, isServiceScript } from "../utils/worktree.js";
 import type { ScriptHealthEntry, ScriptHealthState } from "./script-health-monitor.js";

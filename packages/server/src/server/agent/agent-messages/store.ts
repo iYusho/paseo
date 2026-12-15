@@ -1,4 +1,4 @@
-import type { AgentAttachment, QueuedProviderSwitch } from "@getpaseo/protocol/messages";
+import type { AgentAttachment, QueuedProviderSwitch } from "@iYusho/protocol/messages";
 import type { AgentPromptSource } from "./envelope.js";
 
 /** Maximum number of persisted queued/dispatching messages allowed per recipient. */

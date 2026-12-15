@@ -6,13 +6,13 @@ import {
   MAX_HOST_CHANNEL_FRAME_BYTES,
   encodeHostRouteFrame,
   type HostRouteFrame,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@iYusho/protocol/binary-frames/index";
 import {
   WSTunnelHelloMessageSchema,
   type DaemonPermission,
   type SessionInboundMessage,
   type SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 
 /** A logical socket has no network resources or authority of its own. */
 export class VirtualHostSocket extends EventEmitter {

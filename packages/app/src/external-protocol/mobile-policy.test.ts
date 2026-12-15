@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import type { ExternalProtocolStorage } from "@getpaseo/protocol/external-protocol-policy";
+import type { ExternalProtocolStorage } from "@iYusho/protocol/external-protocol-policy";
 import { createMobileExternalProtocolRuntime } from "./internal/mobile-policy";
 
 function createFakeStorage(initial: string[] = []): ExternalProtocolStorage & { data: string[] } {

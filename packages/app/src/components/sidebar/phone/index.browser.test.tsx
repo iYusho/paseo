@@ -1,5 +1,5 @@
-import type { UsageReportEntry } from "@getpaseo/protocol/messages";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { UsageReportEntry } from "@iYusho/protocol/messages";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { PortalProvider } from "@gorhom/portal";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -226,7 +226,7 @@ function installUsageHost(options: {
           requirements: { paseo: ">=0.8.0" },
           clientBundle: `(function(require) {
             const React = require("react");
-            const { SidebarRow } = require("@getpaseo/plugin/client/ui");
+            const { SidebarRow } = require("@iYusho/plugin/client/ui");
             return { default: function(client) {
               client.addSidebarHeaderItem({
                 id: "status",

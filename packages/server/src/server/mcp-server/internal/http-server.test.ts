@@ -7,7 +7,7 @@ import { Client as McpClient, StreamableHTTPClientTransport } from "@modelcontex
 import pino from "pino";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { z } from "zod";
-import type { DaemonPermission, McpServerAuthSettings } from "@getpaseo/protocol/messages";
+import type { DaemonPermission, McpServerAuthSettings } from "@iYusho/protocol/messages";
 import { openDaemonDatabase, type DaemonDatabase } from "../../database/index.js";
 import { CredentialStore, mcpServerSchema } from "./credential-store.js";
 import { createMcpServerHttpHandler, createMcpServerTunnelListener } from "./http-server.js";

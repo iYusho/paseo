@@ -8,7 +8,7 @@ import {
   type ComponentType,
   type ReactNode,
 } from "react";
-import { useFileText, type PluginFilePanelParams } from "@getpaseo/plugin/client";
+import { useFileText, type PluginFilePanelParams } from "@iYusho/plugin/client";
 import type { BuiltinFilePanelProps } from "../panels";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";

@@ -1,4 +1,4 @@
-import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
+import type { AgentPermissionRequest } from "@iYusho/protocol/agent-types";
 import { buildToolCallDisplayModel } from "@/utils/tool-call-display";
 
 /** An MCP request reads like its timeline row; anything else keeps the provider's wording. */

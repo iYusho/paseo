@@ -12,7 +12,7 @@ import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/
 import {
   DaemonClient as SocketDaemonClient,
   type WebSocketLike,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@iYusho/client/internal/daemon-client";
 import { createTestPaseoDaemon } from "./test-utils/paseo-daemon.js";
 import { getCheckoutShortstat } from "../utils/checkout-git.js";
 import { readPaseoWorktreeMetadata } from "../utils/worktree-metadata.js";
@@ -785,9 +785,9 @@ const timer = setInterval(() => {
     const viewer = await connect("setup-viewer");
     const sibling = await connect("setup-viewer");
     const quiet = await connect("setup-quiet");
-    const viewerMessages: import("@getpaseo/protocol/messages").SessionOutboundMessage[] = [];
-    const quietMessages: import("@getpaseo/protocol/messages").SessionOutboundMessage[] = [];
-    const siblingMessages: import("@getpaseo/protocol/messages").SessionOutboundMessage[] = [];
+    const viewerMessages: import("@iYusho/protocol/messages").SessionOutboundMessage[] = [];
+    const quietMessages: import("@iYusho/protocol/messages").SessionOutboundMessage[] = [];
+    const siblingMessages: import("@iYusho/protocol/messages").SessionOutboundMessage[] = [];
     viewer.subscribeRawMessages((message) => viewerMessages.push(message));
     quiet.subscribeRawMessages((message) => quietMessages.push(message));
     sibling.subscribeRawMessages((message) => siblingMessages.push(message));

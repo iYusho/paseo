@@ -1,4 +1,4 @@
-import type { PluginPanelParamsSchema, PluginPanelTargetParams } from "@getpaseo/plugin/client";
+import type { PluginPanelParamsSchema, PluginPanelTargetParams } from "@iYusho/plugin/client";
 import { z } from "zod";
 import type { EvaluatedPluginWorkspacePanelContribution, InstalledPlugin } from "../types";
 import type { PluginWorkspaceTabTarget } from "@/workspace-tabs/model";

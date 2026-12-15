@@ -1,13 +1,13 @@
 import { createHash } from "node:crypto";
 import { stat } from "node:fs/promises";
-import { execCommand } from "@getpaseo/plugin/server";
-import { runAcpProvider, type AcpTransformer } from "@getpaseo/plugin/server/acp";
+import { execCommand } from "@iYusho/plugin/server";
+import { runAcpProvider, type AcpTransformer } from "@iYusho/plugin/server/acp";
 import type {
   ProviderInstallationLaunch,
   ProviderLaunch,
   ProviderMode,
   ProviderRegistration,
-} from "@getpaseo/plugin/server/provider";
+} from "@iYusho/plugin/server/provider";
 import { z } from "zod";
 import { mapToolCall } from "./tool-calls.js";
 

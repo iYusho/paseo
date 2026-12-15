@@ -18,7 +18,7 @@ import {
   isWindowsCommandScript,
   windowsCommandLine,
   windowsCommandShell,
-} from "@getpaseo/plugin/internal/windows-command";
+} from "@iYusho/plugin/internal/windows-command";
 import { createExternalProcessEnv } from "../server/paseo-env.js";
 import {
   resolveExternalProcessPath,
@@ -39,11 +39,11 @@ import {
   type CaptureTerminalLinesResult,
 } from "./terminal-capture.js";
 import type { TerminalReplayOptions, TerminalReplayMetadata } from "./terminal-replay.js";
-import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
-import { TerminalInputModeTracker } from "@getpaseo/protocol/terminal-input-mode";
+import type { TerminalDefaultColors } from "@iYusho/protocol/messages";
+import { TerminalInputModeTracker } from "@iYusho/protocol/terminal-input-mode";
 import { TerminalActivityTracker } from "./activity/terminal-activity-tracker.js";
 import { resolveDefaultTerminalShell } from "./default-terminal-shell.js";
-import type { TerminalActivity, TerminalActivityState } from "@getpaseo/protocol/terminal-activity";
+import type { TerminalActivity, TerminalActivityState } from "@iYusho/protocol/terminal-activity";
 import {
   formatColorSchemeModeReport,
   formatColorSchemeReport,

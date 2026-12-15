@@ -1,4 +1,4 @@
-import type { WaitForFinishResult } from "@getpaseo/client/internal/daemon-client";
+import type { WaitForFinishResult } from "@iYusho/client/internal/daemon-client";
 import { afterEach, expect, test, vi } from "vitest";
 import { buildStoredAgentPayload } from "../../agent-projections.js";
 import type { AgentStreamEvent } from "../../agent-sdk-types.js";

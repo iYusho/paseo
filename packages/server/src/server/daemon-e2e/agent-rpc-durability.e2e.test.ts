@@ -5,7 +5,7 @@ import path from "node:path";
 import { expect, test } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
-import { createPaseoApi } from "@getpaseo/client";
+import { createPaseoApi } from "@iYusho/client";
 import { WebSocket } from "ws";
 
 import { createTestAgentClients } from "../test-utils/fake-agent-client.js";

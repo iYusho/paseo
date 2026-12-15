@@ -1,6 +1,6 @@
 import { Duplex, PassThrough } from "node:stream";
 import { describe, expect, test } from "vitest";
-import { NetworkTunnelCloseReason } from "@getpaseo/protocol/network-tunnel";
+import { NetworkTunnelCloseReason } from "@iYusho/protocol/network-tunnel";
 import {
   performSocks5Handshake,
   Socks5Error,

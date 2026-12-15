@@ -1,5 +1,5 @@
-import { defineRpc } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import { defineRpc } from "@iYusho/plugin";
+import type { PluginServerContext } from "@iYusho/plugin/server";
 import { z } from "zod";
 
 const state = defineRpc({

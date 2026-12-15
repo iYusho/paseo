@@ -1,5 +1,5 @@
 {
-  "name": "@getpaseo/cli",
+  "name": "@iYusho/cli",
   "version": "0.21.4",
   "description": "Paseo CLI - control your AI coding agents from the command line",
   "license": "Apache-2.0",
@@ -34,9 +34,9 @@
   },
   "dependencies": {
     "@clack/prompts": "1.1.0",
-    "@getpaseo/client": "0.21.4",
-    "@getpaseo/protocol": "0.21.4",
-    "@getpaseo/server": "0.21.4",
+    "@iYusho/client": "0.21.4",
+    "@iYusho/protocol": "0.21.4",
+    "@iYusho/server": "0.21.4",
     "chalk": "5.6.2",
     "commander": "12.1.0",
     "mime-types": "2.1.35",

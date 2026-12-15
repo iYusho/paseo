@@ -5,8 +5,8 @@ import type {
   PaseoWorkspace,
   PaseoWorkspaceHandle,
   PaseoWorkspaceCreateOptions,
-} from "@getpaseo/client";
-import type { PaseoTerminal, PaseoTerminalHandle } from "@getpaseo/client";
+} from "@iYusho/client";
+import type { PaseoTerminal, PaseoTerminalHandle } from "@iYusho/client";
 import type { PluginProjectSnapshot } from "../contracts.js";
 import type { AgentRef, ProjectRef, TerminalRef, WorkspaceRef } from "../refs.js";
 import type { PluginSidebarViewProps } from "./contracts.js";

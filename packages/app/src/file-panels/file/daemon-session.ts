@@ -1,5 +1,5 @@
-import type { DaemonClient, FileReadResult } from "@getpaseo/client/internal/daemon-client";
-import type { FileVersion } from "@getpaseo/protocol/messages";
+import type { DaemonClient, FileReadResult } from "@iYusho/client/internal/daemon-client";
+import type { FileVersion } from "@iYusho/protocol/messages";
 import { createAssistantImageFilePreviewAttachmentId } from "@/assistant-image/acquisition-cache";
 import {
   computeSampledByteFingerprint,

@@ -3,7 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { DaemonPermission, McpServerAccess } from "@getpaseo/protocol/messages";
+import type { DaemonPermission, McpServerAccess } from "@iYusho/protocol/messages";
 import { ActionRegistryProvider, createActionRegistry, createActionScopeStore } from "@/actions";
 import { ToastProvider } from "@/contexts/toast-context";
 import { i18n } from "@/i18n/i18next";

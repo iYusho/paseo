@@ -1,4 +1,4 @@
-import { isAgentBusy } from "@getpaseo/protocol/agent-state-bucket";
+import { isAgentBusy } from "@iYusho/protocol/agent-state-bucket";
 import type { Agent } from "@/stores/session-store";
 import type { ConfirmDialogInput } from "@/utils/confirm-dialog";
 

@@ -6,8 +6,8 @@ import { createTestAgentClients } from "../test-utils/fake-agent-client.js";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { afterEach, expect, test } from "vitest";
-import { createPaseoApi } from "@getpaseo/client";
-import { createHostClient, createHostChannelTransport } from "@getpaseo/client/node";
+import { createPaseoApi } from "@iYusho/client";
+import { createHostClient, createHostChannelTransport } from "@iYusho/client/node";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "../test-utils/paseo-daemon.js";
 import { readLocalCredential } from "../local-credential.js";
 import {
@@ -16,14 +16,14 @@ import {
 } from "../agent/agent-subscriptions/index.js";
 import { openDaemonDatabase } from "../database/index.js";
 import { existsSync } from "node:fs";
-import type { HostDirectory } from "@getpaseo/protocol/hosts";
+import type { HostDirectory } from "@iYusho/protocol/hosts";
 import { createServer as createTcpServer, type AddressInfo } from "node:net";
 import {
   decodeNetworkTunnelFrame,
   encodeNetworkTunnelFrame,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@getpaseo/protocol/network-tunnel";
+} from "@iYusho/protocol/network-tunnel";
 
 const cleanup: (() => Promise<unknown>)[] = [];
 
@@ -373,13 +373,13 @@ import {
   decodeTerminalStreamFrame,
   encodeTerminalStreamFrame,
   TerminalStreamOpcode,
-} from "@getpaseo/protocol/binary-frames/index";
+} from "@iYusho/protocol/binary-frames/index";
 import {
   WSOutboundMessageSchema,
   type SessionOutboundMessage,
   type SessionInboundMessage,
-} from "@getpaseo/protocol/messages";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@iYusho/protocol/messages";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
 class RoutePeer {
   readonly messages: SessionOutboundMessage[] = [];
   readonly bytes: Uint8Array[] = [];
@@ -601,7 +601,7 @@ test("server plugins use ordinary remote SDK operations and retain qualified sou
   await writeFile(
     join(directory, "index.server.ts"),
     `
-import { defineRpc } from "@getpaseo/plugin";
+import { defineRpc } from "@iYusho/plugin";
 import { randomBytes } from "node:crypto";
 import { inflateRawSync } from "node:zlib";
 import { z } from "zod";
@@ -952,7 +952,7 @@ import {
   generateKeyPair,
   openDaemonSecureChannel,
   type Transport,
-} from "@getpaseo/relay/e2ee";
+} from "@iYusho/relay/e2ee";
 test("a capability retry over a relay keeps the protected endpoint security it negotiated", async () => {
   const keys = generateKeyPair();
   const legacyReceived: unknown[] = [];
@@ -2769,7 +2769,7 @@ test("mixed asynchronous and synchronous receiver failures close only their host
 });
 
 test("a pre-write host budget rejection leaves sibling routes connected", async () => {
-  const { HostTransportBudget } = await import("@getpaseo/client/node");
+  const { HostTransportBudget } = await import("@iYusho/client/node");
   const b = await daemon();
   const origin = createHostClient(
     `127.0.0.1:${b.port}`,

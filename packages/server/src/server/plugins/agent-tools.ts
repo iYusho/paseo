@@ -6,7 +6,7 @@ import type {
   PluginNotifications,
   PluginSessionOpenRequest,
   PluginHookAgent,
-} from "@getpaseo/plugin/server";
+} from "@iYusho/plugin/server";
 import { toJsonSchemaCompat } from "@modelcontextprotocol/sdk/server/zod-json-schema-compat.js";
 
 export const agentToolMetadataSchema = z

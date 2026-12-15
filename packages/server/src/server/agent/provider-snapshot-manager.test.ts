@@ -8,7 +8,7 @@ import type {
   ProviderEvent,
   ProviderRegistration,
   ProviderLaunch,
-} from "@getpaseo/plugin/server/provider";
+} from "@iYusho/plugin/server/provider";
 
 import { isPlatform } from "../../test-utils/platform.js";
 import { createTestLogger } from "../../test-utils/test-logger.js";

@@ -9,7 +9,7 @@ import type {
   BrowserAutomationConsoleLogEntry,
   BrowserAutomationDialogEvent,
   BrowserAutomationExecuteRequest,
-} from "@getpaseo/protocol/browser-automation/rpc-schemas";
+} from "@iYusho/protocol/browser-automation/rpc-schemas";
 import type { BrowserWorkspaceScope } from "../browser-webviews/registry.js";
 import { BrowserSnapshotEngine } from "./snapshot-engine.js";
 import type {

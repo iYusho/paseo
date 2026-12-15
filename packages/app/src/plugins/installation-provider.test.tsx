@@ -1,4 +1,4 @@
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+import { PluginTranslationRuntime } from "@iYusho/plugin/client/host";
 import {
   usePaseo,
   useRpc,
@@ -6,17 +6,17 @@ import {
   useWorkspaceLayout,
   useWorkspaces,
   type PluginWorkspaceLayout,
-} from "@getpaseo/plugin/client";
-import { defineRpc } from "@getpaseo/plugin";
-import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+} from "@iYusho/plugin/client";
+import { defineRpc } from "@iYusho/plugin";
+import { createPaseoApi, type PaseoApi } from "@iYusho/client";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import { QueryClient } from "@tanstack/react-query";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
 import { z } from "zod";
-import type { PluginWorkspaceSnapshot } from "@getpaseo/plugin";
-import type { PluginClientStateSource } from "@getpaseo/plugin/client/host";
+import type { PluginWorkspaceSnapshot } from "@iYusho/plugin";
+import type { PluginClientStateSource } from "@iYusho/plugin/client/host";
 import type { ToastApi } from "@/components/toast-host";
 import { useSessionStore, type WorkspaceDescriptor } from "@/stores/session-store";
 import { useWorkspaceLayoutStore } from "@/stores/workspace-layout-store";

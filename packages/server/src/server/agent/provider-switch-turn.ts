@@ -1,5 +1,5 @@
-import type { UploadedImage } from "@getpaseo/protocol/agent-types";
-import type { QueuedProviderSwitch } from "@getpaseo/protocol/messages";
+import type { UploadedImage } from "@iYusho/protocol/agent-types";
+import type { QueuedProviderSwitch } from "@iYusho/protocol/messages";
 import type { Logger } from "pino";
 import {
   AgentAlreadyOnProviderError,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { TFunction } from "i18next";
-import type { DaemonSessionSummary } from "@getpaseo/protocol/daemon-clients";
+import type { DaemonSessionSummary } from "@iYusho/protocol/daemon-clients";
 import {
   formatAppDetail,
   formatAuthMethodLabel,

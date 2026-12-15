@@ -9,7 +9,7 @@ import type { ManagedAgent } from "../../agent/agent-manager.js";
 import type { AgentPermissionRequest, AgentSessionConfig } from "../../agent/agent-sdk-types.js";
 import { answerFromToolPolicy } from "../../agent/tool-policy.js";
 import { buildVoiceModeToolPolicy } from "../../voice-config.js";
-import type { ToolPolicy } from "@getpaseo/protocol/agent-types";
+import type { ToolPolicy } from "@iYusho/protocol/agent-types";
 import type { SessionOutboundMessage } from "../../messages.js";
 import type {
   SpeechToTextProvider,

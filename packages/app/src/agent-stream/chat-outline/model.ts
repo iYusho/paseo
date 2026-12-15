@@ -1,4 +1,4 @@
-import type { AgentTimelinePromptIndexPayload } from "@getpaseo/client/internal/daemon-client";
+import type { AgentTimelinePromptIndexPayload } from "@iYusho/client/internal/daemon-client";
 import {
   CHAT_OUTLINE_LIST_HEIGHT,
   CHAT_OUTLINE_LIST_PADDING_Y,

@@ -1,4 +1,4 @@
-import type { PaseoAgentQueueItem } from "@getpaseo/client";
+import type { PaseoAgentQueueItem } from "@iYusho/client";
 import { describe, expect, it } from "vitest";
 import { i18n } from "@/i18n/i18next";
 import { presentQueue } from "./view";

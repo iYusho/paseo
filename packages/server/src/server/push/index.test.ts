@@ -6,7 +6,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@iYusho/protocol/notification-preferences";
 
 import { createPushNotifications } from "./index.js";
 

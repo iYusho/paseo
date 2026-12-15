@@ -1,12 +1,12 @@
-import { ARCHIVE_HEAD_LIMIT, ArchivedAgentHead, ArchivedWorkspaceHead } from "@getpaseo/client";
-import type { FetchAgentHistoryEntry } from "@getpaseo/client/internal/daemon-client";
+import { ARCHIVE_HEAD_LIMIT, ArchivedAgentHead, ArchivedWorkspaceHead } from "@iYusho/client";
+import type { FetchAgentHistoryEntry } from "@iYusho/client/internal/daemon-client";
 import type {
   ArchivedAgentHeadItem,
   ArchivedWorkspaceHeadItem,
   ArchiveHeadMeta,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import {
   createMemoryCollectionBackend,
   createSyncTestHost,

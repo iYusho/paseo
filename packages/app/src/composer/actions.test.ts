@@ -7,7 +7,7 @@ import type {
   AgentAttachment,
   ForgeSearchItem,
   UploadedFileAttachment,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import type {
   AttachmentMetadata,
   ComposerAttachment,

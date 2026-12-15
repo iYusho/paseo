@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from "vitest";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { WebSocket } from "ws";
-import { DaemonRpcError } from "@getpaseo/client";
+import { DaemonRpcError } from "@iYusho/client";
 import { createTestPaseoDaemon, DaemonClient, type TestPaseoDaemon } from "./test-utils/index.js";
 import { hashDaemonPassword } from "./auth.js";
 import { DaemonPasswordStore } from "./auth/daemon-password-store.js";

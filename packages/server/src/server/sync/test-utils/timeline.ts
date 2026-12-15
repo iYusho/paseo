@@ -4,7 +4,7 @@ import {
   type SyncCursor,
   type SyncPageRequest,
   type SyncUpdatePayload,
-} from "@getpaseo/protocol/sync/descriptor";
+} from "@iYusho/protocol/sync/descriptor";
 import type { SyncBackend, SyncLiveFrame, SyncReadResult } from "../handler.js";
 
 // A chat-timeline-shaped stream for proving the sync primitive: an append log of rows that page

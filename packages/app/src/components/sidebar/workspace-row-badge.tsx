@@ -1,4 +1,4 @@
-import type { WorkspaceRowBadgeTone } from "@getpaseo/plugin/client/ui";
+import type { WorkspaceRowBadgeTone } from "@iYusho/plugin/client/ui";
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";

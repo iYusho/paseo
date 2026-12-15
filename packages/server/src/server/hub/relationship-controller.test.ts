@@ -5,7 +5,7 @@ import { platform, tmpdir } from "node:os";
 import path from "node:path";
 import pino from "pino";
 import { afterEach, describe, expect, test } from "vitest";
-import { DaemonRpcError } from "@getpaseo/client";
+import { DaemonRpcError } from "@iYusho/client";
 import {
   OWNER_PERMISSIONS,
   PermissionCeilingError,

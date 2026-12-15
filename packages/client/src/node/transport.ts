@@ -8,8 +8,8 @@ import {
   parseHostTarget,
   type HostTarget,
   type HostTransportSpec,
-} from "@getpaseo/protocol/host-target";
-import type { SecurityMode } from "@getpaseo/relay/e2ee";
+} from "@iYusho/protocol/host-target";
+import type { SecurityMode } from "@iYusho/relay/e2ee";
 import { createWebSocketTransportFactory } from "../daemon-client-websocket-transport.js";
 import type {
   DaemonTransport,
@@ -257,7 +257,7 @@ export function createHostTransportFactory(
         return socket as unknown as WebSocketLike;
       });
       if (socketTarget.offer) {
-        // Load relay E2EE crypto lazily so local TCP/Unix/SSH clients never import @getpaseo/relay.
+        // Load relay E2EE crypto lazily so local TCP/Unix/SSH clients never import @iYusho/relay.
         const { createRelayE2eeTransportFactory } =
           await import("../daemon-client-relay-e2ee-transport.js");
         if (scope.closed) return null;

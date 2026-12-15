@@ -4,9 +4,9 @@ import type {
   AgentPermissionResponse,
   AgentSessionConfig,
   JsonValue,
-} from "@getpaseo/protocol/agent-types";
-import type { PaseoApi } from "@getpaseo/client";
-import type { WorkspaceCreateRequest } from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/agent-types";
+import type { PaseoApi } from "@iYusho/client";
+import type { WorkspaceCreateRequest } from "@iYusho/protocol/messages";
 
 export interface PluginHookContext {
   paseo: PaseoApi;

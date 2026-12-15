@@ -3,7 +3,7 @@ import type {
   McpServerAccess,
   McpServerStatus,
   SessionOutboundMessage,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import {
   createMcpServerModel,
   type McpServerClient,

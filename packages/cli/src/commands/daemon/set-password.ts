@@ -1,14 +1,14 @@
 import path from "node:path";
 import type { Command } from "commander";
 import { isCancel, password as passwordPrompt } from "@clack/prompts";
-import { DaemonRpcError } from "@getpaseo/client";
-import { DAEMON_PASSWORD_MAX_UTF8_BYTES, hashDaemonPassword } from "@getpaseo/server/auth";
+import { DaemonRpcError } from "@iYusho/client";
+import { DAEMON_PASSWORD_MAX_UTF8_BYTES, hashDaemonPassword } from "@iYusho/server/auth";
 import {
   readPersistedConfig,
   savePersistedConfig,
   type PersistedConfig,
-} from "@getpaseo/server/configuration";
-import { readDaemonInstance, resolvePaseoHome } from "@getpaseo/server/daemon-control";
+} from "@iYusho/server/configuration";
+import { readDaemonInstance, resolvePaseoHome } from "@iYusho/server/daemon-control";
 import { connectToDaemon, resolveDaemonPassword } from "../../utils/client.js";
 import type {
   CommandError,

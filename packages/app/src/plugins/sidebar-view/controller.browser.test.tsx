@@ -1,9 +1,9 @@
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Text } from "react-native";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+import { createPaseoApi } from "@iYusho/client";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import { PluginTranslationRuntime } from "@iYusho/plugin/client/host";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";

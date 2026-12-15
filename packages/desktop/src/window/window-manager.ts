@@ -8,7 +8,7 @@ import {
   ipcMain,
   nativeTheme,
 } from "electron";
-import { classifyLink } from "@getpaseo/protocol/link-classification";
+import { classifyLink } from "@iYusho/protocol/link-classification";
 
 import type { WindowState, WindowStateStore } from "../settings/window-state.js";
 import type { DesktopWindowChromeMode } from "./chrome.js";

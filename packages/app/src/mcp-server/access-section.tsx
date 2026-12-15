@@ -10,7 +10,7 @@ import {
   type McpServerConfigureAuthPatch,
   type McpServerCredential,
   type McpServerStatus,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import {
   SettingsAction,
   SettingsCard,

@@ -1,5 +1,5 @@
 import { router, type Href } from "expo-router";
-import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
+import type { PaseoInternalLinkTarget } from "@iYusho/protocol/internal-link";
 import { navigateToWorkspace } from "@/stores/navigation-active-workspace-store";
 import { decodeWorkspaceIdFromPathSegment } from "@/utils/host-routes";
 import { navigateToAgent, type NavigateToAgentInput } from "@/utils/navigate-to-agent";

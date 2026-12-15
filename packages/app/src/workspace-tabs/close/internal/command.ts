@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { JsonValue } from "@getpaseo/protocol/agent-types";
-import { getOpenAgentTabLabel } from "@getpaseo/protocol/agent-labels";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { JsonValue } from "@iYusho/protocol/agent-types";
+import { getOpenAgentTabLabel } from "@iYusho/protocol/agent-labels";
 import { createStore } from "zustand/vanilla";
 import type { DismissToast } from "@/components/toast-host";
 import { getDesktopHost } from "@/desktop/host";

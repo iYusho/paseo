@@ -1,5 +1,5 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { PluginSubscribe } from "@getpaseo/plugin/client/host";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { PluginSubscribe } from "@iYusho/plugin/client/host";
 import {
   createMutableServerChannel,
   observeOnServerChannel,

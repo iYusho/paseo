@@ -1,4 +1,4 @@
-import type { ProjectSuggestion } from "@getpaseo/protocol/messages";
+import type { ProjectSuggestion } from "@iYusho/protocol/messages";
 
 export type { ProjectSuggestion };
 

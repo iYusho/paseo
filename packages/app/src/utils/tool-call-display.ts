@@ -2,4 +2,4 @@ export {
   buildToolCallDisplayModel,
   type ToolCallDisplayInput,
   type ToolCallDisplayModel,
-} from "@getpaseo/protocol/tool-call-display";
+} from "@iYusho/protocol/tool-call-display";

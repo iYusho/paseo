@@ -20,13 +20,13 @@ import ShieldAlert from "lucide-react-native/icons/shield-alert";
 import ShieldCheck from "lucide-react-native/icons/shield-check";
 import ShieldOff from "lucide-react-native/icons/shield-off";
 import Trash2 from "lucide-react-native/icons/trash";
-import type { PluginListItem, PluginLogEntry } from "@getpaseo/protocol/messages";
+import type { PluginListItem, PluginLogEntry } from "@iYusho/protocol/messages";
 import {
   pluginReportBugUrl,
   pluginSafeHttpsUrl,
   pluginSafeLinks,
   type PluginListing,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@iYusho/protocol/plugin-registry";
 import {
   AdaptiveModalSheet,
   SheetHeaderIconButton,

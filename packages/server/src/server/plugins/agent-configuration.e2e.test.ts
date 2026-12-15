@@ -357,7 +357,7 @@ test("a create hook reads launch-wrap support for a plugin provider that never c
     // connect() always fails, so nothing negotiated over a connection can reach the snapshot.
     await writeFile(
       path.join(directory, "index.server.ts"),
-      `import { runAcpProvider } from "@getpaseo/plugin/server/acp";
+      `import { runAcpProvider } from "@iYusho/plugin/server/acp";
 let connects = 0;
 export default function contribute(server) {
   const acp = runAcpProvider({ id: "wrap-acp", label: "Wrap ACP", command: [process.execPath, "--version"] });

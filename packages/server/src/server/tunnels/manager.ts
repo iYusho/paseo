@@ -5,8 +5,8 @@ import type {
   TunnelProviderStatus,
   TunnelStability,
   TunnelTarget,
-} from "@getpaseo/plugin/server";
-import type { TunnelExposure, TunnelProviderInfo } from "@getpaseo/protocol/tunnels";
+} from "@iYusho/plugin/server";
+import type { TunnelExposure, TunnelProviderInfo } from "@iYusho/protocol/tunnels";
 import type pino from "pino";
 
 const DEFAULT_READY_TIMEOUT_MS = 30_000;

@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PortalProvider } from "@gorhom/portal";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import React from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { Text, View } from "react-native";

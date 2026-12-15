@@ -1,8 +1,8 @@
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { SyncResponsePayload } from "@getpaseo/protocol/sync/descriptor";
-import { AgentQueueCollection } from "@getpaseo/protocol/sync/resources";
+import type { SyncResponsePayload } from "@iYusho/protocol/sync/descriptor";
+import { AgentQueueCollection } from "@iYusho/protocol/sync/resources";
 import { afterEach, describe, expect, test } from "vitest";
 // The daemon side of these proofs is the server's own sync code; the client never ships it.
 import type { PersistedQueuedMessage } from "../../../server/src/server/agent/agent-messages/store.js";

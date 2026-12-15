@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonHelloRejection } from "@iYusho/client/internal/daemon-client";
 import {
   dismissHostRefusalSheet,
   getActiveRefusalHostServerId,

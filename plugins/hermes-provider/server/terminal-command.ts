@@ -1,4 +1,4 @@
-import type { AcpToolCallSnapshot, AcpTransformer } from "@getpaseo/plugin/server/acp";
+import type { AcpToolCallSnapshot, AcpTransformer } from "@iYusho/plugin/server/acp";
 import { z } from "zod";
 
 const commandInput = z.object({ command: z.string() });

@@ -1,4 +1,4 @@
-import type { PaseoApi } from "@getpaseo/client";
+import type { PaseoApi } from "@iYusho/client";
 import type { z } from "zod";
 import type { PluginHookAgent } from "./lifecycle.js";
 import type { PluginNotifications } from "./notifications.js";

@@ -7,10 +7,10 @@ import {
   DaemonClient,
   type OwnedSubscription,
   type WebSocketLike,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@iYusho/client/internal/daemon-client";
 import { afterEach, expect, test } from "vitest";
-import { defineRpc } from "@getpaseo/plugin";
-import { callPluginRpc } from "@getpaseo/plugin/client/host";
+import { defineRpc } from "@iYusho/plugin";
+import { callPluginRpc } from "@iYusho/plugin/client/host";
 import { z } from "zod";
 import { resolveDaemonVersion } from "../daemon-version.js";
 import { createTestPaseoDaemon, type TestPaseoDaemon } from "../test-utils/paseo-daemon.js";
@@ -19,8 +19,8 @@ const PLUGIN_ID = "subscriptions";
 
 // Written as an author writes a plugin: one contract per name, handlers that read like English.
 const SERVER_ENTRY = `
-import { defineRpc, defineSubscription } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import { defineRpc, defineSubscription } from "@iYusho/plugin";
+import type { PluginServerContext } from "@iYusho/plugin/server";
 import { z } from "zod";
 
 const ticks = defineSubscription({
@@ -495,8 +495,8 @@ test("one name cannot serve both an RPC and a subscription", async () => {
     const directory = await writePlugin(
       "collision",
       `
-import { defineRpc, defineSubscription } from "@getpaseo/plugin";
-import type { PluginServerContext } from "@getpaseo/plugin/server";
+import { defineRpc, defineSubscription } from "@iYusho/plugin";
+import type { PluginServerContext } from "@iYusho/plugin/server";
 import { z } from "zod";
 
 export default function contribute(server: PluginServerContext) {

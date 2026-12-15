@@ -3,8 +3,8 @@ import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test, expect } from "vitest";
-import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
-import { serializeRelayConnectionUri } from "@getpaseo/protocol/daemon-endpoints";
+import { parseConnectionOfferFromUrl } from "@iYusho/protocol/connection-offer";
+import { serializeRelayConnectionUri } from "@iYusho/protocol/daemon-endpoints";
 import { resolveLocalPairingOffer } from "./pair.js";
 
 test("offline pairing requires relay consent and saves it in the selected home", async () => {

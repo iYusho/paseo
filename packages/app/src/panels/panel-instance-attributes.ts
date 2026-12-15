@@ -1,4 +1,4 @@
-import type { PluginTab } from "@getpaseo/plugin/client";
+import type { PluginTab } from "@iYusho/plugin/client";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useStableEvent } from "@/hooks/use-stable-event";
 import { usePaneContext } from "@/panels/pane-context";

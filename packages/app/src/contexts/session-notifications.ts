@@ -3,13 +3,13 @@ import {
   type AgentAttentionNotificationPayload,
   type AgentAttentionReason,
   type NotificationPermissionRequest,
-} from "@getpaseo/protocol/agent-attention-notification";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/agent-attention-notification";
+import type { SessionOutboundMessage } from "@iYusho/protocol/messages";
 import {
   normalizeNotificationPreferences,
   shouldDeliverNotification,
   type NotificationPreferences,
-} from "@getpaseo/protocol/notification-preferences";
+} from "@iYusho/protocol/notification-preferences";
 import type { QueryClient } from "@tanstack/react-query";
 import { APP_SETTINGS_QUERY_KEY, type AppSettings } from "@/hooks/use-settings/storage";
 import type { SessionState } from "@/stores/session-store";

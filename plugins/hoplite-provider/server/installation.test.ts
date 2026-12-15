@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import type { ProviderInstallationLaunch } from "@getpaseo/plugin/server/provider";
+import type { ProviderInstallationLaunch } from "@iYusho/plugin/server/provider";
 import { createHopliteInstallation } from "./installation.js";
 
 const temporary: string[] = [];

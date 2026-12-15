@@ -8,7 +8,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaInsetsContext } from "react-native-safe-area-context";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import { CoreActionsProvider } from "@/core-actions";
 import { SidebarModelProvider, useSidebarListModel } from "@/components/sidebar/sidebar-model";
 import { ToastProvider } from "@/contexts/toast-context";

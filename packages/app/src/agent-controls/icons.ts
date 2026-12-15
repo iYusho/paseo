@@ -12,7 +12,7 @@ import ShieldPlus from "lucide-react-native/icons/shield-plus";
 import ShieldQuestionMark from "lucide-react-native/icons/shield-question-mark";
 import Zap from "lucide-react-native/icons/zap";
 import { isLucideIconName, pluginIconComponent } from "@/plugins/icons";
-import { getModeVisuals, type AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
+import { getModeVisuals, type AgentProviderDefinition } from "@iYusho/protocol/provider-manifest";
 
 export interface AgentControlIconProps {
   size: number;

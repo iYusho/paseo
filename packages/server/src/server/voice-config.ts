@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from "node:util";
-import type { ToolPolicy, ToolRef } from "@getpaseo/protocol/agent-types";
+import type { ToolPolicy, ToolRef } from "@iYusho/protocol/agent-types";
 
 import { PASEO_MCP_SERVER_NAME } from "./agent/runtime-mcp-config.js";
 

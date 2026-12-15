@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DAEMON_PERMISSIONS } from "@getpaseo/protocol/messages";
+import { DAEMON_PERMISSIONS } from "@iYusho/protocol/messages";
 import { formatConnectedDuration, summarizePermissions } from "./scope-summary";
 
 describe("summarizePermissions", () => {

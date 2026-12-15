@@ -1,7 +1,7 @@
-import type { PluginSubscriptionContract } from "@getpaseo/plugin";
-import type { PluginSubscriptionContext } from "@getpaseo/plugin/server";
-import type { PaseoApi } from "@getpaseo/client";
-import { assertPluginWireValue } from "@getpaseo/protocol/binary-frames/index";
+import type { PluginSubscriptionContract } from "@iYusho/plugin";
+import type { PluginSubscriptionContext } from "@iYusho/plugin/server";
+import type { PaseoApi } from "@iYusho/client";
+import { assertPluginWireValue } from "@iYusho/protocol/binary-frames/index";
 import type { PluginProcessMessage, PluginProcessRequest } from "./plugin-process-protocol.js";
 
 export type PluginSubscriptionHandler = (

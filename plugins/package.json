@@ -8,7 +8,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@getpaseo/plugin": "*",
+    "@iYusho/plugin": "*",
     "zod": "4.6.7"
   },
   "devDependencies": {

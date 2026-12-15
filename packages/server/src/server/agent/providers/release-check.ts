@@ -1,5 +1,5 @@
 import { realpath } from "node:fs/promises";
-import type { ProviderUpdateCheck } from "@getpaseo/plugin/server/provider";
+import type { ProviderUpdateCheck } from "@iYusho/plugin/server/provider";
 
 /**
  * Returns the newest version a provider's release channel offers for the installed executable.

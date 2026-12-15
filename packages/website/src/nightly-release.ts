@@ -1,4 +1,4 @@
-import { isNightlyVersion, NIGHTLY_RELEASE_TAG } from "@getpaseo/protocol/release-track";
+import { isNightlyVersion, NIGHTLY_RELEASE_TAG } from "@iYusho/protocol/release-track";
 
 const NIGHTLY_RELEASE_URL = `https://github.com/getpaseo/paseo/releases/download/${NIGHTLY_RELEASE_TAG}`;
 const NIGHTLY_RECORD_URL = `${NIGHTLY_RELEASE_URL}/nightly.json`;

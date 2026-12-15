@@ -1,4 +1,4 @@
-import { BrowserAutomationHostCapabilitySchema } from "@getpaseo/protocol/browser-automation/capabilities";
+import { BrowserAutomationHostCapabilitySchema } from "@iYusho/protocol/browser-automation/capabilities";
 import {
   AgentCreateFailedStatusPayloadSchema,
   AgentCreatedStatusPayloadSchema,
@@ -10,8 +10,8 @@ import {
   SessionInboundMessageSchema,
   ShutdownRequestedStatusPayloadSchema,
   parseServerInfoStatusPayload,
-} from "@getpaseo/protocol/messages";
-import { validateWSOutboundMessage } from "@getpaseo/protocol/validation/ws-outbound";
+} from "@iYusho/protocol/messages";
+import { validateWSOutboundMessage } from "@iYusho/protocol/validation/ws-outbound";
 import type { DaemonProtocolCodec } from "./daemon-protocol-codec.js";
 
 export const strictProtocolCodec: DaemonProtocolCodec = {

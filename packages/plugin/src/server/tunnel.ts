@@ -1,4 +1,4 @@
-import type { PaseoApi } from "@getpaseo/client";
+import type { PaseoApi } from "@iYusho/client";
 
 export type TunnelStability = "ephemeral" | "stable";
 

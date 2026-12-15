@@ -11,7 +11,7 @@ import { curateAgentActivity } from "./activity-curator.js";
 import { selectItemsByProjectedLimit } from "./timeline-projection.js";
 import type { AgentStorage, StoredAgentRecord } from "./agent-storage.js";
 import { serializeAgentSnapshot } from "../messages.js";
-import { StoredScheduleSchema } from "@getpaseo/protocol/schedule/types";
+import { StoredScheduleSchema } from "@iYusho/protocol/schedule/types";
 
 export const AgentProviderEnum = z.string();
 

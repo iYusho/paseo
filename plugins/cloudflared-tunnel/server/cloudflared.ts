@@ -4,7 +4,7 @@ import {
   terminateProcess,
   type TunnelProviderRegistration,
   type TunnelProviderStatus,
-} from "@getpaseo/plugin/server";
+} from "@iYusho/plugin/server";
 import type { CloudflaredSettings } from "../shared/settings.js";
 
 const CLOUDFLARED_INSTALL_URL =

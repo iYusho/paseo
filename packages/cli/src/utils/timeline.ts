@@ -1,5 +1,5 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { AgentTimelineItem } from "@iYusho/protocol/agent-types";
 import { createDaemonConnectionLostError, isDaemonConnectionLostError } from "./wait-for-stop.js";
 
 export const LIVE_HISTORY_FETCH_TIMEOUT_MS = 2_000;

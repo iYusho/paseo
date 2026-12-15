@@ -6,7 +6,7 @@ import type {
   CheckoutPrMergeMethod,
   CheckoutStatusResponse,
   PullRequestMergeable,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 
 import type { MergeCapability } from "./merge-capability";
 

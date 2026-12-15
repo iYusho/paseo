@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import {
   isPaseoInternalLinkTarget,
   type PaseoInternalLinkTarget,
-} from "@getpaseo/protocol/internal-link";
+} from "@iYusho/protocol/internal-link";
 import { listenToDesktopEvent } from "@/desktop/electron/events";
 import { getDesktopHost } from "@/desktop/host";
 import { useStableEvent } from "@/hooks/use-stable-event";

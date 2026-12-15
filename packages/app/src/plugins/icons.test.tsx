@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import type { PluginIconProps } from "@getpaseo/plugin";
-import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
+import { createPaseoApi } from "@iYusho/client";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { PluginIconProps } from "@iYusho/plugin";
+import { PluginTranslationRuntime } from "@iYusho/plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
 import { act, cleanup, render, renderHook, waitFor } from "@testing-library/react";
 import Bot from "lucide-react-native/icons/bot";
@@ -210,7 +210,7 @@ describe("ProviderIcon", () => {
     const evaluated = runPluginClientBundle(
       { serverId: "host-a", pluginId: "icons-test" },
       `(function(require) {
-        const { ProviderIcon } = require("@getpaseo/plugin/client/ui");
+        const { ProviderIcon } = require("@iYusho/plugin/client/ui");
         return {
           default: function(plugin) {
             plugin.addSurface("main", function() { return null; });

@@ -3,7 +3,7 @@ import type { TFunction } from "i18next";
 import type {
   KnownPluginFundingPlatform,
   ResolvedPluginFundingLink,
-} from "@getpaseo/protocol/plugin-registry";
+} from "@iYusho/protocol/plugin-registry";
 import { PluginContentLink } from "./overview";
 
 const ICON_PATHS: Record<

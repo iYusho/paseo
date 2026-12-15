@@ -7,14 +7,14 @@ import type {
   ProviderInstallationUpdateCheck,
   ProviderInstallationUpdateCleared,
   ProviderInstallationUpdateProgress,
-} from "@getpaseo/protocol/messages";
+} from "@iYusho/protocol/messages";
 import {
   ProviderInspectionSchema,
   ProviderUpdateCheckSchema,
   ProviderUpdateReportSchema,
   ProviderUpdateResultSchema,
   type ProviderUpdateResult,
-} from "@getpaseo/plugin/server/provider";
+} from "@iYusho/plugin/server/provider";
 import type {
   AgentClient,
   AgentClientInstallationContext,

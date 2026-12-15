@@ -6,18 +6,18 @@ import { writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { deflateRawSync } from "node:zlib";
-import { createPaseoApi } from "@getpaseo/client";
-import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
-import { createHostChannelTransport } from "@getpaseo/client/node";
-import { ConnectionOfferSchema } from "@getpaseo/protocol/connection-offer";
-import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
+import { createPaseoApi } from "@iYusho/client";
+import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import { createHostChannelTransport } from "@iYusho/client/node";
+import { ConnectionOfferSchema } from "@iYusho/protocol/connection-offer";
+import { buildRelayWebSocketUrl } from "@iYusho/protocol/daemon-endpoints";
 import {
   DEFAULT_FRAME_COMPRESSION_MIN_BYTES,
   FRAME_CODEC_DEFLATE_RAW,
   type FrameCodec,
-} from "@getpaseo/protocol/frame-transport";
-import { createNodeDeflateRawCodec } from "@getpaseo/protocol/node-frame-codec";
-import { createWebDeflateRawCodec } from "@getpaseo/protocol/web-frame-codec";
+} from "@iYusho/protocol/frame-transport";
+import { createNodeDeflateRawCodec } from "@iYusho/protocol/node-frame-codec";
+import { createWebDeflateRawCodec } from "@iYusho/protocol/web-frame-codec";
 import { describe, expect, test } from "vitest";
 import { WebSocket, WebSocketServer } from "ws";
 import { generateLocalPairingOffer } from "../pairing-offer.js";

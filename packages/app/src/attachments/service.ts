@@ -1,4 +1,4 @@
-import type { UploadedFileAttachment } from "@getpaseo/protocol/messages";
+import type { UploadedFileAttachment } from "@iYusho/protocol/messages";
 import {
   collectPinnedUploadAttachmentIds,
   collectRetainedAttachmentIds,

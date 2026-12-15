@@ -1,5 +1,5 @@
-import { nativeWebSocketFactory } from "@getpaseo/client/internal/daemon-client-websocket-transport";
-import type { WebSocketFactory } from "@getpaseo/client/internal/daemon-client-transport-types";
+import { nativeWebSocketFactory } from "@iYusho/client/internal/daemon-client-websocket-transport";
+import type { WebSocketFactory } from "@iYusho/client/internal/daemon-client-transport-types";
 
 export function withIpv6HandshakeHeaders(nativeFactory: WebSocketFactory): WebSocketFactory {
   const factory: WebSocketFactory = (url, options) => {

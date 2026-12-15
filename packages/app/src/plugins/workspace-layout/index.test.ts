@@ -1,10 +1,10 @@
-import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
 import {
   PluginWorkspaceUnavailableError,
   type PluginPanelTarget,
   type PluginTabPlacement,
   type PluginWorkspaceLayout,
-} from "@getpaseo/plugin/client";
+} from "@iYusho/plugin/client";
 import type { NavigationContainerRefWithCurrent } from "expo-router/react-navigation";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { registerWorkspaceRouteNavigationRef } from "@/navigation/workspace-route-navigation";

@@ -4,7 +4,7 @@ import { View } from "react-native";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
-import type { ForgeSearchItem, ForgeSearchResponse } from "@getpaseo/protocol/messages";
+import type { ForgeSearchItem, ForgeSearchResponse } from "@iYusho/protocol/messages";
 import type { UserComposerAttachment } from "@/attachments/types";
 import { Button } from "@/components/ui/button";
 import { toggleForgeAttachmentFromPicker } from "@/composer/actions";

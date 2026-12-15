@@ -1,4 +1,4 @@
-import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import type { AgentSnapshotPayload } from "@iYusho/protocol/messages";
 
 export type SubscriptionObservationEvent =
   | {

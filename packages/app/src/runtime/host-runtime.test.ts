@@ -9,17 +9,17 @@ import type {
   DaemonTransport,
   FetchAgentsEntry,
   FetchAgentsOptions,
-} from "@getpaseo/client/internal/daemon-client";
+} from "@iYusho/client/internal/daemon-client";
 import {
   DaemonAuthenticationError,
   DaemonClient,
   DaemonHelloRejectedError,
   type DaemonHelloRejection,
-} from "@getpaseo/client/internal/daemon-client";
-import type { HostDirectory } from "@getpaseo/protocol/hosts";
-import type { ConnectionOffer } from "@getpaseo/protocol/connection-offer";
-import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
-import type { AgentPermissionRequest } from "@getpaseo/protocol/agent-types";
+} from "@iYusho/client/internal/daemon-client";
+import type { HostDirectory } from "@iYusho/protocol/hosts";
+import type { ConnectionOffer } from "@iYusho/protocol/connection-offer";
+import type { SessionOutboundMessage } from "@iYusho/protocol/messages";
+import type { AgentPermissionRequest } from "@iYusho/protocol/agent-types";
 import type { HostConnection, HostProfile } from "@/types/host-connection";
 import { defaultHostAppearance } from "@/hosts/appearance";
 import { useSessionStore, type Agent } from "@/stores/session-store";
