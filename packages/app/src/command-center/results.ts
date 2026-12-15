@@ -4,7 +4,8 @@ import {
   textFieldsMatchClass,
   tokenizeQuery,
 } from "@getpaseo/protocol/search/text-match";
-import type { CommandCenterContribution } from "./contributions";
+import type { ShortcutKey } from "@/utils/format-shortcut";
+import type { CommandCenterContribution, CommandCenterIcon } from "./contributions";
 import type { CommandCenterListMetrics } from "./list-metrics";
 
 /** Sections pinned above every contribution section. */
@@ -84,7 +85,8 @@ export interface CommandCenterWorkspaceResult {
   subtitle: string;
   serverId: string;
   workspaceId: string;
-  project: CommandCenterWorkspaceProject;
+  /** Null for a workspace that belongs to no project. */
+  project: CommandCenterWorkspaceProject | null;
   /** PR/MR number backing this workspace, so a number query can match it exactly. */
   changeRequestNumber: number | null;
   /** Last activity, or when it was archived for an archived workspace. */
@@ -133,11 +135,23 @@ export interface CommandCenterContributionResult {
   run?: () => void | Promise<void>;
 }
 
+/** A row that shows more of the archive. Selecting it changes the list and keeps it open. */
+export interface CommandCenterShowAllResult {
+  kind: "show-all";
+  id: string;
+  title: string;
+  icon: CommandCenterIcon;
+  shortcutKeys?: ShortcutKey[][];
+  testId: string;
+  run(): void;
+}
+
 export type CommandCenterResult =
   | CommandCenterWorkspaceResult
   | CommandCenterFileResult
   | CommandCenterArchivedAgentResult
-  | CommandCenterContributionResult;
+  | CommandCenterContributionResult
+  | CommandCenterShowAllResult;
 
 export interface CommandCenterResultSection {
   id: string;
@@ -148,8 +162,6 @@ export interface CommandCenterResultSection {
   /** Best score among this section's results. Absent when the query is empty. */
   score?: CommandCenterScore;
   results: readonly CommandCenterResult[];
-  /** A line under the last result, such as saying the list was cut. */
-  footnote?: string;
 }
 
 interface MutableCommandCenterResultSection {
@@ -290,7 +302,7 @@ function contributionSearchFields(
 function resultLineCount(result: CommandCenterResult): 1 | 2 | 3 {
   if (result.kind === "workspace") return result.matchedAgent ? 3 : 2;
   if (result.kind === "archived-agent") return 2;
-  if (result.kind === "file") return 1;
+  if (result.kind === "file" || result.kind === "show-all") return 1;
   const presentation = result.contribution.presentation;
   return presentation.kind === "action" && presentation.subtitle ? 2 : 1;
 }
@@ -475,15 +487,6 @@ export function projectCommandCenterRows(
     for (const result of section.results) {
       push({ kind: "result", key: result.id, result, height: resultHeight(result, metrics) });
       selectableResults.push(result);
-    }
-    if (section.footnote) {
-      push({
-        kind: "section",
-        key: `footnote:${section.id}`,
-        title: section.footnote,
-        divider: false,
-        height: metrics.sectionTitle,
-      });
     }
     if (label && direction === "bottom-up") push(label);
   }

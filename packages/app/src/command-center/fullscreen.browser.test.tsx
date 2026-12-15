@@ -18,6 +18,7 @@ import { SearchField } from "@/components/ui/search-field";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { defaultHostAppearance } from "@/hosts/appearance";
 import { i18n } from "@/i18n/i18next";
+import { keepArchiveHead } from "@/test/archive-head";
 import { KeyboardShiftProvider } from "@/keyboard/shift";
 import {
   getHostRuntimeStore,
@@ -144,6 +145,8 @@ function createFakeArchiveClient(requests: PendingRequest[]) {
     reconnect: { enabled: false },
   });
   Object.assign(client, {
+    // A host that keeps no archive heads, so a head an earlier test held is not read here.
+    getLastServerInfoMessage: () => ({ features: { workspaceArchiveList: true } }),
     observeEvents: () => ({
       subscriptionId: "events-cc-fullscreen",
       ready: Promise.resolve({ subscriptionId: "events-cc-fullscreen" }),
@@ -292,6 +295,11 @@ async function mountFullscreenCommandCenter() {
   );
 }
 
+function centerOf(element: Element) {
+  const box = element.getBoundingClientRect();
+  return box.top + box.height / 2;
+}
+
 async function resolveArchiveRequest(
   requests: PendingRequest[],
   query: string | undefined,
@@ -352,7 +360,6 @@ describe("CommandCenterFullscreen layout and inverted search", () => {
 
   it("places row 0 right above the floating search bar (~12px) with zero scrim dim", async () => {
     const view = await mountFullscreenCommandCenter();
-    await resolveArchiveRequest(requests, undefined, { workspaces: [], hasMore: false });
 
     const bar = await view.findByTestId("command-center-bar");
     const closeButton = await view.findByTestId("command-center-close");
@@ -444,12 +451,11 @@ describe("CommandCenterFullscreen layout and inverted search", () => {
     await captureFullscreen("mobile-fullscreen-before-bottom-gap.png");
   });
 
-  it("shows cached archived matches at the near end, Searching archived at the far end, no No matches, and 0px shift when the host answers", async () => {
+  it("shows archived matches from the head at the near end, Searching archived at the far end, no No matches, and 0px shift when the host answers", async () => {
+    keepArchiveHead(SERVER_ID, [
+      archivedPayload("warm-1", "Billing cleanup", "2026-12-01T10:00:00.000Z"),
+    ]);
     const view = await mountFullscreenCommandCenter();
-    await resolveArchiveRequest(requests, undefined, {
-      workspaces: [archivedPayload("warm-1", "Billing cleanup", "2026-12-01T10:00:00.000Z")],
-      hasMore: true,
-    });
 
     const input = await view.findByTestId("command-center-input");
     await userEvent.fill(input, "billing");
@@ -465,9 +471,10 @@ describe("CommandCenterFullscreen layout and inverted search", () => {
     // Inverted list: active row sits closest to the bottom bar, warm above it, footer at far end above warm.
     // The warm row's section appearing grows the Workspaces label from sectionTitle to sectionTitle +
     // sectionDivider, and LegendList moves the warm row a frame later. Read the baseline only once the
-    // gap matches the metrics.
+    // gap matches the metrics. Centers, because the archived row's test ID is on its whole slot and
+    // the active row's on the content centered in it.
     await waitFor(() => {
-      expect(activeRow.getBoundingClientRect().top - warmRow.getBoundingClientRect().top).toBe(
+      expect(centerOf(activeRow) - centerOf(warmRow)).toBe(
         LIST_METRICS.twoLineRow + LIST_METRICS.sectionTitle + LIST_METRICS.sectionDivider,
       );
       expect(footer.getBoundingClientRect().top).toBeLessThan(warmRow.getBoundingClientRect().top);
