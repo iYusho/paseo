@@ -44,8 +44,8 @@ permissions:
 jobs:
   publish:
     # npm receives Stable and Nightly releases only. Beta tags still exist for
-    # iOS TestFlight and must not publish here.
-    if: github.event_name == 'workflow_dispatch' || !contains(github.ref_name, '-')
+    # iOS TestFlight and must not publish here. Skip on the fork where GitHub Releases replace npm.
+    if: github.repository != 'iYusho/paseo' && (github.event_name == 'workflow_dispatch' || !contains(github.ref_name, '-'))
     runs-on: ubuntu-latest
     env:
       NIGHTLY_VERSION: ${{ inputs.nightly_version }}

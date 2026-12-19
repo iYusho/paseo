@@ -1,4 +1,16 @@
-import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, onTestFinished, test } from "vitest";
@@ -8,6 +20,10 @@ import {
   type DaemonSelfUpdateRuntime,
   type DaemonSelfUpdatePhase,
 } from "./daemon-self-updater.js";
+import {
+  DefaultGithubReleaseTarballCli,
+  detectDesktopTarballInstall,
+} from "./github-release-cli.js";
 import {
   DefaultNpmGlobalPaseoCli,
   type CommandResult,
@@ -334,4 +350,294 @@ describe("DaemonSelfUpdater", () => {
     await expect(firstUpdate).resolves.toMatchObject({ success: true });
     expect(calls).toEqual(["inspect", "install", "inspect"]);
   });
+
+  test("detects Linux desktop tarball installs and skips non-Linux or non-tarball paths", async () => {
+    const tmpRoot = mkdtempSync(path.join(tmpdir(), "paseo-detect-"));
+    onTestFinished(() => rmSync(tmpRoot, { recursive: true, force: true }));
+    const installRoot = createDesktopTarballTree(tmpRoot, "current", "0.21.5");
+    const serverPackageRoot = path.join(
+      installRoot,
+      "resources",
+      "app.asar",
+      "node_modules",
+      "@getpaseo",
+      "server",
+    );
+
+    await expect(detectDesktopTarballInstall(serverPackageRoot, "linux")).resolves.toMatchObject({
+      version: "0.21.5",
+      installRoot,
+      track: "latest",
+    });
+    await expect(detectDesktopTarballInstall(serverPackageRoot, "darwin")).resolves.toBeNull();
+    await expect(detectDesktopTarballInstall(npmServerPackageRoot, "linux")).resolves.toBeNull();
+    await expect(detectDesktopTarballInstall(sourceServerPackageRoot, "linux")).resolves.toBeNull();
+  });
+
+  test("self-updates a Linux desktop tarball install from GitHub Releases without touching npm", async () => {
+    const tmpRoot = mkdtempSync(path.join(tmpdir(), "paseo-gh-stable-"));
+    onTestFinished(() => rmSync(tmpRoot, { recursive: true, force: true }));
+    const installRoot = createDesktopTarballTree(tmpRoot, "current", "0.21.5");
+    const serverPackageRoot = path.join(
+      installRoot,
+      "resources",
+      "app.asar",
+      "node_modules",
+      "@getpaseo",
+      "server",
+    );
+
+    const tarball = buildDesktopTarball(tmpRoot, "0.21.6", "x64", { marker: "updated-v0.21.6" });
+    const fixture = await startReleaseServer({
+      "/iYusho/paseo/releases/latest/download/latest-linux.yml": "version: 0.21.6\n",
+      "/iYusho/paseo/releases/download/v0.21.6/SHA256SUMS-desktop-linux.txt": `${tarball.sha256}  Paseo-0.21.6-x64.tar.gz\n`,
+      "/iYusho/paseo/releases/download/v0.21.6/Paseo-0.21.6-x64.tar.gz": tarball.bytes,
+    });
+
+    const calls: RuntimeCall[] = [];
+    const runtime: DaemonSelfUpdateRuntime = {
+      ...createRuntime({ calls, inspections: [], currentServerPackageRoot: serverPackageRoot }),
+      githubRelease: new DefaultGithubReleaseTarballCli({
+        releasesBaseUrl: fixture.baseUrl,
+        platform: "linux",
+        arch: "x64",
+      }),
+    };
+
+    const { result, phases } = await runUpdate({ runtime, daemonVersion: "0.21.5" });
+
+    expect(result).toEqual({ success: true, error: null, newVersion: "0.21.6" });
+    expect(phases).toEqual(["starting", "downloading", "installing", "complete"]);
+    expect(calls).toEqual([]);
+    const diskPkg = JSON.parse(
+      readFileSync(path.join(installRoot, "resources", "app.asar", "package.json"), "utf8"),
+    );
+    expect(diskPkg.version).toBe("0.21.6");
+    expect(existsSync(path.join(installRoot, "resources", "updated-v0.21.6"))).toBe(true);
+    expect(readdirSync(tmpRoot).filter((name) => name.startsWith(".paseo-update-"))).toEqual([]);
+  });
+
+  test("keeps a Nightly Linux desktop tarball on the Nightly release feed", async () => {
+    const tmpRoot = mkdtempSync(path.join(tmpdir(), "paseo-gh-nightly-"));
+    onTestFinished(() => rmSync(tmpRoot, { recursive: true, force: true }));
+    const oldVersion = "0.21.6-nightly.20261218.1";
+    const newVersion = "0.21.6-nightly.20261219.1";
+    const installRoot = createDesktopTarballTree(tmpRoot, "current", oldVersion);
+    const serverPackageRoot = path.join(
+      installRoot,
+      "resources",
+      "app.asar",
+      "node_modules",
+      "@getpaseo",
+      "server",
+    );
+
+    const tarball = buildDesktopTarball(tmpRoot, newVersion, "x64");
+    const fixture = await startReleaseServer({
+      "/iYusho/paseo/releases.atom": [
+        `<feed xmlns="http://www.w3.org/2005/Atom">`,
+        `<entry><title>v0.21.6</title><link rel="alternate" href="https://github.com/iYusho/paseo/releases/tag/v0.21.6"/></entry>`,
+        `<entry><title>v${newVersion}</title><link rel="alternate" href="https://github.com/iYusho/paseo/releases/tag/v${newVersion}"/></entry>`,
+        `</feed>`,
+      ].join(""),
+      [`/iYusho/paseo/releases/download/v${newVersion}/nightly-linux.yml`]: `version: ${newVersion}\n`,
+      [`/iYusho/paseo/releases/download/v${newVersion}/SHA256SUMS-${newVersion}-linux.txt`]: `${tarball.sha256}  Paseo-${newVersion}-x64.tar.gz\n`,
+      [`/iYusho/paseo/releases/download/v${newVersion}/Paseo-${newVersion}-x64.tar.gz`]:
+        tarball.bytes,
+    });
+
+    const runtime: DaemonSelfUpdateRuntime = {
+      ...createRuntime({ inspections: [], currentServerPackageRoot: serverPackageRoot }),
+      githubRelease: new DefaultGithubReleaseTarballCli({
+        releasesBaseUrl: fixture.baseUrl,
+        platform: "linux",
+        arch: "x64",
+      }),
+    };
+
+    const { result, phases } = await runUpdate({ runtime, daemonVersion: oldVersion });
+
+    expect(result).toEqual({ success: true, error: null, newVersion });
+    expect(phases).toEqual(["starting", "downloading", "installing", "complete"]);
+    const diskPkg = JSON.parse(
+      readFileSync(path.join(installRoot, "resources", "app.asar", "package.json"), "utf8"),
+    );
+    expect(diskPkg.version).toBe(newVersion);
+  });
+
+  test("rejects tarball update on SHA-256 mismatch without mutating the existing install", async () => {
+    const tmpRoot = mkdtempSync(path.join(tmpdir(), "paseo-gh-tamper-"));
+    onTestFinished(() => rmSync(tmpRoot, { recursive: true, force: true }));
+    const installRoot = createDesktopTarballTree(tmpRoot, "current", "0.21.5");
+    const serverPackageRoot = path.join(
+      installRoot,
+      "resources",
+      "app.asar",
+      "node_modules",
+      "@getpaseo",
+      "server",
+    );
+
+    const tarball = buildDesktopTarball(tmpRoot, "0.21.6", "x64");
+    const fixture = await startReleaseServer({
+      "/iYusho/paseo/releases/latest/download/latest-linux.yml": "version: 0.21.6\n",
+      "/iYusho/paseo/releases/download/v0.21.6/SHA256SUMS-desktop-linux.txt": `${"0".repeat(64)}  Paseo-0.21.6-x64.tar.gz\n`,
+      "/iYusho/paseo/releases/download/v0.21.6/Paseo-0.21.6-x64.tar.gz": tarball.bytes,
+    });
+
+    const runtime: DaemonSelfUpdateRuntime = {
+      ...createRuntime({ inspections: [], currentServerPackageRoot: serverPackageRoot }),
+      githubRelease: new DefaultGithubReleaseTarballCli({
+        releasesBaseUrl: fixture.baseUrl,
+        platform: "linux",
+        arch: "x64",
+      }),
+    };
+
+    const { result, phases } = await runUpdate({ runtime, daemonVersion: "0.21.5" });
+
+    expect(result.success).toBe(false);
+    expect(result.error).toMatch(/SHA-256 checksum mismatch/i);
+    expect(result.newVersion).toBeNull();
+    expect(phases).toEqual(["starting", "downloading"]);
+    const diskPkg = JSON.parse(
+      readFileSync(path.join(installRoot, "resources", "app.asar", "package.json"), "utf8"),
+    );
+    expect(diskPkg.version).toBe("0.21.5");
+  });
+
+  test("skips downloading tarball when already on the latest GitHub Release version", async () => {
+    const tmpRoot = mkdtempSync(path.join(tmpdir(), "paseo-gh-noop-"));
+    onTestFinished(() => rmSync(tmpRoot, { recursive: true, force: true }));
+    const installRoot = createDesktopTarballTree(tmpRoot, "current", "0.21.6");
+    const serverPackageRoot = path.join(
+      installRoot,
+      "resources",
+      "app.asar",
+      "node_modules",
+      "@getpaseo",
+      "server",
+    );
+
+    const fixture = await startReleaseServer({
+      "/iYusho/paseo/releases/latest/download/latest-linux.yml": "version: 0.21.6\n",
+    });
+
+    const runtime: DaemonSelfUpdateRuntime = {
+      ...createRuntime({ inspections: [], currentServerPackageRoot: serverPackageRoot }),
+      githubRelease: new DefaultGithubReleaseTarballCli({
+        releasesBaseUrl: fixture.baseUrl,
+        platform: "linux",
+        arch: "x64",
+      }),
+    };
+
+    const { result, phases } = await runUpdate({ runtime, daemonVersion: "0.21.6" });
+
+    expect(result).toEqual({ success: true, error: null, newVersion: "0.21.6" });
+    expect(phases).toEqual(["starting", "complete"]);
+    expect(fixture.requestedPaths).toEqual([
+      "/iYusho/paseo/releases/latest/download/latest-linux.yml",
+    ]);
+  });
+
+  test("refuses tarball update when running daemonVersion differs from on-disk tarball version", async () => {
+    const tmpRoot = mkdtempSync(path.join(tmpdir(), "paseo-gh-mismatch-"));
+    onTestFinished(() => rmSync(tmpRoot, { recursive: true, force: true }));
+    const installRoot = createDesktopTarballTree(tmpRoot, "current", "0.21.5");
+    const serverPackageRoot = path.join(
+      installRoot,
+      "resources",
+      "app.asar",
+      "node_modules",
+      "@getpaseo",
+      "server",
+    );
+
+    const runtime: DaemonSelfUpdateRuntime = {
+      ...createRuntime({ inspections: [], currentServerPackageRoot: serverPackageRoot }),
+      githubRelease: new DefaultGithubReleaseTarballCli({
+        releasesBaseUrl: "http://127.0.0.1:1/iYusho/paseo/releases",
+        platform: "linux",
+        arch: "x64",
+      }),
+    };
+
+    const { result, phases } = await runUpdate({ runtime, daemonVersion: "0.21.4" });
+
+    expect(result).toEqual({
+      success: false,
+      error:
+        "This daemon is not running from the desktop tarball install version (disk has 0.21.5, daemon is 0.21.4).",
+      newVersion: null,
+    });
+    expect(phases).toEqual(["starting"]);
+  });
 });
+
+function createDesktopTarballTree(
+  parentDir: string,
+  dirName: string,
+  version: string,
+  options?: { marker?: string },
+): string {
+  const installRoot = path.join(parentDir, dirName);
+  const appAsarDir = path.join(installRoot, "resources", "app.asar");
+  const serverDir = path.join(appAsarDir, "node_modules", "@getpaseo", "server");
+  const binDir = path.join(installRoot, "resources", "bin");
+  mkdirSync(serverDir, { recursive: true });
+  mkdirSync(binDir, { recursive: true });
+  writeFileSync(path.join(installRoot, "Paseo"), "fake-electron-binary");
+  writeFileSync(path.join(binDir, "paseo"), "#!/bin/sh\necho paseo\n");
+  writeFileSync(
+    path.join(appAsarDir, "package.json"),
+    JSON.stringify({ name: "paseo-desktop", version }),
+  );
+  writeFileSync(
+    path.join(serverDir, "package.json"),
+    JSON.stringify({ name: "@getpaseo/server", version }),
+  );
+  if (options?.marker) {
+    writeFileSync(path.join(installRoot, "resources", options.marker), "ok");
+  }
+  return installRoot;
+}
+
+function buildDesktopTarball(
+  tmpRoot: string,
+  version: string,
+  arch: string,
+  options?: { marker?: string },
+): { bytes: Buffer; sha256: string } {
+  const stageParent = path.join(tmpRoot, `stage-${version}`);
+  const rootName = `Paseo-${version}-${arch}`;
+  createDesktopTarballTree(stageParent, rootName, version, options);
+  const tarballPath = path.join(tmpRoot, `${rootName}.tar.gz`);
+  execFileSync("tar", ["-czf", tarballPath, "-C", stageParent, rootName]);
+  const bytes = readFileSync(tarballPath);
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  return { bytes, sha256 };
+}
+
+async function startReleaseServer(routes: Record<string, string | Buffer>) {
+  const requestedPaths: string[] = [];
+  const server = createServer((req, res) => {
+    const reqUrl = new URL(req.url ?? "/", "http://127.0.0.1");
+    requestedPaths.push(reqUrl.pathname);
+    const body = routes[reqUrl.pathname];
+    if (body === undefined) {
+      res.statusCode = 404;
+      res.end("Not Found");
+      return;
+    }
+    res.statusCode = 200;
+    res.end(body);
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  onTestFinished(() => new Promise<void>((resolve) => server.close(() => resolve())));
+  const address = server.address() as AddressInfo;
+  return {
+    baseUrl: `http://127.0.0.1:${address.port}/iYusho/paseo/releases`,
+    requestedPaths,
+  };
+}

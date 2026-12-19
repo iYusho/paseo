@@ -1,5 +1,6 @@
 import { getErrorMessage } from "@getpaseo/protocol/error-utils";
 import { isNightlyVersion } from "@getpaseo/protocol/release-track";
+import { githubReleaseTarballCli, type GithubReleaseTarballCli } from "./github-release-cli.js";
 import {
   daemonInstallOriginRuntime,
   resolveNpmGlobalPrefix,
@@ -31,6 +32,7 @@ export interface DaemonSelfUpdateLogger {
 export interface DaemonSelfUpdateRuntime {
   npm: NpmGlobalPaseoCli;
   installOrigin: DaemonInstallOriginRuntime;
+  githubRelease?: GithubReleaseTarballCli;
 }
 
 export class DaemonSelfUpdateInProgressError extends Error {
@@ -43,6 +45,7 @@ export class DaemonSelfUpdateInProgressError extends Error {
 const defaultRuntime: DaemonSelfUpdateRuntime = {
   npm: npmGlobalPaseoCli,
   installOrigin: daemonInstallOriginRuntime,
+  githubRelease: githubReleaseTarballCli,
 };
 
 const DESKTOP_MANAGED_UPDATE_ERROR =
@@ -65,10 +68,24 @@ export class DaemonSelfUpdater {
     this.inProgress = true;
     try {
       input.onProgress("starting");
+      const serverPackageRoot = this.runtime.installOrigin.resolveCurrentServerPackageRoot();
+      const githubRelease = this.runtime.githubRelease ?? githubReleaseTarballCli;
+      const tarballInstall = await githubRelease.detectInstall(serverPackageRoot);
+      if (tarballInstall) {
+        const invalidReason = githubRelease.validateInstall(tarballInstall, input.daemonVersion);
+        if (invalidReason) {
+          return { success: false, error: invalidReason, newVersion: null };
+        }
+        const newVersion = await githubRelease.update(tarballInstall, {
+          onProgress: input.onProgress,
+          logger: input.logger,
+        });
+        input.onProgress("complete");
+        return { success: true, error: null, newVersion };
+      }
+
       const npmOptions = {
-        prefix: resolveNpmGlobalPrefix(
-          this.runtime.installOrigin.resolveCurrentServerPackageRoot(),
-        ),
+        prefix: resolveNpmGlobalPrefix(serverPackageRoot),
       };
       const install = await this.runtime.npm.inspect(npmOptions);
       const unsupportedReason = validateDaemonInstallOrigin(

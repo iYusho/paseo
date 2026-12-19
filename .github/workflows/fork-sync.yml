@@ -39,7 +39,7 @@ jobs:
 
       - name: Fetch upstream (branches and tags)
         run: |
-          git fetch upstream --tags
+          git fetch upstream --no-tags main
           git fetch origin --tags
 
       - name: Merge upstream/main
@@ -63,13 +63,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           title="Fork sync conflict — upstream/main did not merge cleanly"
-          body=$(printf 'The daily fork sync hit a merge conflict.\n\nConflicting files:\n```\n%s\n```\n\nResolve locally:\n```\ngit fetch upstream --tags\ngit merge upstream/main\n# fix, then\ngit push origin main\n```\n' "$(cat /tmp/conflicts.txt)")
-          existing=$(gh issue list --search "in:title $title" --state open --json number --jq '.[0].number // empty')
+          body=$(printf 'The daily fork sync hit a merge conflict.\n\nConflicting files:\n```\n%s\n```\n\nResolve locally:\n```\ngit fetch upstream --no-tags main\ngit merge upstream/main\n# fix, then\ngit push origin main\n```\n' "$(cat /tmp/conflicts.txt)")
+          existing=$(gh issue list --search "in:title $title" --state open --json number --jq '.[0].number // empty' || true)
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "Conflict persists at $(git rev-parse --short HEAD). Files:\n$(cat /tmp/conflicts.txt)"
+            gh issue comment "$existing" --body "Conflict persists at $(git rev-parse --short HEAD). Files:\n$(cat /tmp/conflicts.txt)" || echo "::warning::Unable to comment on conflict issue"
           else
-            gh issue create --title "$title" --body "$body"
+            gh issue create --title "$title" --body "$body" || echo "::warning::Unable to create conflict issue"
           fi
+          exit 1
 
       - name: Cut a stable release when upstream shipped a new version
         if: steps.merge.outputs.state == 'merged' || steps.merge.outputs.state == 'uptodate'
@@ -79,22 +80,25 @@ jobs:
           set -euo pipefail
           version=$(node -p "require('./package.json').version")
           # Newest stable v* tag already on this fork (skip pre-releases like v0.9.1-beta.2).
-          newest=$(git tag --list 'v[0-9]*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
+          newest=$(git ls-remote --tags origin 'refs/tags/v[0-9]*' | awk -F/ '{print $NF}' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
           newest_version=${newest#v}
           echo "merged version=$version, newest release tag=${newest:-none}"
           # Release only when the merged tree's version is strictly newer than the newest tag.
-          # sort -V puts the smaller version first; equal means nothing to release.
           if [ -n "$newest" ]; then
+            if [ "$newest_version" = "$version" ]; then
+              echo "version $version is already tagged ($newest); skipping release"
+              exit 0
+            fi
             smaller=$(printf '%s\n%s\n' "$newest_version" "$version" | sort -V | head -1)
-            if [ "$smaller" != "$version" ]; then
+            if [ "$smaller" = "$version" ]; then
               echo "version $version is not newer than $newest_version; skipping release"
               exit 0
             fi
           fi
           # Release branches are the upstream convention: cut release/vX.Y.Z, push the tag.
           branch="release/v$version"
-          git checkout -b "$branch"
+          git checkout -B "$branch"
           git push origin "$branch"
-          git tag "v$version"
+          git tag -f "v$version"
           git push origin "v$version"
           echo "released v$version from $branch"

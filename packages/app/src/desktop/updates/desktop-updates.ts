@@ -69,7 +69,7 @@ export interface LocalDaemonVersionResult {
   error: string | null;
 }
 
-const RELEASES_BASE_URL = "https://github.com/getpaseo/paseo/releases";
+const RELEASES_BASE_URL = "https://github.com/iYusho/paseo/releases";
 const RELEASE_DOWNLOAD_BASE_URL = `${RELEASES_BASE_URL}/download`;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
