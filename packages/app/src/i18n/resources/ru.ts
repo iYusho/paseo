@@ -497,6 +497,10 @@ export const ru: TranslationResources = {
       insertAndSend: "Вставить транскрипцию и отправить",
       failed: "Диктовка не удалась: {{error}}",
       failedRetry: "Диктовка не удалась. Нажмите «Повторить».",
+      empty: {
+        noAudio: "Звук не записан. Возможно, микрофон занят другим приложением?",
+        noTranscript: "Текст не получен. Нажмите «Повторить».",
+      },
     },
     question: {
       responseFailed: "Не удалось отправить ответ. Попробуйте ещё раз.",
@@ -2330,6 +2334,29 @@ export const ru: TranslationResources = {
       title: "Требуется сопряжение",
       description: "Повторно выполните сопряжение этого устройства с хостом для подключения.",
     },
+    inviteRequired: {
+      title: "Требуется приглашение",
+      description:
+        "{{hostName}} принимает только приглашённые аккаунты. Попросите приглашение у владельца.",
+    },
+    accessRevoked: {
+      title: "Доступ отозван",
+      description: "Владелец закрыл вам доступ к этому хосту. Попросите у него новое приглашение.",
+    },
+    deviceNotRecognized: {
+      title: "Устройство не распознано",
+      description:
+        "{{hostName}} не распознаёт это устройство. Попросите у владельца новое приглашение.",
+    },
+    inviteExpired: {
+      title: "Приглашение истекло",
+      description: "Это приглашение больше не действует. Попросите у владельца новое приглашение.",
+    },
+    invalidInvite: {
+      title: "Недействительная ссылка-приглашение",
+      description:
+        "Эту ссылку-приглашение нельзя использовать. Попросите у владельца новое приглашение.",
+    },
     refusedByHost: {
       title: "Подключение отклонено хостом {{hostName}}",
       description: "Проверьте настройки этого хоста и повторите попытку.",
@@ -2339,11 +2366,13 @@ export const ru: TranslationResources = {
       passwordRequired: "Требуется пароль",
       updateRequired: "Требуется обновление",
       pairingRequired: "Требуется сопряжение",
+      inviteRequired: "Требуется приглашение",
+      accessRevoked: "Доступ отозван",
       refused: "Отклонено",
     },
     actions: {
       enterPassword: "Ввести пароль",
-      pairLink: "Вставить ссылку сопряжения",
+      pairLink: "Вставить ссылку-приглашение",
       scanQr: "Сканировать QR-код",
       checkForUpdates: "Проверить обновления",
     },
@@ -2430,6 +2459,7 @@ export const ru: TranslationResources = {
         hostRequired: "Требуется хост",
         invalidPort: "Порт должен быть в диапазоне от 1 до 65535.",
         invalidConnection: "Неверное соединение",
+        emptyInvite: "В ссылке-приглашении нет приглашения",
         failedTitle: "Соединение не удалось",
         failedToConnect: "Не удалось подключиться к {{endpoint}}.",
         noAdditionalDetails: "{{detail}} (дополнительные сведения отсутствуют)",
