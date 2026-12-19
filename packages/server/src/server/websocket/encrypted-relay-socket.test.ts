@@ -142,13 +142,13 @@ test("encrypted sockets do not double-count bytes already buffered by the transp
 });
 
 test("50 MiB logical text and routed binary cross encrypted relay frames in both directions", async () => {
-  const { ChunkedTransport } = await import("@iYusho/protocol/chunked-transport");
-  const { openClientSecureChannel, openDaemonSecureChannel } = await import("@iYusho/relay/e2ee");
+  const { ChunkedTransport } = await import("@getpaseo/protocol/chunked-transport");
+  const { openClientSecureChannel, openDaemonSecureChannel } = await import("@getpaseo/relay/e2ee");
   const { generateKeyPair, exportPublicKey, maxSecuredPlaintextByteLength } =
-    await import("@iYusho/relay");
+    await import("@getpaseo/relay");
   const { encodeHostRouteFrame, decodeHostRouteFrame } =
-    await import("@iYusho/protocol/binary-frames/index");
-  type Transport = import("@iYusho/relay/e2ee").Transport;
+    await import("@getpaseo/protocol/binary-frames/index");
+  type Transport = import("@getpaseo/relay/e2ee").Transport;
   const limit = 32 * 1024 * 1024;
   const wireSizes: number[] = [];
   const endpoint = (): Transport => ({

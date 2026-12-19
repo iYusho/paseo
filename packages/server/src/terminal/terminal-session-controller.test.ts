@@ -9,7 +9,7 @@ import {
   TerminalStreamOpcode,
   decodeTerminalStreamFrame,
   type TerminalStreamFrame,
-} from "@iYusho/protocol/binary-frames/index";
+} from "@getpaseo/protocol/binary-frames/index";
 import type { ServerMessage, TerminalSession } from "./terminal.js";
 import {
   TerminalSessionController,

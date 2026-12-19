@@ -1,10 +1,10 @@
-import { MAX_HOST_CHANNEL_FRAME_BYTES } from "@iYusho/protocol/binary-frames/host-route";
+import { MAX_HOST_CHANNEL_FRAME_BYTES } from "@getpaseo/protocol/binary-frames/host-route";
 import { safeRandomId } from "../daemon-client-transport-utils.js";
 import { DaemonClient } from "../daemon-client.js";
 import type { DaemonTransportFactory } from "../daemon-client-transport-types.js";
 import type { OwnedSubscription } from "../connection/index.js";
 import type { PaseoApi, createPaseoApi } from "../index.js";
-import type { HostAdd, HostUpdate, HostSummary, HostDirectory } from "@iYusho/protocol/hosts";
+import type { HostAdd, HostUpdate, HostSummary, HostDirectory } from "@getpaseo/protocol/hosts";
 
 export interface PaseoHostActions {
   list(): Promise<HostDirectory>;

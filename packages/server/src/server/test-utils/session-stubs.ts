@@ -14,7 +14,7 @@ import {
   AGENT_PROVIDER_DEFINITIONS,
   DEV_AGENT_PROVIDER_DEFINITIONS,
   getAgentProviderDefinition,
-} from "@iYusho/protocol/provider-manifest";
+} from "@getpaseo/protocol/provider-manifest";
 import {
   classifyModePrivilege,
   isDefaultAgentCreateConfigUnattended,
@@ -28,7 +28,7 @@ import {
   ProviderSnapshotManager,
 } from "../agent/provider-snapshot-manager.js";
 import type { SessionOptions } from "../session.js";
-import type { SessionOutboundMessage } from "@iYusho/protocol/messages";
+import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
 import { asInternals, createStub } from "./class-mocks.js";
 
 // ---------------------------------------------------------------------------

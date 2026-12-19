@@ -1,14 +1,14 @@
 import { pluginComposersSource } from "./composer-items/source";
 import { getPluginClientApi } from "./client-state/api";
-import { callPluginRpc } from "@iYusho/plugin/client/host";
+import { callPluginRpc } from "@getpaseo/plugin/client/host";
 import type {
   PluginAgentCommandContext,
   PluginCommandCapabilities,
   PluginPanelLocation,
   PluginScreenParams,
   PluginWorkspaceCommandContext,
-} from "@iYusho/plugin/client";
-import type { PluginClientStateSource } from "@iYusho/plugin/client/host";
+} from "@getpaseo/plugin/client";
+import type { PluginClientStateSource } from "@getpaseo/plugin/client/host";
 import { resolvePluginPanelOpenLocation } from "./workspace-panels/locations";
 import { buildPluginPanelTarget } from "./workspace-panels/resolution";
 import { parsePluginOpenScreenInput } from "./surface-contribution";

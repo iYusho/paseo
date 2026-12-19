@@ -16,7 +16,7 @@ import {
 import { openDaemonDatabase } from "../database/index.js";
 import { createDaemonTestContext, type DaemonTestContext } from "../test-utils/index.js";
 import { readLocalCredential } from "../local-credential.js";
-import type { PersistenceHandle } from "@iYusho/protocol/messages";
+import type { PersistenceHandle } from "@getpaseo/protocol/messages";
 
 function tmpCwd(): string {
   return mkdtempSync(path.join(tmpdir(), "daemon-restart-resume-"));

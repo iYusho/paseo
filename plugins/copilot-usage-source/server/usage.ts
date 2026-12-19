@@ -11,7 +11,7 @@ import {
   type UsageScope,
   type UsageReport,
   type UsageDetail,
-} from "@iYusho/plugin/server/usage";
+} from "@getpaseo/plugin/server/usage";
 import { extractGithubComOAuthToken } from "./hosts-yml.js";
 
 const ApiOptionalStringSchema = z.preprocess(

@@ -8,7 +8,7 @@ import {
   pluginReviewTone,
   type PluginListing,
   type PluginMeterTone,
-} from "@iYusho/protocol/plugin-registry";
+} from "@getpaseo/protocol/plugin-registry";
 import { SettingsSection } from "@/components/settings";
 import { PressHighlight } from "@/components/ui/press-highlight";
 import { useIsCompactFormFactor } from "@/constants/layout";

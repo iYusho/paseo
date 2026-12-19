@@ -1,5 +1,5 @@
-import { maxSecuredPlaintextByteLength } from "@iYusho/relay";
-import { MAX_RELAY_WEBSOCKET_MESSAGE_BYTES } from "@iYusho/protocol/websocket-message-limit";
+import { maxSecuredPlaintextByteLength } from "@getpaseo/relay";
+import { MAX_RELAY_WEBSOCKET_MESSAGE_BYTES } from "@getpaseo/protocol/websocket-message-limit";
 import { EventEmitter } from "node:events";
 import { MAX_PHYSICAL_SOCKET_BUFFERED_BYTES } from "./physical-socket.js";
 

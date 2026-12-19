@@ -1,19 +1,19 @@
 import { confirm, isCancel, log } from "@clack/prompts";
 import { Command } from "commander";
 import chalk from "chalk";
-import { generateLocalPairingOffer } from "@iYusho/server/pairing";
-import { readDaemonInstance } from "@iYusho/server/daemon-control";
+import { generateLocalPairingOffer } from "@getpaseo/server/pairing";
+import { readDaemonInstance } from "@getpaseo/server/daemon-control";
 import {
   readPersistedConfig,
   editPersistedConfig,
   resolveConfigFromPersisted,
-} from "@iYusho/server/configuration";
+} from "@getpaseo/server/configuration";
 import { connectToDaemon } from "../../utils/client.js";
 import type { DaemonTarget } from "../../utils/daemon-target.js";
 import { addJsonAndDaemonHostOptions, withGlobalOptions } from "../../utils/command-options.js";
 import { formatPairingInstructions } from "../../output/pairing.js";
-import { parseConnectionOfferFromUrl } from "@iYusho/protocol/connection-offer";
-import { serializeRelayConnectionUri } from "@iYusho/protocol/daemon-endpoints";
+import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
+import { serializeRelayConnectionUri } from "@getpaseo/protocol/daemon-endpoints";
 
 interface PairOptions {
   daemonTarget: DaemonTarget;

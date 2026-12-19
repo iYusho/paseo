@@ -2,7 +2,7 @@ import type {
   DaemonPermission,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import type { SessionDelivery } from "../session/owned-subscriptions/index.js";
 import { McpServerError, type PaseoMcpServer } from "./index.js";
 

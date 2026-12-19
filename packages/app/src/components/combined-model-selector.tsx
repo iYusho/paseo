@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef, useState, type ReactNode, type RefObject 
 import { Keyboard, Pressable, Text, View, type PressableStateCallbackType } from "react-native";
 import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native-unistyles";
-import type { AgentProvider } from "@iYusho/protocol/agent-types";
+import type { AgentProvider } from "@getpaseo/protocol/agent-types";
 import type { AgentProfile, AgentProfilePicker, AgentProfileSeed } from "@/agent-profiles";
 import { ComboboxTrigger } from "@/components/ui/combobox-trigger";
 import type { ComboboxProps } from "@/components/ui/combobox";

@@ -1,5 +1,5 @@
 import { watchdog } from "@/watchdog";
-import type { DaemonClientTrace } from "@iYusho/client/internal/daemon-client";
+import type { DaemonClientTrace } from "@getpaseo/client/internal/daemon-client";
 import { requireOptionalNativeModule } from "expo-modules-core";
 import { isProfileBuild } from "@/constants/build-profile";
 

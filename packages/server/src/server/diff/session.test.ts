@@ -8,7 +8,7 @@ import {
   decodeDiffFrame,
   DiffOpcode,
   type DiffFrame,
-} from "@iYusho/protocol/binary-frames/index";
+} from "@getpaseo/protocol/binary-frames/index";
 import { DiffSession, DiffSubscriptions } from "./index.js";
 import { createFileObserver } from "../file-observer/index.js";
 import { SessionDelivery } from "../session/owned-subscriptions/index.js";

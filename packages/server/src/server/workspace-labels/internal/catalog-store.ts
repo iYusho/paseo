@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import { z } from "zod";
-import type { WorkspaceLabelDefinition } from "@iYusho/protocol/workspace-labels";
-import { WorkspaceLabelDefinitionSchema } from "@iYusho/protocol/messages";
+import type { WorkspaceLabelDefinition } from "@getpaseo/protocol/workspace-labels";
+import { WorkspaceLabelDefinitionSchema } from "@getpaseo/protocol/messages";
 import { writeJsonFileAtomic } from "../../atomic-file.js";
 import type { PersistedWorkspaceRecord } from "../../workspace-registry.js";
 

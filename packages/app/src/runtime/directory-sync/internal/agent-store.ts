@@ -1,5 +1,5 @@
 import equal from "fast-deep-equal";
-import type { FetchAgentsEntry } from "@iYusho/client/internal/daemon-client";
+import type { FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
 import { useSessionStore, type Agent } from "@/stores/session-store";
 import type { PendingPermission } from "@/types/shared";
 import { acceptAgentDirectoryUpdate } from "@/utils/agent-directory-update-policy";

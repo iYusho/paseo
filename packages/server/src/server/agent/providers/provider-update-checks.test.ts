@@ -11,7 +11,7 @@ import { OmpAgentClient } from "./omp/agent.js";
 import { OpenCodeRuntimeClient } from "./opencode/runtime-client.js";
 import { PiRpcAgentClient } from "./pi/agent.js";
 import type { LatestReleaseLookup } from "./release-check.js";
-import type { ProviderUpdateReport } from "@iYusho/plugin/server/provider";
+import type { ProviderUpdateReport } from "@getpaseo/plugin/server/provider";
 
 const roots: string[] = [];
 afterEach(async () => {

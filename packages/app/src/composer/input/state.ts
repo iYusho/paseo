@@ -1,6 +1,6 @@
 import type { SendShortcut } from "@/hooks/use-settings";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
-import type { ActiveTurnBehavior } from "@iYusho/protocol/messages";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { ActiveTurnBehavior } from "@getpaseo/protocol/messages";
 import type { MessagePayload, TextReplacement } from "@/composer/types";
 
 export type SendBehavior = ActiveTurnBehavior | "queue";

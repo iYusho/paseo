@@ -12,9 +12,9 @@ import {
   serializeConnectionUriForStorage,
   shouldUseTlsForDefaultHostedRelay,
   type HostPortParts,
-} from "@iYusho/protocol/daemon-endpoints";
+} from "@getpaseo/protocol/daemon-endpoints";
 
-export { decodeOfferFragmentPayload } from "@iYusho/protocol/connection-offer";
+export { decodeOfferFragmentPayload } from "@getpaseo/protocol/connection-offer";
 
 export type { HostPortParts };
 

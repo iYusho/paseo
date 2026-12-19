@@ -1,4 +1,4 @@
-import type { PluginServerContext } from "@iYusho/plugin/server";
+import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { createCloudflaredTunnelProvider } from "./server/cloudflared.js";
 import { cloudflaredSettings, type CloudflaredSettings } from "./shared/settings.js";
 

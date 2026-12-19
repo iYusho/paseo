@@ -1,4 +1,4 @@
-import type { SpeechSettings, SpeechSettingsPatch } from "@iYusho/protocol/speech/rpc-schemas";
+import type { SpeechSettings, SpeechSettingsPatch } from "@getpaseo/protocol/speech/rpc-schemas";
 
 import {
   PersistedConfigSchema,

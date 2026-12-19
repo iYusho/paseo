@@ -1,4 +1,4 @@
-// CLI exports for @iYusho/server
+// CLI exports for @getpaseo/server
 export { createPaseoDaemon, type PaseoDaemon, type PaseoDaemonConfig } from "./bootstrap.js";
 export { loadConfig, type CliConfigOverrides } from "./config.js";
 export { resolvePaseoHome } from "./paseo-home.js";
@@ -16,21 +16,21 @@ export {
   decodeOfferFragmentPayload,
   parseConnectionOfferFromUrl,
   type ConnectionOffer,
-} from "@iYusho/protocol/connection-offer";
-export { buildRelayWebSocketUrl } from "@iYusho/protocol/daemon-endpoints";
+} from "@getpaseo/protocol/connection-offer";
+export { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
 export {
   buildDaemonWebSocketUrl,
   deriveLabelFromEndpoint,
   normalizeHostPort,
   parseConnectionUri,
   shouldUseTlsForDefaultHostedRelay,
-} from "@iYusho/protocol/daemon-endpoints";
-export { PARENT_AGENT_ID_LABEL } from "@iYusho/protocol/agent-labels";
+} from "@getpaseo/protocol/daemon-endpoints";
+export { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
 export {
   DirectTcpHostConnectionSchema,
   type DirectTcpHostConnection,
   type NormalizedDirectTcpHostConnection,
-} from "@iYusho/protocol/host-connection-schema";
+} from "@getpaseo/protocol/host-connection-schema";
 export {
   ensureLocalSpeechModels,
   listLocalSpeechModels,
@@ -61,7 +61,7 @@ export {
   AGENT_PROVIDER_DEFINITIONS,
   BUILTIN_PROVIDER_IDS,
   type AgentProviderDefinition,
-} from "@iYusho/protocol/provider-manifest";
+} from "@getpaseo/protocol/provider-manifest";
 
 // Agent SDK types for CLI commands
 export type {
@@ -95,7 +95,7 @@ export type {
   AgentSnapshotPayload,
   AgentStreamEventPayload,
   AgentStreamMessage,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 
 export {
   readDaemonInstance,

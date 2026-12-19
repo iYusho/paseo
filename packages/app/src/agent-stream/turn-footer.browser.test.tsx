@@ -2,7 +2,7 @@ import React, { act } from "react";
 import type { Root } from "react-dom/client";
 import { createRegistriesRoot } from "@/core-actions/testing";
 import { PortalProvider } from "@gorhom/portal";
-import type { AgentMetric } from "@iYusho/protocol/agent-types";
+import type { AgentMetric } from "@getpaseo/protocol/agent-types";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 import { FloatingPanelPortalHost } from "@/components/ui/floating-panel-portal";

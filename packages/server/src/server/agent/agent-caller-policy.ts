@@ -1,6 +1,6 @@
-import type { AgentAddress } from "@iYusho/protocol/addresses";
-import { getParentAddressFromLabels } from "@iYusho/protocol/agent-labels";
-import type { ProviderOptions } from "@iYusho/protocol/agent-types";
+import type { AgentAddress } from "@getpaseo/protocol/addresses";
+import { getParentAddressFromLabels } from "@getpaseo/protocol/agent-labels";
+import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
 
 import type { AgentManager, ManagedAgent } from "./agent-manager.js";
 import type { AgentMode, AgentOptionControl, AgentProvider } from "./agent-sdk-types.js";

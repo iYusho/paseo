@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { PluginFilePanelProps } from "@iYusho/plugin/client";
+import type { PluginFilePanelProps } from "@getpaseo/plugin/client";
 import { useInstalledPlugins } from "@/plugins/registry";
 import type { PluginFilePanelContribution, InstalledPlugin } from "@/plugins/types";
 import { filePanelCatalog, type RenderingFilePanel, type SourceFilePanel } from "./catalog";

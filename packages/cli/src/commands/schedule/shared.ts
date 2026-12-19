@@ -13,7 +13,7 @@ import type {
 } from "./types.js";
 import { parseDuration } from "../../utils/duration.js";
 import { parseModelOption, resolveProviderAndModel } from "../../utils/provider-model.js";
-import { everyMsToFiveFieldCron } from "@iYusho/protocol/schedule/cadence";
+import { everyMsToFiveFieldCron } from "@getpaseo/protocol/schedule/cadence";
 
 export interface ScheduleCommandOptions extends CommandOptions {
   host?: string;

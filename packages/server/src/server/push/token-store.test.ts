@@ -6,7 +6,7 @@ import { describe, expect, test } from "vitest";
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   type NotificationPreferences,
-} from "@iYusho/protocol/notification-preferences";
+} from "@getpaseo/protocol/notification-preferences";
 
 import { PRIVATE_FILE_MODE } from "../private-files.js";
 import { createPushNotifications } from "./index.js";

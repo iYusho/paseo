@@ -1,4 +1,4 @@
-import type { ProjectPlacementPayload } from "@iYusho/protocol/messages";
+import type { ProjectPlacementPayload } from "@getpaseo/protocol/messages";
 import { deriveProjectKey, deriveProjectName } from "@/utils/agent-grouping";
 
 function normalizeWorkingDirectory(cwd: string): string {

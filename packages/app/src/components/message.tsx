@@ -47,8 +47,8 @@ import { formatDuration, formatMessageTimestamp } from "@/utils/time";
 import { resolveToolCallIcon } from "@/utils/tool-call-icon";
 import { useToolCallExpanded } from "@/tool-calls/expansion-context";
 import { useTargetAgentTitle } from "@/tool-calls/use-target-agent-title";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
-import type { AgentMessage } from "@iYusho/protocol/agent-message";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { AgentMessage } from "@getpaseo/protocol/agent-message";
 import type {
   AgentCapabilityFlags,
   AgentMetric,
@@ -56,8 +56,8 @@ import type {
   ProviderSwitchContextSummary,
   ToolCallDetail,
   McpToolIdentity,
-} from "@iYusho/protocol/agent-types";
-import type { AgentAttachment } from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/agent-types";
+import type { AgentAttachment } from "@getpaseo/protocol/messages";
 import ArrowRightLeft from "lucide-react-native/icons/arrow-right-left";
 import Check from "lucide-react-native/icons/check";
 import CheckSquare from "lucide-react-native/icons/square-check-big";

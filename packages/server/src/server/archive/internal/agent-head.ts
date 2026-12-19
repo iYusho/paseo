@@ -1,4 +1,4 @@
-import { isDelegatedAgent } from "@iYusho/protocol/agent-labels";
+import { isDelegatedAgent } from "@getpaseo/protocol/agent-labels";
 import type { ArchivedAgentHeadItem, ArchiveHeadMeta } from "../../messages.js";
 import type {
   AgentRecordChange,

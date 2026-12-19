@@ -3,9 +3,9 @@ import { constants } from "node:fs";
 import { appendFile, lstat, mkdir, open, realpath, rm, writeFile } from "node:fs/promises";
 import { basename, extname, isAbsolute, join, relative, sep } from "node:path";
 
-import { FileTransferOpcode, type FileTransferFrame } from "@iYusho/protocol/binary-frames/index";
-import { getErrorMessage } from "@iYusho/protocol/error-utils";
-import type { UploadedFileAttachment, UploadedImage } from "@iYusho/protocol/messages";
+import { FileTransferOpcode, type FileTransferFrame } from "@getpaseo/protocol/binary-frames/index";
+import { getErrorMessage } from "@getpaseo/protocol/error-utils";
+import type { UploadedFileAttachment, UploadedImage } from "@getpaseo/protocol/messages";
 import type { FileUploadRequest, FileUploadResponse } from "../messages.js";
 
 export const MAX_UPLOADED_IMAGE_BYTES = 50 * 1024 * 1024;

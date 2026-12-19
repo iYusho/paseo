@@ -1,6 +1,6 @@
-import type { PaseoApi } from "@iYusho/client";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
-import type { PluginHostSummary } from "@iYusho/plugin/client";
+import type { PaseoApi } from "@getpaseo/client";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { PluginHostSummary } from "@getpaseo/plugin/client";
 import { createHostServerChannel, createServerPaseoApi } from "../server-channel";
 
 export interface PluginHostsSource {

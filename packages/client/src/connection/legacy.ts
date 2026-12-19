@@ -3,7 +3,7 @@ import type {
   ServerInfoStatusPayload,
   SessionInboundMessage,
   SessionOutboundMessage,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import type { DaemonProtocolCodec } from "../daemon-protocol-codec.js";
 
 export type ObservationRequest = { type: SessionInboundMessage["type"] } & Record<string, unknown>;

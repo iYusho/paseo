@@ -1,5 +1,5 @@
-import type { JsonValue } from "@iYusho/protocol/agent-types";
-import type { PluginNotificationOpenTarget } from "@iYusho/protocol/messages";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import type { PluginNotificationOpenTarget } from "@getpaseo/protocol/messages";
 import { buildHostRootRoute } from "@/utils/host-routes";
 import type { NotificationOpenSource, NotificationTap } from "./source";
 

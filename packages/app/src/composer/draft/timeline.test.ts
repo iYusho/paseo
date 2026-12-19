@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AgentAttachment } from "@iYusho/protocol/messages";
+import type { AgentAttachment } from "@getpaseo/protocol/messages";
 import type { PendingCreateAttempt } from "@/stores/create-flow-store";
 import type { AttachmentMetadata } from "@/attachments/types";
 import { DRAFT_CAPABILITIES, resolveDraftTimeline } from "./timeline";

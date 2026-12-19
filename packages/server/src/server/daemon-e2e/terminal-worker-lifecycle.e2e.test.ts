@@ -415,7 +415,7 @@ describe("terminals across daemon restarts", { timeout: 240_000 }, () => {
     const listing = JSON.stringify({
       path: path.join(fakeBin, "global"),
       dependencies: {
-        "@iYusho/paseo-cli": {
+        "@getpaseo/cli": {
           version: resolveDaemonVersion(import.meta.url),
           path: SERVER_ROOT,
         },
@@ -426,9 +426,9 @@ describe("terminals across daemon restarts", { timeout: 240_000 }, () => {
       fakeNpm,
       `const args = process.argv.slice(2);
 const has = (...tokens) => tokens.every((token) => args.includes(token));
-if (has("-g", "ls", "@iYusho/paseo-cli", "--json", "--depth=0", "--long")) {
+if (has("-g", "ls", "@getpaseo/cli", "--json", "--depth=0", "--long")) {
   process.stdout.write(${JSON.stringify(listing)} + "\\n");
-} else if (args[0] === "install" && has("-g", "@iYusho/paseo-cli@latest")) {
+} else if (args[0] === "install" && has("-g", "@getpaseo/cli@latest")) {
   // The installed version is already the running one: nothing to do.
 } else {
   process.stderr.write("unexpected npm call: " + args.join(" ") + "\\n");

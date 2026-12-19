@@ -16,11 +16,11 @@ import Animated, { runOnJS, useAnimatedReaction } from "react-native-reanimated"
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import KeyboardIcon from "lucide-react-native/icons/keyboard";
 import KeyboardOffIcon from "lucide-react-native/icons/keyboard-off";
-import type { TerminalKeyInput } from "@iYusho/protocol/terminal-key-input";
+import type { TerminalKeyInput } from "@getpaseo/protocol/terminal-key-input";
 import {
   DEFAULT_TERMINAL_INPUT_MODE_STATE,
   type TerminalInputModeState,
-} from "@iYusho/protocol/terminal-input-mode";
+} from "@getpaseo/protocol/terminal-input-mode";
 import { useTranslation } from "react-i18next";
 import { useHostRuntimeClient, useHostRuntimeIsConnected } from "@/runtime/host-runtime";
 import { hasSoftwareKeyboard } from "@/keyboard";

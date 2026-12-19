@@ -1,11 +1,11 @@
-import { workspaceLabelKey } from "@iYusho/protocol/workspace-labels";
+import { workspaceLabelKey } from "@getpaseo/protocol/workspace-labels";
 export type { TerminalReplayEvent, TerminalStreamEvent } from "./terminal-stream-router.js";
-import type { AgentAddress } from "@iYusho/protocol/addresses";
-import { parentAddressLabels } from "@iYusho/protocol/agent-labels";
-export type { AgentAddress } from "@iYusho/protocol/addresses";
+import type { AgentAddress } from "@getpaseo/protocol/addresses";
+import { parentAddressLabels } from "@getpaseo/protocol/agent-labels";
+export type { AgentAddress } from "@getpaseo/protocol/addresses";
 import { createHostActions, type PaseoHostActions } from "./hosts/index.js";
 export type { PaseoHostActions } from "./hosts/index.js";
-export type { HostAdd, HostUpdate, HostSummary, HostDirectory } from "@iYusho/protocol/hosts";
+export type { HostAdd, HostUpdate, HostSummary, HostDirectory } from "@getpaseo/protocol/hosts";
 export type {
   DaemonClientsSnapshot,
   DaemonSessionSummary,
@@ -13,12 +13,12 @@ export type {
   HelloClientInfo,
   HelloClientPlatform,
   WSClientType,
-} from "@iYusho/protocol/daemon-clients";
+} from "@getpaseo/protocol/daemon-clients";
 import type { OwnedSubscription } from "./connection/index.js";
 export type { OwnedSubscription, SubscriptionObserver } from "./connection/index.js";
 import type { DaemonClientConfig } from "./daemon-client.js";
-export type { FrameCodec } from "@iYusho/protocol/frame-transport";
-import type { AgentPermissionResponse, JsonValue } from "@iYusho/protocol/agent-types";
+export type { FrameCodec } from "@getpaseo/protocol/frame-transport";
+import type { AgentPermissionResponse, JsonValue } from "@getpaseo/protocol/agent-types";
 import type {
   ActiveTurnBehavior,
   AgentSnapshotPayload,
@@ -47,7 +47,7 @@ import type {
   SessionOutboundMessage,
   WorkspaceDescriptorPayload,
   WorkspaceCreateRequest,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { DaemonClient, type CreateAgentRequestOptions } from "./daemon-client.js";
 export { DaemonRpcError } from "./daemon-client.js";
 export {
@@ -55,7 +55,7 @@ export {
   ARCHIVE_HEAD_LIMIT,
   ArchivedAgentHead,
   ArchivedWorkspaceHead,
-} from "@iYusho/protocol/sync/resources";
+} from "@getpaseo/protocol/sync/resources";
 export type {
   SyncCollectionDescriptor,
   SyncCursor,
@@ -63,7 +63,7 @@ export type {
   SyncResponseMeta,
   SyncStreamDescriptor,
   SyncUpdatePayload,
-} from "@iYusho/protocol/sync/descriptor";
+} from "@getpaseo/protocol/sync/descriptor";
 export {
   type CollectionState,
   type PersistedSyncState,
@@ -96,7 +96,7 @@ export type {
   PaseoTerminalCaptureResult,
   PaseoWorkspaceTerminalActions,
 } from "./terminals/index.js";
-import type { PluginTimelineItem } from "@iYusho/protocol/agent-types";
+import type { PluginTimelineItem } from "@getpaseo/protocol/agent-types";
 import type {
   AgentBackgroundWorkItem,
   AgentQueueItem,

@@ -1,4 +1,4 @@
-import { isHardBlockedExternalProtocol } from "@iYusho/protocol/link-classification";
+import { isHardBlockedExternalProtocol } from "@getpaseo/protocol/link-classification";
 import { ASSISTANT_FILE_EXTENSIONS } from "./extensions";
 import { isAbsolutePath } from "@/utils/path";
 

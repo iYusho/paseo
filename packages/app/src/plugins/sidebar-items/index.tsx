@@ -4,8 +4,8 @@ import type {
   PluginPopoverProps,
   PluginScreenLocation,
   PluginSidebarItemProps,
-} from "@iYusho/plugin/client";
-import type { PluginTheme } from "@iYusho/plugin";
+} from "@getpaseo/plugin/client";
+import type { PluginTheme } from "@getpaseo/plugin";
 import { useGlobalSearchParams, usePathname } from "expo-router";
 import { useCallback, useMemo, useState, type ComponentType, type RefObject } from "react";
 import { View } from "react-native";

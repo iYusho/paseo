@@ -1,5 +1,5 @@
 import { createStore } from "zustand/vanilla";
-import type { JsonValue } from "@iYusho/protocol/agent-types";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
 import { panelResourceKey } from "@/panels/panel-manifest";
 import type { Agent } from "@/stores/session-store";
 import type { WorkspaceTabTarget } from "@/workspace-tabs/model";

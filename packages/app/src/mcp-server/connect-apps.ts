@@ -1,4 +1,4 @@
-import type { McpServerStatus } from "@iYusho/protocol/messages";
+import type { McpServerStatus } from "@getpaseo/protocol/messages";
 import { localMcpUrl } from "./presentation";
 
 export type ConnectAppId = "claude-code" | "codex" | "cursor" | "openclaw" | "other";

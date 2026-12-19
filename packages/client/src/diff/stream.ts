@@ -4,8 +4,8 @@ import {
   type DiffBegin,
   type DiffBody,
   type DiffFrame,
-} from "@iYusho/protocol/binary-frames/diff";
-import type { ParsedDiffFile } from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/binary-frames/diff";
+import type { ParsedDiffFile } from "@getpaseo/protocol/messages";
 import type { DiffState } from "./index.js";
 
 /** Owns revision assembly. End, rather than a local body count, commits the snapshot. */

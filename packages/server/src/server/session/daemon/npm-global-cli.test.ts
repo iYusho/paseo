@@ -46,11 +46,11 @@ describe("DefaultNpmGlobalPaseoCli", () => {
       name: "lib",
       path: root,
       dependencies: {
-        "@iYusho/paseo-cli": {
+        "@getpaseo/cli": {
           version: "0.1.15",
           resolved: options.linked
             ? `file:${path.relative(root, checkoutCli)}`
-            : "https://registry.npmjs.org/@iYusho/paseo-cli/-/cli-0.1.15.tgz",
+            : "https://registry.npmjs.org/@getpaseo/cli/-/cli-0.1.15.tgz",
           path: packagePath,
         },
       },
@@ -91,7 +91,7 @@ describe("DefaultNpmGlobalPaseoCli", () => {
     expect(calls).toEqual([
       {
         command: "npm",
-        args: ["-g", "ls", "@iYusho/paseo-cli", "--json", "--depth=0", "--long"],
+        args: ["-g", "ls", "@getpaseo/cli", "--json", "--depth=0", "--long"],
         timeout: 10_000,
         maxBuffer: 10 * 1024 * 1024,
       },
@@ -118,7 +118,7 @@ describe("DefaultNpmGlobalPaseoCli", () => {
     expect(calls).toEqual([
       {
         command: "npm",
-        args: ["install", "-g", "@iYusho/paseo-cli@latest"],
+        args: ["install", "-g", "@getpaseo/cli@latest"],
         timeout: 300_000,
         maxBuffer: 10 * 1024 * 1024,
       },
@@ -143,7 +143,7 @@ describe("DefaultNpmGlobalPaseoCli", () => {
     }));
 
     await expect(cli.inspect()).rejects.toThrow(
-      "@iYusho/paseo-cli is not installed with npm -g on this host",
+      "@getpaseo/cli is not installed with npm -g on this host",
     );
   });
 });

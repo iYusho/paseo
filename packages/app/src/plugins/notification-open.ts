@@ -2,7 +2,7 @@ import type {
   PluginCommandCapabilities,
   PluginNotificationOpenContext,
   PluginNotificationOpenEvent,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 import type { NotificationOpenTarget } from "@/notification-open/model";
 import { buildHostRootRoute, parseServerIdFromPathname } from "@/utils/host-routes";
 import { createPluginCapabilities } from "./actions";

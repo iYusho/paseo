@@ -1,10 +1,10 @@
-import { getForgeDefinitionOrNeutral } from "@iYusho/protocol/forge-manifest";
+import { getForgeDefinitionOrNeutral } from "@getpaseo/protocol/forge-manifest";
 import type {
   AgentAttachment,
   FirstAgentContext,
   UploadedFileAttachment,
   UploadedImage,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import type { Logger } from "pino";
 import { readUploadedImageFile } from "../file-upload/index.js";
 import type { AgentPromptContentBlock, AgentPromptInput } from "./agent-sdk-types.js";

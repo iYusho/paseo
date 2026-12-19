@@ -11,7 +11,7 @@ import {
   type CursorKeychainReader,
   type SecurityCommandRunner,
 } from "./usage.js";
-import type { UsageReport } from "@iYusho/plugin/server/usage";
+import type { UsageReport } from "@getpaseo/plugin/server/usage";
 
 // Discovery reads the macOS Keychain on darwin; tests pass this fake unless testing Keychain.
 const noKeychain: CursorKeychainReader = async () => null;

@@ -4,11 +4,11 @@ import type {
   ProviderInstallationContext,
   ProviderRegistration,
   ProviderUpdateResult,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 import type {
   ProviderInstallationUpdate,
   ProviderInstallationUpdateProgress,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { describe, expect, test } from "vitest";
 import { createTestLogger } from "../../../test-utils/test-logger.js";
 import type { AgentClient, AgentClientInstallation } from "../agent-sdk-types.js";

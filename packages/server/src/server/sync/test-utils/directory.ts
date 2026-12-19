@@ -2,7 +2,7 @@ import {
   defineSyncCollection,
   type SyncCollectionDelta,
   type SyncCollectionSnapshot,
-} from "@iYusho/protocol/sync/descriptor";
+} from "@getpaseo/protocol/sync/descriptor";
 import type { SyncReadResult } from "../handler.js";
 import {
   createMemoryCollectionBackend,

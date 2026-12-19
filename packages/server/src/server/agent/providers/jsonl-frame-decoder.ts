@@ -2,7 +2,7 @@ import {
   JSONL_PROVIDER_LINE_BYTES,
   ProviderLineReader,
   ProviderStreamLimitError,
-} from "@iYusho/protocol/provider-line-reader";
+} from "@getpaseo/protocol/provider-line-reader";
 
 export { JSONL_PROVIDER_LINE_BYTES, ProviderLineReader, ProviderStreamLimitError };
 

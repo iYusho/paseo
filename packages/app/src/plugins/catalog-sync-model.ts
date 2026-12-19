@@ -1,6 +1,6 @@
 import { CancelledError } from "@tanstack/react-query";
 import type { AudioEngine } from "@/audio";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { fetchProvidersSnapshot } from "@/data/providers-snapshot";
 import type { PluginExecutionApprovals } from "./execution-approval/store";
 import type { PluginRegistry } from "./registry";

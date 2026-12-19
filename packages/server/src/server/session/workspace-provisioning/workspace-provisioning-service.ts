@@ -1,10 +1,10 @@
 import type { WorkspaceArchiveRestoreRequest } from "../../workspace-archive-service.js";
-import type { JsonValue } from "@iYusho/protocol/agent-types";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
 import type { PluginLifecycle } from "../../plugins/lifecycle/index.js";
 import { describeHookWorkspace } from "../../plugins/lifecycle/index.js";
 import { mkdir, rm } from "node:fs/promises";
 import { basename, resolve } from "node:path";
-import type { ProjectCheckoutLitePayload } from "@iYusho/protocol/messages";
+import type { ProjectCheckoutLitePayload } from "@getpaseo/protocol/messages";
 import type { Logger } from "pino";
 import {
   resolveManagedWorkspaceDirectory,

@@ -2,7 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import * as fs from "node:fs/promises";
 import { setImmediate } from "node:timers/promises";
 import path from "node:path";
-import { parseLocalImagePath } from "@iYusho/protocol/path-utils";
+import { parseLocalImagePath } from "@getpaseo/protocol/path-utils";
 
 import { resolvePaseoHome } from "../../paseo-home.js";
 import type { AgentTimelineItem } from "../agent-sdk-types.js";

@@ -4,7 +4,7 @@ import {
   ProviderUsageBalanceSchema,
   ProviderUsageDetailSchema,
   UsageProblemSchema,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import type { TargetUsageReport } from "../../plugins/usage-sources/index.js";
 
 const WindowSchema = ProviderUsageWindowSchema.omit({

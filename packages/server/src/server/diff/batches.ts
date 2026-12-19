@@ -1,4 +1,4 @@
-import { encodeDiffFrame, DiffOpcode, type DiffBody } from "@iYusho/protocol/binary-frames/index";
+import { encodeDiffFrame, DiffOpcode, type DiffBody } from "@getpaseo/protocol/binary-frames/index";
 
 export async function* packBodies(
   files: AsyncIterable<DiffBody> | Iterable<DiffBody>,

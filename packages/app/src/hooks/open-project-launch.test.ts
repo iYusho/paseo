@@ -1,4 +1,4 @@
-import { DaemonConnectionError } from "@iYusho/client/internal/daemon-client";
+import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
 import { describe, expect, it } from "vitest";
 import {
   createOpenProjectLaunchCoordinator,

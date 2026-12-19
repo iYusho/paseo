@@ -1,4 +1,4 @@
-import type { ArchivedWorkspacePayload } from "@iYusho/protocol/messages";
+import type { ArchivedWorkspacePayload } from "@getpaseo/protocol/messages";
 
 export interface ArchivedWorkspaceAgent {
   id: string;

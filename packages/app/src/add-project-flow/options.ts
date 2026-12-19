@@ -2,7 +2,7 @@ import {
   isCompleteGitRemote,
   parseGitHubRemoteUrl,
   parseGitRemoteLocation,
-} from "@iYusho/protocol/git-remote";
+} from "@getpaseo/protocol/git-remote";
 import type { GithubRepositoryChoice } from "./model";
 
 export function pathBaseName(path: string): string {

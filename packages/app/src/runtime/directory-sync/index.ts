@@ -1,10 +1,10 @@
-import type { OwnedSubscription } from "@iYusho/client";
+import type { OwnedSubscription } from "@getpaseo/client";
 import type {
   DaemonClient,
   FetchAgentsEntry,
   FetchAgentsOptions,
-} from "@iYusho/client/internal/daemon-client";
-import type { AgentSnapshotPayload, SessionOutboundMessage } from "@iYusho/protocol/messages";
+} from "@getpaseo/client/internal/daemon-client";
+import type { AgentSnapshotPayload, SessionOutboundMessage } from "@getpaseo/protocol/messages";
 import { fetchAgentTimelineOnce } from "@/timeline/fetch-agent-timeline-once";
 import {
   normalizeProjectDescriptor,

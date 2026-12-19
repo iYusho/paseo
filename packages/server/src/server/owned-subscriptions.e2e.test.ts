@@ -2,7 +2,7 @@ import {
   MockLoadTestAgentClient,
   MockLoadTestAgentSession,
 } from "./agent/providers/mock-load-test-agent.js";
-import { createPaseoApi } from "@iYusho/client";
+import { createPaseoApi } from "@getpaseo/client";
 import type { AgentManager } from "./agent/agent-manager.js";
 import type { AgentStreamEvent } from "./agent/agent-sdk-types.js";
 import { AgentStorage } from "./agent/agent-storage.js";
@@ -20,7 +20,7 @@ import {
   encodeFileTransferFrame,
   FileTransferOpcode,
   TerminalStreamOpcode,
-} from "@iYusho/protocol/binary-frames/index";
+} from "@getpaseo/protocol/binary-frames/index";
 import { DaemonClient } from "./test-utils/daemon-client.js";
 import { createTestAgentClients } from "./test-utils/fake-agent-client.js";
 import { createTestPaseoDaemon } from "./test-utils/paseo-daemon.js";

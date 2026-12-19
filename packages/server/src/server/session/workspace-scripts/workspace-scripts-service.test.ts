@@ -1,5 +1,5 @@
 import { DaemonConfigStore } from "../../daemon-config-store.js";
-import type { PaseoServicePortAllocation } from "@iYusho/protocol/paseo-config-schema";
+import type { PaseoServicePortAllocation } from "@getpaseo/protocol/paseo-config-schema";
 import { buildServiceTunnelExposureId } from "../../tunnels/index.js";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import net from "node:net";
@@ -13,7 +13,7 @@ import type {
   StartWorkspaceScriptRequest,
 } from "../../messages.js";
 import type { TerminalManager } from "../../../terminal/terminal-manager.js";
-import type { TunnelTarget } from "@iYusho/plugin/server";
+import type { TunnelTarget } from "@getpaseo/plugin/server";
 import type {
   PersistedProjectRecord,
   PersistedWorkspaceRecord,

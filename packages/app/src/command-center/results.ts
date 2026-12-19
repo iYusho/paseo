@@ -3,7 +3,7 @@ import {
   scoreMatch,
   textFieldsMatchClass,
   tokenizeQuery,
-} from "@iYusho/protocol/search/text-match";
+} from "@getpaseo/protocol/search/text-match";
 import type { ShortcutKey } from "@/utils/format-shortcut";
 import type { CommandCenterContribution, CommandCenterIcon } from "./contributions";
 import type { CommandCenterListMetrics } from "./list-metrics";

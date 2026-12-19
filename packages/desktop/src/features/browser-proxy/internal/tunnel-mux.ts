@@ -6,7 +6,7 @@ import {
   NetworkTunnelCloseReason,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@iYusho/protocol/network-tunnel";
+} from "@getpaseo/protocol/network-tunnel";
 import type { TunnelWireConnection } from "./tunnel-transport.js";
 
 export type OpenTunnelStreamResult =

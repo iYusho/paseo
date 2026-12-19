@@ -4,7 +4,7 @@ import {
   windowFromReportedDuration,
   type UsageBalance,
   type UsageWindow,
-} from "@iYusho/plugin/server/usage";
+} from "@getpaseo/plugin/server/usage";
 import { z } from "zod";
 
 /** The usage source id the built-in `plugins/codex-usage-source` registers. */

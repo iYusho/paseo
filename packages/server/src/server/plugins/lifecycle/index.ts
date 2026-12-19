@@ -1,8 +1,8 @@
-import { validateBranchSlug } from "@iYusho/protocol/branch-slug";
+import { validateBranchSlug } from "@getpaseo/protocol/branch-slug";
 import {
   createLifecycleRegistration,
   pluginHookRegistry,
-} from "@iYusho/plugin/internal/lifecycle";
+} from "@getpaseo/plugin/internal/lifecycle";
 import { isAbsolute } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import {
@@ -11,24 +11,24 @@ import {
   type SessionOpenWireRequest,
   type PluginAgentTools,
 } from "../agent-tools.js";
-import type { AgentToolDefinition } from "@iYusho/plugin/server";
+import type { AgentToolDefinition } from "@getpaseo/plugin/server";
 import type { AgentStreamEvent } from "../../agent/agent-sdk-types.js";
 import { z } from "zod";
-import type { JsonValue } from "@iYusho/protocol/agent-types";
-import { CreateAgentRequestMessageSchema } from "@iYusho/protocol/messages";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import { CreateAgentRequestMessageSchema } from "@getpaseo/protocol/messages";
 import type {
   PluginHookAgent,
   PluginHookPayload,
   PluginHookContext,
   PluginLifecycleRegistration,
-} from "@iYusho/plugin/server";
-import { PARENT_AGENT_ID_LABEL } from "@iYusho/protocol/agent-labels";
+} from "@getpaseo/plugin/server";
+import { PARENT_AGENT_ID_LABEL } from "@getpaseo/protocol/agent-labels";
 import type {
   PluginHookRequests,
   PluginHookWorkspace,
   PluginHookEvents,
-} from "@iYusho/plugin/server";
-import { WorkspaceCreateRequestSchema } from "@iYusho/protocol/messages";
+} from "@getpaseo/plugin/server";
+import { WorkspaceCreateRequestSchema } from "@getpaseo/protocol/messages";
 import type { PersistedWorkspaceRecord } from "../../workspace-registry.js";
 
 export type PluginWireBeforeRequests = Omit<PluginHookRequests, "agent.open.before"> & {

@@ -1,6 +1,6 @@
 import net from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
-import type { TunnelTarget } from "@iYusho/plugin/server";
+import type { TunnelTarget } from "@getpaseo/plugin/server";
 import { TunnelManager } from "./manager.js";
 import {
   buildServiceTunnelExposureId,

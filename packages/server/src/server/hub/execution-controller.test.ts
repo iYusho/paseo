@@ -4,7 +4,7 @@ import type {
   HubExecutionAgentCreateRequest,
   HubExecutionAgentValidateRequest,
   SessionOutboundMessage,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 
 import type {
   HubExecutionAgents,

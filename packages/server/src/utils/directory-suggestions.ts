@@ -1,5 +1,5 @@
 import path from "node:path";
-import { scorePathMatch, type MatchScore } from "@iYusho/protocol/search/text-match";
+import { scorePathMatch, type MatchScore } from "@getpaseo/protocol/search/text-match";
 import { isPathInsideRoot } from "./path.js";
 import { runGitCommand } from "./run-git-command.js";
 import {

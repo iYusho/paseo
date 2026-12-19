@@ -4,12 +4,12 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cdp } from "vitest/browser";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import type {
   AgentOptionControl,
   AgentProviderNotice,
   ProviderOptions,
-} from "@iYusho/protocol/agent-types";
+} from "@getpaseo/protocol/agent-types";
 import type { ToastApi } from "@/components/toast-host";
 import { ToastApiProvider } from "@/contexts/toast-api-context";
 import { useSessionStore, type Agent } from "@/stores/session-store";

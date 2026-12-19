@@ -4,9 +4,9 @@ import {
   type PluginIconProps,
   type PluginSerializableIcon,
   type PluginSvgIcon,
-} from "@iYusho/plugin";
-import type { PluginIcon } from "@iYusho/plugin/client";
-import type { IconProps, PluginProviderIconProps } from "@iYusho/plugin/client/ui";
+} from "@getpaseo/plugin";
+import type { PluginIcon } from "@getpaseo/plugin/client";
+import type { IconProps, PluginProviderIconProps } from "@getpaseo/plugin/client/ui";
 import { SvgIcon, useProviderIcon } from "@/components/provider-icons";
 import { usePluginInstallationServerId } from "./installation-provider";
 import { isLucideIconName, useLucideIcon } from "./lucide-catalog";

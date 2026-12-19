@@ -17,7 +17,7 @@ import {
   type UsageBalance,
   type UsageScope,
   type UsageWindow,
-} from "@iYusho/plugin/server/usage";
+} from "@getpaseo/plugin/server/usage";
 
 const ApiNumberSchema = z.coerce.number().finite();
 const ApiNullableNumberSchema = z.preprocess(

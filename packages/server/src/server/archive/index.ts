@@ -2,7 +2,7 @@ import {
   ARCHIVE_HEAD_LIMIT,
   ArchivedAgentHead,
   ArchivedWorkspaceHead,
-} from "@iYusho/protocol/sync/resources";
+} from "@getpaseo/protocol/sync/resources";
 import type {
   ArchivedAgentHeadItem,
   ArchivedWorkspaceHeadItem,

@@ -10,13 +10,13 @@ import {
   type DiffFrame,
   type DiffEntry,
   type DiffBody,
-} from "@iYusho/protocol/binary-frames/index";
+} from "@getpaseo/protocol/binary-frames/index";
 import type {
   DiffError,
   DiffEndpoint,
   ParsedDiffFile,
   CheckoutCommitFileDiffRequest,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import type { WorkspaceGitService } from "../workspace-git-service.js";
 import {
   listComparison,

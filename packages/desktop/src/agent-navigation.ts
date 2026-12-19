@@ -1,4 +1,4 @@
-import { parseInternalLink, type PaseoInternalLinkTarget } from "@iYusho/protocol/internal-link";
+import { parseInternalLink, type PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
 
 export function parseInternalLinkFromArgv(argv: string[]): PaseoInternalLinkTarget | null {
   for (const arg of argv) {

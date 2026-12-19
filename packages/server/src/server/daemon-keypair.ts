@@ -11,7 +11,7 @@ import {
   importPublicKey,
   importSecretKey,
   type KeyPair,
-} from "@iYusho/relay/e2ee";
+} from "@getpaseo/relay/e2ee";
 import { ensurePrivateFile, writePrivateFileAtomicSync } from "./private-files.js";
 
 const KeyPairSchema = z.object({

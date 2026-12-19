@@ -3,7 +3,7 @@ import { useNativeSplashHold } from "@/native-splash";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { LoadingState } from "@/components/ui/loading-state";
-import type { DaemonHelloRejection } from "@iYusho/client/internal/daemon-client";
+import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
 import type { TFunction } from "i18next";
 import SquarePen from "lucide-react-native/icons/square-pen";
 import React, {

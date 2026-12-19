@@ -29,12 +29,12 @@ import {
   type Stream,
 } from "@agentclientprotocol/sdk";
 import { z } from "zod";
-import type { JsonValue } from "@iYusho/protocol/agent-types";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
 import {
   createBoundedNdJsonStream,
   ProviderStreamLimitError,
-} from "@iYusho/protocol/provider-line-reader";
-import { parseMcpToolName } from "@iYusho/protocol/mcp-tool-name";
+} from "@getpaseo/protocol/provider-line-reader";
+import { parseMcpToolName } from "@getpaseo/protocol/mcp-tool-name";
 import type {
   AcpConfigAccess,
   AcpConfigChange,

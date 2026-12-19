@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
-import { execCommand } from "@iYusho/plugin/server";
+import { execCommand } from "@getpaseo/plugin/server";
 import type { Input } from "../shared/input.js";
 
 /** The OpenCode installed for the daemon's user. */

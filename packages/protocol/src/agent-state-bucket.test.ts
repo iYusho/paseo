@@ -179,7 +179,7 @@ describe("agent busy predicates", () => {
   });
 });
 
-// Published in @iYusho/protocol 0.20.x; outside importers keep that answer.
+// Published in @getpaseo/protocol 0.20.x; outside importers keep that answer.
 describe("isAgentRunning", () => {
   it.each([
     [{ status: "running" }, true],

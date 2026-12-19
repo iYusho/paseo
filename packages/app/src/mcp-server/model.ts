@@ -6,7 +6,7 @@ import type {
   McpServerStatus,
   SessionOutboundMessage,
   TunnelProviderInfo,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 
 /** A daemon subscription as the client hands it out: a snapshot, then change messages. */
 export interface McpServerObservation<Snapshot> {

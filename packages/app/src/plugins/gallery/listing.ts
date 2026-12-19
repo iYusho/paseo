@@ -1,4 +1,4 @@
-import type { PluginListItem } from "@iYusho/protocol/messages";
+import type { PluginListItem } from "@getpaseo/protocol/messages";
 import {
   pluginFirstMediaImage,
   pluginLocalizedMedia,
@@ -6,7 +6,7 @@ import {
   pluginMediaKind,
   type PluginListingIndex,
   type PluginListing,
-} from "@iYusho/protocol/plugin-registry";
+} from "@getpaseo/protocol/plugin-registry";
 
 export type DirectorySort = "popular" | "recent" | "name";
 export const ALL_CATEGORIES = "all";

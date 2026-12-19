@@ -4,7 +4,7 @@ import type {
   ComboboxProps,
   SelectProps,
   ToggleProps,
-} from "@iYusho/plugin/client/ui";
+} from "@getpaseo/plugin/client/ui";
 import { useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {

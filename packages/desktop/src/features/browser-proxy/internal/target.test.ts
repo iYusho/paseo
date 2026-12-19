@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import type { HostTransportSpec } from "@iYusho/protocol/host-target";
+import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
 import { parseBrowserProxyTarget, targetsEqual } from "./target.js";
 
 const relay =

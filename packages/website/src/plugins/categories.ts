@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import type { PluginRegistryIndex } from "@iYusho/protocol/plugin-registry";
+import type { PluginRegistryIndex } from "@getpaseo/protocol/plugin-registry";
 
 export type PluginCategory = PluginRegistryIndex["categories"][number];
 export type CategorySlug = string;

@@ -6,9 +6,9 @@ import type { TFunction } from "i18next";
 import type {
   DaemonClientsSnapshot,
   DaemonSessionSummary,
-} from "@iYusho/protocol/daemon-clients";
-import type { DaemonPermission } from "@iYusho/protocol/messages";
-import type { HostDirectory, HostSummary } from "@iYusho/protocol/hosts";
+} from "@getpaseo/protocol/daemon-clients";
+import type { DaemonPermission } from "@getpaseo/protocol/messages";
+import type { HostDirectory, HostSummary } from "@getpaseo/protocol/hosts";
 import {
   SettingsCard,
   SettingsCollapsibleRow,

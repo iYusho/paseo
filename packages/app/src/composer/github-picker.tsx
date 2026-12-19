@@ -4,7 +4,7 @@ import CircleDot from "lucide-react-native/icons/circle-dot";
 import GitPullRequest from "lucide-react-native/icons/git-pull-request";
 import { useTranslation } from "react-i18next";
 import { withUnistyles } from "react-native-unistyles";
-import type { ForgeSearchItem } from "@iYusho/protocol/messages";
+import type { ForgeSearchItem } from "@getpaseo/protocol/messages";
 import type { ComposerAttachment } from "@/attachments/types";
 import { Combobox, ComboboxItem, type ComboboxOption } from "@/components/ui/combobox";
 import { findForgeItemByOption, isAttachmentSelectedForForgeItem } from "@/composer/actions";

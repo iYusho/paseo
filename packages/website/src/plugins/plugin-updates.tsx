@@ -5,7 +5,7 @@ import {
   pluginRevisionBadge,
   pluginRevisionDestinationKind,
   type PluginRevision,
-} from "@iYusho/protocol/plugin-registry";
+} from "@getpaseo/protocol/plugin-registry";
 import { useLocale } from "~/i18n";
 import { PluginContentLink } from "./overview";
 import {

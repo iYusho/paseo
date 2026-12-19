@@ -12,13 +12,13 @@ import {
   type PaseoConfigRaw,
   type PaseoConfigRevision,
   type ProjectConfigRpcError,
-} from "@iYusho/protocol/paseo-config-schema";
+} from "@getpaseo/protocol/paseo-config-schema";
 export {
   PaseoConfigRevisionSchema,
   ProjectConfigRpcErrorSchema,
   type PaseoConfigRevision,
   type ProjectConfigRpcError,
-} from "@iYusho/protocol/paseo-config-schema";
+} from "@getpaseo/protocol/paseo-config-schema";
 
 export const PASEO_CONFIG_FILE_NAME = "paseo.json";
 // Configuration is deliberately small. Bound both IO and main-thread JSON/schema work.

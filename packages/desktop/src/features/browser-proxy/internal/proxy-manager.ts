@@ -13,7 +13,7 @@ import {
   writeSocks5Reply,
 } from "./socks5.js";
 import { TunnelMuxClient } from "./tunnel-mux.js";
-import type { HostTransportSpec } from "@iYusho/protocol/host-target";
+import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
 import { targetsEqual } from "./target.js";
 import { openTunnelWireConnection, type TunnelWireConnection } from "./tunnel-transport.js";
 

@@ -23,18 +23,18 @@ test("keeps daemon-client APIs out of the server public entry", async () => {
 test.each([
   ["desktop daemon management", "../../../desktop/src/daemon/daemon-manager.ts"],
   ["supervisor", "../../scripts/supervisor-entrypoint.ts"],
-  ["daemon control", "@iYusho/server/daemon-control"],
-  ["daemon files", "@iYusho/server/daemon-files"],
-  ["configuration without the session admission resolver", "@iYusho/server/configuration"],
+  ["daemon control", "@getpaseo/server/daemon-control"],
+  ["daemon files", "@getpaseo/server/daemon-files"],
+  ["configuration without the session admission resolver", "@getpaseo/server/configuration"],
 ])("%s does not load the daemon runtime or wire schemas", async (_name, entry) => {
   const inputs = await runtimeDependencies(entry);
   expect(inputs.filter((file) => /\/(?:bootstrap|messages)\.[jt]s$/.test(file))).toEqual([]);
 });
 
 test("daemon-files stays zero-Zod and excludes persisted-config schemas", async () => {
-  const inputs = await runtimeDependencies("@iYusho/server/daemon-files");
+  const inputs = await runtimeDependencies("@getpaseo/server/daemon-files");
   expect(inputs.filter((file) => /(?:persisted-config|tree-kill|\/zod\/)/.test(file))).toEqual([]);
-  const result = await runtimeImports("@iYusho/server/daemon-files");
+  const result = await runtimeImports("@getpaseo/server/daemon-files");
   expect(result.filter((specifier) => specifier === "zod" || specifier.startsWith("zod/"))).toEqual(
     [],
   );
@@ -71,7 +71,7 @@ async function runtimeGraph(entry: string): Promise<{ inputs: string[]; external
         name: "external-vendors",
         setup(builder) {
           builder.onResolve({ filter: /^[^./]/ }, ({ path }) => {
-            if (!isAbsolute(path) && !path.startsWith("@iYusho/")) {
+            if (!isAbsolute(path) && !path.startsWith("@getpaseo/")) {
               externals.add(path);
               return { path, external: true };
             }

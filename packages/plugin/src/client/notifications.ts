@@ -1,4 +1,4 @@
-import type { JsonValue } from "@iYusho/protocol/agent-types";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
 import type { PluginCommandCapabilities, PluginHostNavigationActions } from "./contracts.js";
 
 export interface PluginNotificationOpenEvent {

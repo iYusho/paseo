@@ -3,7 +3,7 @@ import type {
   AgentSnapshotPayload,
   CreationSnapshot,
   WorkspaceDescriptorPayload,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { CreationClient, type CreationResult } from "./index.js";
 
 const workspace: WorkspaceDescriptorPayload = {

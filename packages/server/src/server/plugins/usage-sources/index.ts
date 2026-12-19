@@ -5,7 +5,7 @@ import {
   type UsageBalance,
   type UsageScope,
   type UsageWindow,
-} from "@iYusho/plugin/server/usage";
+} from "@getpaseo/plugin/server/usage";
 import { z } from "zod";
 import type { Logger } from "pino";
 import {
@@ -14,7 +14,7 @@ import {
   type UsageReportEntry,
   type UsageProblem,
   type UsageReport,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { selectProviderUsageEnv } from "./provider-env.js";
 
 export interface UsageSource {
@@ -64,7 +64,7 @@ export interface AgentUsageLookup {
   providerEnvironments?(): ProviderUsageEnvironment[];
   resolveLaunch?(
     provider: string,
-  ): Promise<import("@iYusho/plugin/server/provider").ProviderLaunch | undefined>;
+  ): Promise<import("@getpaseo/plugin/server/provider").ProviderLaunch | undefined>;
   /** Whether the provider (or a custom provider derived from it) is installed and enabled. */
   isProviderActive?(provider: string, options?: { forceRefresh?: boolean }): Promise<boolean>;
 }

@@ -3,9 +3,9 @@ import type {
   AgentProvider,
   AgentProviderNotice,
   ProviderOptions,
-} from "@iYusho/protocol/agent-types";
-import type { AgentConfigApply } from "@iYusho/protocol/messages";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+} from "@getpaseo/protocol/agent-types";
+import type { AgentConfigApply } from "@getpaseo/protocol/messages";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { createEntityMutationQueue, type EntitySlotPatch } from "@/runtime/entity-mutation-queue";
 import { getSessionAgentBase, useSessionStore, type Agent } from "@/stores/session-store";
 

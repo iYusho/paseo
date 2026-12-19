@@ -71,7 +71,7 @@ async function analyzeEntryStaticGraph(entryRelPath: string): Promise<string[]> 
         name: "external-server-except-daemon-files",
         setup(buildContext) {
           buildContext.onResolve({ filter: /^@getpaseo\/server(\/.*)?$/ }, (args) => {
-            if (args.path === "@iYusho/server/daemon-files") return null;
+            if (args.path === "@getpaseo/server/daemon-files") return null;
             return { path: args.path, external: true };
           });
         },

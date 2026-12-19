@@ -1,4 +1,4 @@
-import type { FetchAgentsEntry } from "@iYusho/client/internal/daemon-client";
+import type { FetchAgentsEntry } from "@getpaseo/client/internal/daemon-client";
 import type { AgentDirectoryDelta } from "./agent-directory-sync";
 import { acceptAgentDirectoryUpdate } from "./agent-directory-update-policy";
 import { resolveProjectPlacement } from "./project-placement";

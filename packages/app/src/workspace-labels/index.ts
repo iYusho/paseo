@@ -1,8 +1,8 @@
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import {
   workspaceLabelKey,
   type WorkspaceLabelDefinition,
-} from "@iYusho/protocol/workspace-labels";
+} from "@getpaseo/protocol/workspace-labels";
 import { useMemo } from "react";
 import { create } from "zustand";
 import { HostWorkspaceLabelReplica } from "./internal/host-replica";

@@ -20,7 +20,7 @@ import {
   type PluginMeterTone,
   type PluginReview,
   type PluginReviewItem,
-} from "@iYusho/protocol/plugin-registry";
+} from "@getpaseo/protocol/plugin-registry";
 import { useLocale } from "~/i18n";
 import { PluginContentLink } from "./overview";
 import { formatPluginDate, type PluginDetail, pluginSafeHttpsUrl, pluginVersion } from "./registry";

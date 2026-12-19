@@ -3,8 +3,8 @@ import {
   type OwnedSubscription,
   type PaseoApi,
   type SubscriptionObserver,
-} from "@iYusho/client";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+} from "@getpaseo/client";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 
 type SubscriptionSnapshot<T> = T & { subscriptionId: string };
 type TimelineSubscription = ReturnType<DaemonClient["subscribeAgentTimeline"]>;

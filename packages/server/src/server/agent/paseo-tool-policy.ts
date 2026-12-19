@@ -1,4 +1,4 @@
-import type { ProviderPaseoToolsPolicy } from "@iYusho/protocol/provider-config";
+import type { ProviderPaseoToolsPolicy } from "@getpaseo/protocol/provider-config";
 
 interface ProviderPaseoToolSettings {
   paseoTools?: ProviderPaseoToolsPolicy;

@@ -3,7 +3,7 @@ import type {
   PluginLayoutTab,
   PluginPane,
   PluginWorkspaceLayoutState,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 import {
   getWorkspacePanelAttributes,
   subscribeAllPanelInstanceAttributes,

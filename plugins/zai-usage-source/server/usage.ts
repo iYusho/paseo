@@ -9,7 +9,7 @@ import {
   type UsageScope,
   type UsageReport,
   type UsageDetail,
-} from "@iYusho/plugin/server/usage";
+} from "@getpaseo/plugin/server/usage";
 
 const ApiOptionalStringSchema = z.preprocess(
   (value) => (value == null ? undefined : value),

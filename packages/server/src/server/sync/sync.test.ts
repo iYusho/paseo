@@ -8,7 +8,7 @@ import {
   type SyncCollectionSnapshot,
   type SyncResponsePayload,
   type SyncUpdatePayload,
-} from "@iYusho/protocol/sync/descriptor";
+} from "@getpaseo/protocol/sync/descriptor";
 import { afterEach, describe, expect, test } from "vitest";
 import type { SyncBackend, SyncLiveFrame } from "./handler.js";
 import { createMemoryCollectionBackend } from "./memory-collection.js";

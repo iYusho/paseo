@@ -11,7 +11,7 @@ import { confirmDialog } from "@/utils/confirm-dialog";
 import type {
   AgentSkillSelection as SkillSelection,
   AgentSkillsSaveResult as SkillsSaveResult,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 
 interface SkillSelectionSheetProps {
   visible: boolean;

@@ -1,7 +1,7 @@
 import type {
   ConditionalFileReadResult,
   FileReadResult,
-} from "@iYusho/client/internal/daemon-client";
+} from "@getpaseo/client/internal/daemon-client";
 import { retainAttachmentForGarbageCollection } from "@/attachments/gc-retention";
 import { findExistingAttachment } from "@/attachments/service";
 import type { AttachmentMetadata, FindAttachmentInput } from "@/attachments/types";

@@ -9,8 +9,8 @@ import {
   type ToolCallDetailLevel,
   type ToolCallDetailProjection,
 } from "@/tool-calls/detail-level/projection";
-import type { AgentMessage } from "@iYusho/protocol/agent-message";
-import { legacyAgentNotificationToolCall } from "@iYusho/protocol/paseo-tool-presentation/index";
+import type { AgentMessage } from "@getpaseo/protocol/agent-message";
+import { legacyAgentNotificationToolCall } from "@getpaseo/protocol/paseo-tool-presentation/index";
 import {
   isAgentToolCallItem,
   type AgentToolCallItem,

@@ -7,7 +7,7 @@ import {
   KNOWN_PLUGIN_FUNDING_PLATFORMS,
   type KnownPluginFundingPlatform,
   type ResolvedPluginFundingLink,
-} from "@iYusho/protocol/plugin-registry";
+} from "@getpaseo/protocol/plugin-registry";
 import { Button } from "@/components/ui/button";
 import type { Theme } from "@/styles/theme";
 import { inlineUnistylesStyle } from "@/styles/unistyles-inline-style";

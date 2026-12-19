@@ -1,9 +1,9 @@
 import type pino from "pino";
 import type { SessionDelivery } from "../owned-subscriptions/index.js";
 import { isAbsolute } from "node:path";
-import { getErrorMessage } from "@iYusho/protocol/error-utils";
-import { getForgeDefinitionOrNeutral } from "@iYusho/protocol/forge-manifest";
-import { validateBranchSlug } from "@iYusho/protocol/branch-slug";
+import { getErrorMessage } from "@getpaseo/protocol/error-utils";
+import { getForgeDefinitionOrNeutral } from "@getpaseo/protocol/forge-manifest";
+import { validateBranchSlug } from "@getpaseo/protocol/branch-slug";
 import type {
   BranchSuggestionsRequest,
   CheckoutCommitsListRequest,

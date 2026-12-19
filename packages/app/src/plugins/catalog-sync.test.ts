@@ -1,6 +1,6 @@
 import appPackage from "../../package.json";
 import { afterEach, expect, it } from "vitest";
-import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import type { HostRuntimeSnapshot } from "@/runtime/host-runtime";
 import type { DaemonServerInfo } from "@/stores/session-store";
 import { createPluginAudioOutput } from "./audio-output";

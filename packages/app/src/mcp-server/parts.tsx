@@ -5,7 +5,7 @@ import { StyleSheet } from "react-native-unistyles";
 import {
   MCP_SERVER_PERMISSION_PRESET_ORDER,
   type McpServerPermissionPreset,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/form-field";
 import { SegmentedControl, type SegmentedControlOption } from "@/components/ui/segmented-control";

@@ -24,7 +24,7 @@ import {
   type UsageReport,
   type UsageWindow,
   type UsageDetail,
-} from "@iYusho/plugin/server/usage";
+} from "@getpaseo/plugin/server/usage";
 
 const ApiNumberSchema = z.coerce.number().finite();
 

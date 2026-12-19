@@ -1,4 +1,4 @@
-import type { AgentProfile } from "@iYusho/protocol/messages";
+import type { AgentProfile } from "@getpaseo/protocol/messages";
 
 export type AgentProfileListUpdater = (current: readonly AgentProfile[]) => AgentProfile[] | null;
 

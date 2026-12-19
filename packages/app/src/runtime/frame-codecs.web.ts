@@ -1,5 +1,5 @@
-import type { FrameCodec } from "@iYusho/protocol/frame-transport";
-import { createWebDeflateRawCodec } from "@iYusho/protocol/web-frame-codec";
+import type { FrameCodec } from "@getpaseo/protocol/frame-transport";
+import { createWebDeflateRawCodec } from "@getpaseo/protocol/web-frame-codec";
 
 let cached: readonly FrameCodec[] | null = null;
 

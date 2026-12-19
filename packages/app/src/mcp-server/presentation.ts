@@ -4,7 +4,7 @@ import {
   type McpServerCredential,
   type McpServerPermissionPreset,
   type McpServerStatus,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 
 export type McpUrlKind = "public" | "tunnel" | "network" | "local";
 

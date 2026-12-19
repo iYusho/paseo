@@ -5,7 +5,7 @@ import type {
   SyncSnapshot,
   SyncStatus,
   SyncStreamDescriptor,
-} from "@iYusho/client";
+} from "@getpaseo/client";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { useRetainedPanelActive } from "@/components/retained-panel";
 import { createHostSyncStore, hostRuntimeSyncHost, type SyncFeature } from "./host-store";

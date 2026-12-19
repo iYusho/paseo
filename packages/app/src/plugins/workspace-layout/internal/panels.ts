@@ -3,7 +3,7 @@ import type {
   PluginPanelLocation,
   PluginPanelTarget,
   PluginPanelTargetParams,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 import {
   findPublicPanel,
   panelPublicReference,

@@ -6,7 +6,7 @@ import type {
   AgentOptionControl,
   AgentProvider,
   ProviderOptions,
-} from "@iYusho/protocol/agent-types";
+} from "@getpaseo/protocol/agent-types";
 import { readSelectOption, readToggleOption } from "@/agent-controls/option-controls";
 import { CombinedModelSelector } from "@/components/combined-model-selector";
 import {

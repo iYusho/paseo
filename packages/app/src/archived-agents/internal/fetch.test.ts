@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import type {
   FetchAgentHistoryEntry,
   FetchAgentHistoryOptions,
-} from "@iYusho/client/internal/daemon-client";
+} from "@getpaseo/client/internal/daemon-client";
 import { fetchArchivedAgentsPage, type ArchivedAgentsClient } from "./fetch";
 
 function entry(id: string, archivedAt: string, title: string | null): FetchAgentHistoryEntry {

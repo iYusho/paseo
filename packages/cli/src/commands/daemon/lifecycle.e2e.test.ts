@@ -5,8 +5,8 @@ import net from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { hashDaemonPassword } from "@iYusho/server/auth";
-import { startDaemonInstance, readDaemonInstance } from "@iYusho/server/daemon-control";
+import { hashDaemonPassword } from "@getpaseo/server/auth";
+import { startDaemonInstance, readDaemonInstance } from "@getpaseo/server/daemon-control";
 import { describe, expect, test } from "vitest";
 import { connectToDaemon } from "../../utils/client.js";
 

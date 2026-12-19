@@ -216,7 +216,7 @@ test.skipIf(process.platform !== "linux")(
         head: { kind: "worktree" },
         mergeBase: true,
       });
-      let current: import("@iYusho/client").DiffState | undefined;
+      let current: import("@getpaseo/client").DiffState | undefined;
       const unsubscribe = changes.subscribe({
         snapshot: (state) => {
           current = state;

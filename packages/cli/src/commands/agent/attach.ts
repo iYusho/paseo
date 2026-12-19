@@ -12,9 +12,9 @@ import {
   rethrowCommandOrDisconnectError,
 } from "../../utils/wait-for-stop.js";
 import { fetchLiveTimelineHistory, LIVE_HISTORY_FETCH_TIMEOUT_MS } from "../../utils/timeline.js";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@iYusho/protocol/agent-types";
-import type { AgentStreamEventPayload } from "@iYusho/protocol/messages";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
+import type { AgentStreamEventPayload } from "@getpaseo/protocol/messages";
 
 export interface AgentAttachOptions {
   host?: string;

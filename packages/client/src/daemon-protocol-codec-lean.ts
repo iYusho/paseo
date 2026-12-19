@@ -4,12 +4,12 @@ import type {
   ServerInfoStatusPayload,
   SessionInboundMessage,
   WSOutboundMessage,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import {
   applyAgentSnapshotDefaults,
   applySessionInboundDefaults,
   applySessionOutboundDefaults,
-} from "@iYusho/protocol/validation/message-defaults";
+} from "@getpaseo/protocol/validation/message-defaults";
 import type {
   AgentCreateFailedStatusPayload,
   AgentCreatedStatusPayload,

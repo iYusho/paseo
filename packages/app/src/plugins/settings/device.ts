@@ -3,7 +3,7 @@ import {
   type SettingsDefinition,
   type RpcOutput,
   type RpcInput,
-} from "@iYusho/plugin";
+} from "@getpaseo/plugin";
 import { z } from "zod";
 
 interface DeviceStorage {

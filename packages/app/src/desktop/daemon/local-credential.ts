@@ -1,4 +1,4 @@
-import { localListenOfHostTarget, parseHostTarget } from "@iYusho/protocol/host-target";
+import { localListenOfHostTarget, parseHostTarget } from "@getpaseo/protocol/host-target";
 import { hostConnectionUri, type HostConnection } from "@/types/host-connection";
 import { getDesktopHost } from "@/desktop/host";
 

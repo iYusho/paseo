@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { DaemonClientConfig } from "@iYusho/client/internal/daemon-client";
+import type { DaemonClientConfig } from "@getpaseo/client/internal/daemon-client";
 import {
   DaemonAuthenticationError,
   DaemonHelloRejectedError,
-} from "@iYusho/client/internal/daemon-client";
+} from "@getpaseo/client/internal/daemon-client";
 import type { DaemonConnectionDependencies, DaemonProbeClient } from "./test-daemon-connection";
 import { createHostLogger } from "@/runtime/host-logger";
 

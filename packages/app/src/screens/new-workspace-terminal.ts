@@ -1,11 +1,11 @@
 import type { normalizeWorkspaceDescriptor } from "@/stores/session-store";
-import type { AgentAttachment } from "@iYusho/protocol/messages";
+import type { AgentAttachment } from "@getpaseo/protocol/messages";
 import type { WorkspaceTabTarget } from "@/workspace-tabs/model";
 import {
   profileTakesPrompt,
   substitutePrompt,
   type SubstitutableCommand,
-} from "@iYusho/protocol/terminal-profiles";
+} from "@getpaseo/protocol/terminal-profiles";
 
 export interface CreatedTerminal {
   terminalId: string;

@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { AgentTimelineItem } from "@iYusho/protocol/agent-types";
+import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
 import type {
   ConnectionState,
   DaemonClient,
   FetchAgentTimelinePayload,
   TimelineSubscription,
-} from "@iYusho/client/internal/daemon-client";
-import { DaemonConnectionError } from "@iYusho/client/internal/daemon-client-core";
+} from "@getpaseo/client/internal/daemon-client";
+import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client-core";
 import { toCommandError } from "../../output/index.js";
 import {
   createFollowJsonWriter,

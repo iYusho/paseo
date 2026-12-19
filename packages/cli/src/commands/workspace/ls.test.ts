@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { WorkspaceDescriptorPayload } from "@iYusho/protocol/messages";
+import type { WorkspaceDescriptorPayload } from "@getpaseo/protocol/messages";
 import { render } from "../../output/render.js";
 import { toWorkspaceRow, workspaceSchema } from "./shared.js";
 

@@ -3,7 +3,7 @@ import type {
   AgentMode,
   AgentOptionControl,
   AgentSelectOption,
-} from "@iYusho/protocol/agent-types";
+} from "@getpaseo/protocol/agent-types";
 import type { ProviderSelectorProvider } from "@/provider-selection/provider-selection";
 import type { CommandCenterContribution } from "./contributions";
 import {

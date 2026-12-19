@@ -5,7 +5,7 @@ import type {
   SessionOutboundMessage,
   WorkspaceDescriptorPayload,
   WorkspaceProjectDescriptorPayload,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import type { BackgroundVisibility } from "../agent/directory.js";
 import { type CollectionRead, VersionedCollection } from "../sync/versioned-collection.js";
 

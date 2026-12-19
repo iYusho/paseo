@@ -1,5 +1,5 @@
 import { DaemonClient } from "./test-utils/daemon-client.js";
-import { CLIENT_CAPS } from "@iYusho/protocol/client-capabilities";
+import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
 import { execFileSync } from "node:child_process";
 import {
   existsSync,

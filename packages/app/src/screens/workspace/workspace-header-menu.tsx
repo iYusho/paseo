@@ -11,7 +11,7 @@ import ImportIcon from "lucide-react-native/icons/import";
 import RotateCcw from "lucide-react-native/icons/rotate-ccw";
 import Settings from "lucide-react-native/icons/settings";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { TerminalProfile } from "@iYusho/protocol/messages";
+import type { TerminalProfile } from "@getpaseo/protocol/messages";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,7 +35,7 @@ import { useShortcutKeys } from "@/keyboard";
 import {
   getTerminalProfileIcon,
   resolveTerminalProfiles,
-} from "@iYusho/protocol/terminal-profiles";
+} from "@getpaseo/protocol/terminal-profiles";
 import { buildSettingsHostSectionRoute } from "@/utils/host-routes";
 import type { Theme } from "@/styles/theme";
 import {

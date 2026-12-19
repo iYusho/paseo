@@ -3,7 +3,7 @@ import { join } from "node:path";
 import {
   countedBackgroundWork,
   deriveAgentStateBucket,
-} from "@iYusho/protocol/agent-state-bucket";
+} from "@getpaseo/protocol/agent-state-bucket";
 import pino from "pino";
 import { afterEach, expect, test, vi } from "vitest";
 import { createChangeRequestWatches } from "./index.js";

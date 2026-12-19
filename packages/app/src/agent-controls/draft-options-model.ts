@@ -2,7 +2,7 @@ import type {
   AgentOptionControl,
   AgentSessionConfig,
   ProviderOptions,
-} from "@iYusho/protocol/agent-types";
+} from "@getpaseo/protocol/agent-types";
 import { withoutLostControls } from "./lost-controls";
 
 /**

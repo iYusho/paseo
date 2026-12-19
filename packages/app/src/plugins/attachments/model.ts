@@ -1,10 +1,10 @@
 import { z } from "zod";
-import type { AgentAttachment } from "@iYusho/protocol/messages";
+import type { AgentAttachment } from "@getpaseo/protocol/messages";
 import {
   PluginAttachmentItemSchema,
   type PluginAttachmentItem,
   type PluginSerializableIcon,
-} from "@iYusho/plugin";
+} from "@getpaseo/plugin";
 import type { UserComposerAttachment } from "@/attachments/types";
 
 export const PluginResourceComposerAttachmentSchema = z.object({

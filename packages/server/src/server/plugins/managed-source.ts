@@ -1,7 +1,7 @@
 import {
   PluginRegistryIdentitySchema,
   parsePluginRegistryReference,
-} from "@iYusho/protocol/plugin-registry";
+} from "@getpaseo/protocol/plugin-registry";
 import {
   getRegistryPlugin,
   listRegistryPlugins,
@@ -23,7 +23,7 @@ import {
   type PluginUpdateProposal,
   type PluginUpdateSelection,
   type PluginUpdateTarget,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { runGitCommand } from "../../utils/run-git-command.js";
 import { renameWithWindowsRetry } from "../atomic-file.js";
 import { ensurePrivateDirectory, writePrivateFileAtomicSync } from "../private-files.js";

@@ -3,7 +3,7 @@ import {
   parseLocalImagePath,
   parseUncPath,
   relativeUncPath,
-} from "@iYusho/protocol/path-utils";
+} from "@getpaseo/protocol/path-utils";
 import { localFileSourceToPath } from "@/attachments/utils";
 import { resolveFilePreviewReadTarget } from "@/file-explorer/preview-target";
 

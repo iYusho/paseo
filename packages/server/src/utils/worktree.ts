@@ -20,8 +20,8 @@ export {
   PaseoConfigSchema,
   type PaseoConfig,
   type PaseoConfigRaw,
-} from "@iYusho/protocol/paseo-config-schema";
-import { type PaseoConfig } from "@iYusho/protocol/paseo-config-schema";
+} from "@getpaseo/protocol/paseo-config-schema";
+import { type PaseoConfig } from "@getpaseo/protocol/paseo-config-schema";
 import {
   createPaseoWorktreeChangeRequestHint,
   hasPaseoWorktreeMetadata,
@@ -70,7 +70,7 @@ import { terminateWithTreeKill } from "./tree-kill.js";
 import { validateWorktreePath } from "./worktree-path.js";
 import type { PluginWorktreeManagerRuntime } from "../server/plugins/runtime.js";
 
-export { slugify, validateBranchSlug } from "@iYusho/protocol/branch-slug";
+export { slugify, validateBranchSlug } from "@getpaseo/protocol/branch-slug";
 
 const READ_ONLY_GIT_ENV = {
   GIT_OPTIONAL_LOCKS: "0",

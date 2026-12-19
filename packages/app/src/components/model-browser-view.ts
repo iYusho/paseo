@@ -1,4 +1,4 @@
-import { compareMatchScores, scoreTextFields } from "@iYusho/protocol/search/text-match";
+import { compareMatchScores, scoreTextFields } from "@getpaseo/protocol/search/text-match";
 import { getNextActiveIndex } from "@/components/ui/combobox-keyboard";
 import {
   filterAndRankModelRows,

@@ -1,13 +1,13 @@
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { ArchivedAgentHead, ArchivedWorkspaceHead } from "@iYusho/protocol/sync/resources";
+import { ArchivedAgentHead, ArchivedWorkspaceHead } from "@getpaseo/protocol/sync/resources";
 import type {
   SyncCollectionDelta,
   SyncCollectionSnapshot,
   SyncResponsePayload,
   SyncUpdatePayload,
-} from "@iYusho/protocol/sync/descriptor";
+} from "@getpaseo/protocol/sync/descriptor";
 import type {
   ArchivedAgentHeadItem,
   ArchivedWorkspaceHeadItem,

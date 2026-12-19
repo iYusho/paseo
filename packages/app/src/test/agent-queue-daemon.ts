@@ -2,7 +2,7 @@ import {
   AgentQueueCollection,
   type PaseoAgentQueueItem,
   type PaseoAgentQueueState,
-} from "@iYusho/client";
+} from "@getpaseo/client";
 import {
   connectDaemonClient,
   createMemoryCollectionBackend,

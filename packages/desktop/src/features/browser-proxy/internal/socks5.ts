@@ -1,5 +1,5 @@
 import type { Duplex } from "node:stream";
-import { NetworkTunnelCloseReason } from "@iYusho/protocol/network-tunnel";
+import { NetworkTunnelCloseReason } from "@getpaseo/protocol/network-tunnel";
 
 const SOCKS5_VERSION = 0x05;
 const SOCKS5_AUTH_NONE = 0x00;

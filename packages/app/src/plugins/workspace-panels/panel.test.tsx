@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import React, { act, useMemo } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -215,7 +215,7 @@ describe("PluginPanel params, identity, revision, and tab.state delivery", () =>
       const React = require("react");
       const { Text, Pressable } = require("react-native");
       const { z } = require("zod");
-      const { useTabState } = require("@iYusho/plugin/client");
+      const { useTabState } = require("@getpaseo/plugin/client");
       const stateSchema = z.object({ note: z.string() });
       function DecisionPanel({ params, revision, tab }) {
         const [localCount, setLocalCount] = React.useState(0);

@@ -4,8 +4,8 @@ import {
   type PluginFile,
   type PluginFileEvent,
   type PluginFileWriteOptions,
-} from "@iYusho/plugin/client";
-import type { FileVersion, FileWriteResult } from "@iYusho/protocol/messages";
+} from "@getpaseo/plugin/client";
+import type { FileVersion, FileWriteResult } from "@getpaseo/protocol/messages";
 import { decodeUtf8 } from "@/utils/decode-utf8";
 
 export interface FileTarget {

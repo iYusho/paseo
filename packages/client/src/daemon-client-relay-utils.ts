@@ -1,6 +1,6 @@
 import type { DaemonTransportFactory } from "./daemon-client-transport-types.js";
 
-/** Mirrors `PROTECTED_HANDSHAKE_FAILED_CLOSE_CODE` in `@iYusho/relay/e2ee` without loading crypto deps. */
+/** Mirrors `PROTECTED_HANDSHAKE_FAILED_CLOSE_CODE` in `@getpaseo/relay/e2ee` without loading crypto deps. */
 export const PROTECTED_HANDSHAKE_FAILED_CLOSE_CODE = 4002;
 
 /**

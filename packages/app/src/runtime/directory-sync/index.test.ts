@@ -9,11 +9,11 @@ import { afterEach, describe, expect, it } from "vitest";
 import type {
   DaemonClient,
   WorkspaceLabelListPayload,
-} from "@iYusho/client/internal/daemon-client";
+} from "@getpaseo/client/internal/daemon-client";
 import type {
   SessionOutboundMessage,
   WorkspaceDescriptorPayload,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import {
   normalizeProjectDescriptor,
   normalizeWorkspaceDescriptor,

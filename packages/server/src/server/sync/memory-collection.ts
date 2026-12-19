@@ -6,7 +6,7 @@ import type {
   SyncCursor,
   SyncPageRequest,
   VersionedItem,
-} from "@iYusho/protocol/sync/descriptor";
+} from "@getpaseo/protocol/sync/descriptor";
 import type { SyncBackend, SyncLiveFrame, SyncReadResult } from "./handler.js";
 import { type CollectionRead, VersionedCollection } from "./versioned-collection.js";
 

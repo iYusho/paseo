@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import { describe, expect, it } from "vitest";
-import { KNOWN_PLUGIN_FUNDING_PLATFORMS } from "@iYusho/protocol/plugin-registry";
+import { KNOWN_PLUGIN_FUNDING_PLATFORMS } from "@getpaseo/protocol/plugin-registry";
 import { pluginGallery } from "@/i18n/resources/plugin-gallery";
 import { darkTheme, lightTheme } from "@/styles/theme";
 import { contrastRatio } from "@/utils/color";

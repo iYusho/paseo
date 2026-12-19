@@ -1,5 +1,5 @@
-import type { AgentAddress } from "@iYusho/protocol/addresses";
-import { isAgentBusy, isAgentTurnRunning } from "@iYusho/protocol/agent-state-bucket";
+import type { AgentAddress } from "@getpaseo/protocol/addresses";
+import { isAgentBusy, isAgentTurnRunning } from "@getpaseo/protocol/agent-state-bucket";
 import { memo, useCallback, useMemo, useRef, type ReactElement } from "react";
 import type { View } from "react-native";
 import { BackgroundWorkTrack, createHostBackgroundWorkModel } from "@/background-work";

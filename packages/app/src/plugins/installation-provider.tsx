@@ -8,7 +8,7 @@ import {
   PluginTranslationProvider,
   PluginWorkspaceLayoutProvider,
   type PluginClientStateSource,
-} from "@iYusho/plugin/client/host";
+} from "@getpaseo/plugin/client/host";
 import React, { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
 import {
   MarkdownOccurrenceContext,

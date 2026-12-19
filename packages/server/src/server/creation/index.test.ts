@@ -8,7 +8,7 @@ import type {
   AgentSnapshotPayload,
   CreationSnapshot,
   WorkspaceDescriptorPayload,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { CreationService, type CreationInput } from "./index.js";
 
 const silentLogger = pino({ level: "silent" });

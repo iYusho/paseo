@@ -1,4 +1,4 @@
-import { DAEMON_PERMISSIONS } from "@iYusho/protocol/messages";
+import { DAEMON_PERMISSIONS } from "@getpaseo/protocol/messages";
 import pino from "pino";
 import { describe, expect, test } from "vitest";
 import { createAgentMcpServer } from "../mcp-server.js";

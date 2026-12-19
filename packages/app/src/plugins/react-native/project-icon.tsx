@@ -1,4 +1,4 @@
-import type { ProjectIconProps } from "@iYusho/plugin/client/ui";
+import type { ProjectIconProps } from "@getpaseo/plugin/client/ui";
 import { useMemo, type ReactElement } from "react";
 import { useShallow } from "zustand/shallow";
 import { projectIconInitial, ProjectIconView } from "@/components/project-icon-view";

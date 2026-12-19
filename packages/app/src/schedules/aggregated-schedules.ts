@@ -1,5 +1,5 @@
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
-import type { ScheduleSummary } from "@iYusho/protocol/schedule/types";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { ScheduleSummary } from "@getpaseo/protocol/schedule/types";
 
 export const schedulesQueryBaseKey = ["schedules"] as const;
 

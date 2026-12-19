@@ -59,7 +59,7 @@ function boundaryViolations(entry: string, runtime: "shared" | "server" | "clien
         if (runtime !== "server" && serverModule.test(module)) violations.push(label);
         pending.push(local);
       } else if (runtime === "shared") {
-        if (specifier !== "zod" && specifier !== "@iYusho/protocol/agent-types")
+        if (specifier !== "zod" && specifier !== "@getpaseo/protocol/agent-types")
           violations.push(label);
       } else if (runtime === "server") {
         if (uiDependency.test(specifier) || /^@getpaseo\/plugin\/client(\/|$)/.test(specifier))
@@ -131,10 +131,10 @@ describe("plugin SDK import boundaries", () => {
   it("typechecks a 0.12 reveal-hook consumer without exposing the hook on current UI", () => {
     expect(
       typeErrors(`
-      import { useRevealedText, Icon } from "@iYusho/plugin/client/react-native";
-      import { StreamedText } from "@iYusho/plugin/client/ui";
+      import { useRevealedText, Icon } from "@getpaseo/plugin/client/react-native";
+      import { StreamedText } from "@getpaseo/plugin/client/ui";
       // @ts-expect-error the legacy hook is not part of the current UI API
-      import { useRevealedText as currentHook } from "@iYusho/plugin/client/ui";
+      import { useRevealedText as currentHook } from "@getpaseo/plugin/client/ui";
       import { Text } from "react-native";
       function LegacyRow({ text, phase }: { text: string; phase: "streaming" | "complete" }) {
         const revealed: string = useRevealedText(text, phase);
@@ -175,8 +175,8 @@ describe("plugin example import boundaries", () => {
       if (specifier.startsWith(".")) {
         const imported = owner(resolveLocal(file, specifier));
         if (imported !== "shared" && imported !== runtime) violations.push(specifier);
-      } else if (specifier.startsWith("@iYusho/plugin")) {
-        const entry = specifier.replace("@iYusho/plugin", ".") as keyof typeof entries;
+      } else if (specifier.startsWith("@getpaseo/plugin")) {
+        const entry = specifier.replace("@getpaseo/plugin", ".") as keyof typeof entries;
         if (
           entry === "./client/host" ||
           entry.startsWith("./internal/") ||
@@ -199,7 +199,7 @@ describe("plugin panel SDK boundary", () => {
   it("accepts uniform params and persisted tab state alongside 0.12 panels", () => {
     expect(
       typeErrors(`
-      import { type PluginClientContext, type PluginFilePanelProps, type PluginOpenScreenInput, type PluginScreenProps, type PluginWorkspacePanelProps, type PluginAgentPanelProps, type PluginTab, useTabState } from "@iYusho/plugin/client";
+      import { type PluginClientContext, type PluginFilePanelProps, type PluginOpenScreenInput, type PluginScreenProps, type PluginWorkspacePanelProps, type PluginAgentPanelProps, type PluginTab, useTabState } from "@getpaseo/plugin/client";
       import { z } from "zod";
       function FilePanel({ params, revision, tab, file, openScreen }: PluginFilePanelProps) {
         const [state, setState] = useTabState(tab, z.object({ view: z.enum(["preview", "source"]) }), { view: "preview" });
@@ -267,7 +267,7 @@ describe("plugin panel SDK boundary", () => {
         type PluginClientContext,
         type PluginPanelTargetParams,
         type PluginWorkspacePanelProps,
-      } from "@iYusho/plugin/client";
+      } from "@getpaseo/plugin/client";
       import { z } from "zod";
       const prSchema = z.object({ prNumber: z.number(), commentId: z.string().optional() });
       function ExternalPrPanel({ params, revision }: PluginWorkspacePanelProps<z.infer<typeof prSchema>>) {
@@ -402,7 +402,7 @@ describe("plugin workspace layout SDK boundary", () => {
         type PluginWorkspaceLayout,
         type PluginWorkspaceLayoutEvent,
         type PluginWorkspaceLayoutState,
-      } from "@iYusho/plugin/client";
+      } from "@getpaseo/plugin/client";
       function focusedFile(state: PluginWorkspaceLayoutState): string | null {
         const tab: PluginLayoutTab | undefined = state.tabs.find((entry) => entry.id === state.focusedTabId);
         return tab?.panelId === "paseo/file" ? String(tab.params.path) : null;
@@ -472,7 +472,7 @@ describe("plugin workspace layout reach SDK boundary", () => {
         type PluginClientContext,
         type PluginWorkspaceLayout,
         type PluginWorkspacePanelProps,
-      } from "@iYusho/plugin/client";
+      } from "@getpaseo/plugin/client";
       function Panel({ tab }: PluginWorkspacePanelProps) {
         const id: string = tab.id;
         // @ts-expect-error the host names the tab
@@ -509,8 +509,8 @@ describe("plugin composer SDK boundary", () => {
   it("lets a composer item read and change the composer through typed commands and controls", () => {
     expect(
       typeErrors(`
-      import { useComposer, type PluginClientContext } from "@iYusho/plugin/client";
-      import { Action, Select, Toggle } from "@iYusho/plugin/client/ui";
+      import { useComposer, type PluginClientContext } from "@getpaseo/plugin/client";
+      import { Action, Select, Toggle } from "@getpaseo/plugin/client/ui";
       function Item() {
         const composer = useComposer();
         const context: "agent" | "draft" | "new-workspace" = composer.context;
@@ -547,7 +547,7 @@ describe("plugin composers by reference SDK boundary", () => {
   it("reaches a running agent's composer from any component and from every command context", () => {
     expect(
       typeErrors(`
-      import { useComposers, type PluginClientContext } from "@iYusho/plugin/client";
+      import { useComposers, type PluginClientContext } from "@getpaseo/plugin/client";
       function Button() {
         const [focused] = useComposers({ focused: true });
         const byId = useComposers({ agentId: "agent-1" });
@@ -592,8 +592,8 @@ describe("plugin New workspace SDK boundary", () => {
   it("lets a New workspace item read the setup and change it through typed commands and a Combobox", () => {
     expect(
       typeErrors(`
-      import { useNewWorkspace, type PluginClientContext } from "@iYusho/plugin/client";
-      import { Combobox } from "@iYusho/plugin/client/ui";
+      import { useNewWorkspace, type PluginClientContext } from "@getpaseo/plugin/client";
+      import { Combobox } from "@getpaseo/plugin/client/ui";
       interface Issue { id: string; label: string; branch: string }
       function Item() {
         const newWorkspace = useNewWorkspace();
@@ -645,7 +645,7 @@ describe("plugin agent tools SDK boundary", () => {
         type AgentToolResult,
         type AgentToolContext,
         type AgentToolDefinition,
-      } from "@iYusho/plugin/server";
+      } from "@getpaseo/plugin/server";
       const tool: AgentToolDefinition = defineAgentTool({
         name: "create_issue",
         description: "Create an issue",
@@ -711,8 +711,8 @@ describe("lifecycle hook SDK types", () => {
   it("infers payloads and replacement requests and requires async handlers and new names", () => {
     expect(
       typeErrors(`
-      import type { PluginServerContext, PluginHooks, PluginHookPayload, PluginHookResult, PluginLaunchWrap } from "@iYusho/plugin/server";
-      import type { AgentTimelineItem } from "@iYusho/protocol/agent-types";
+      import type { PluginServerContext, PluginHooks, PluginHookPayload, PluginHookResult, PluginLaunchWrap } from "@getpaseo/plugin/server";
+      import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
       export default function contribute(server: PluginServerContext) {
         server.addHook("worktree.create.before", async ({ request }) => {
           if (request.kind === "checkout-branch") {
@@ -838,9 +838,9 @@ describe("agent session reload SDK boundary", () => {
   it("exposes reload separately from snapshot refresh", () => {
     expect(
       typeErrors(`
-      import { type PluginServerContext } from "@iYusho/plugin/server";
-      import { type PaseoAgentRefetchResult } from "@iYusho/client";
-      async function reload(server: PluginServerContext, paseo: import("@iYusho/client").PaseoApi) {
+      import { type PluginServerContext } from "@getpaseo/plugin/server";
+      import { type PaseoAgentRefetchResult } from "@getpaseo/client";
+      async function reload(server: PluginServerContext, paseo: import("@getpaseo/client").PaseoApi) {
         const agent = paseo.agents.ref("chosen-agent");
         const read: PaseoAgentRefetchResult | null = await agent.refresh("read-snapshot");
         const reopened: PaseoAgentRefetchResult | null = await agent.reload({ requestId: "reload-session" });
@@ -858,10 +858,10 @@ describe("plugin subscription SDK boundary", () => {
   it("types contracts, overloaded handlers, the client hook, and the client entry handle", () => {
     expect(
       typeErrors(`
-      import { defineRpc, defineSubscription, type PluginCleanup, type SubscriptionEvent, type SubscriptionInput } from "@iYusho/plugin";
-      import type { PluginClientContext } from "@iYusho/plugin/client";
-      import { useRpc, useSubscription } from "@iYusho/plugin/client";
-      import type { PluginServerContext, PluginSubscriptionContext } from "@iYusho/plugin/server";
+      import { defineRpc, defineSubscription, type PluginCleanup, type SubscriptionEvent, type SubscriptionInput } from "@getpaseo/plugin";
+      import type { PluginClientContext } from "@getpaseo/plugin/client";
+      import { useRpc, useSubscription } from "@getpaseo/plugin/client";
+      import type { PluginServerContext, PluginSubscriptionContext } from "@getpaseo/plugin/server";
       import { z } from "zod";
       const diffWatch = defineSubscription({
         name: "diff.watch",
@@ -932,7 +932,7 @@ describe("sidebar data SDK boundary", () => {
   it("keeps a project's kind non-null while a workspace may have no project", () => {
     expect(
       typeErrors(`
-      import type { PluginProjectSnapshot, PluginWorkspaceSnapshot } from "@iYusho/plugin";
+      import type { PluginProjectSnapshot, PluginWorkspaceSnapshot } from "@getpaseo/plugin";
       function read(project: PluginProjectSnapshot, workspace: PluginWorkspaceSnapshot) {
         const kind: "git" | "non_git" | "directory" = project.kind;
         const workspaceProjectKind: PluginProjectSnapshot["kind"] | null = workspace.projectKind;
@@ -947,8 +947,8 @@ describe("sidebar data SDK boundary", () => {
   it("accepts references and preserves string-id panel consumers", () => {
     expect(
       typeErrors(`
-      import { useWorkspace, useAgent, usePaseo, type PluginClientContext, type PluginSidebarViewProps, type WorkspaceRef, type AgentRef, useProject, useTerminal, useWorkspaces, useAgents, useProjects, useTerminals, type ProjectRef, type TerminalRef, type Query, type Group } from "@iYusho/plugin/client";
-      import type { PluginWorkspaceSnapshot } from "@iYusho/plugin";
+      import { useWorkspace, useAgent, usePaseo, type PluginClientContext, type PluginSidebarViewProps, type WorkspaceRef, type AgentRef, useProject, useTerminal, useWorkspaces, useAgents, useProjects, useTerminals, type ProjectRef, type TerminalRef, type Query, type Group } from "@getpaseo/plugin/client";
+      import type { PluginWorkspaceSnapshot } from "@getpaseo/plugin";
       function Panel({ workspace, agent }: { workspace: WorkspaceRef; agent: AgentRef }) {
         const snapshot: PluginWorkspaceSnapshot | null = useWorkspace(workspace);
         const workspaceIssues: unknown = snapshot?.metadata.issues;
@@ -1010,7 +1010,7 @@ describe("worktree manager SDK boundary", () => {
         PluginWorktreeRemoveResult,
         PluginWorktreeRestoreRequest,
         PluginWorktreeRestoreResult,
-      } from "@iYusho/plugin/server";
+      } from "@getpaseo/plugin/server";
 
       export default function contribute(server: PluginServerContext) {
         const manager: WorktreeManagerRegistration = {
@@ -1079,14 +1079,14 @@ describe("plugin notifications SDK boundary", () => {
         PluginNotificationSendInput,
         PluginNotificationSendResult,
         PluginNotificationOpenTarget,
-      } from "@iYusho/plugin/server";
+      } from "@getpaseo/plugin/server";
       import type {
         PluginClientContext,
         PluginHostNavigationActions,
         PluginNotificationOpenContext,
         PluginNotificationOpenEvent,
         PluginNotificationOpenHandler,
-      } from "@iYusho/plugin/client";
+      } from "@getpaseo/plugin/client";
 
       export async function sendFromServer(server: PluginServerContext) {
         const notifications: PluginNotifications = server.notifications;
@@ -1173,7 +1173,7 @@ describe("tunnel provider SDK boundary", () => {
         TunnelStability,
         TunnelStatusContext,
         TunnelTarget,
-      } from "@iYusho/plugin/server";
+      } from "@getpaseo/plugin/server";
 
       export default function contribute(server: PluginServerContext) {
         const provider: TunnelProviderRegistration = {
@@ -1241,12 +1241,12 @@ describe("provider icon SDK boundary", () => {
         PluginClientContext,
         PluginProviderIconProps,
         PluginSurfaceProps,
-      } from "@iYusho/plugin/client";
+      } from "@getpaseo/plugin/client";
       import {
         Icon,
         ProviderIcon,
         type PluginProviderIconProps as UiProviderIconProps,
-      } from "@iYusho/plugin/client/ui";
+      } from "@getpaseo/plugin/client/ui";
 
       function Surface({ host, theme }: PluginSurfaceProps) {
         const explicit: PluginProviderIconProps = {
@@ -1284,12 +1284,12 @@ describe("agent chat SDK boundary", () => {
   it("exposes AgentChat and its props from client UI", () => {
     expect(
       typeErrors(`
-      import type { PluginClientContext, PluginScreenProps } from "@iYusho/plugin/client";
+      import type { PluginClientContext, PluginScreenProps } from "@getpaseo/plugin/client";
       import {
         AgentChat,
         type AgentChatComposer,
         type AgentChatProps,
-      } from "@iYusho/plugin/client/ui";
+      } from "@getpaseo/plugin/client/ui";
 
       const plain: AgentChatComposer = { controls: "none", placeholder: "Message this agent" };
 
@@ -1331,8 +1331,8 @@ describe("composer pill item SDK boundary", () => {
         PluginComposerPillPopoverProps,
         PluginPopoverProps,
         PluginSidebarItemProps,
-      } from "@iYusho/plugin/client";
-      import { ComposerPill, type ComposerPillProps } from "@iYusho/plugin/client/ui";
+      } from "@getpaseo/plugin/client";
+      import { ComposerPill, type ComposerPillProps } from "@getpaseo/plugin/client/ui";
       import { Text } from "react-native";
 
       function Details({ theme, close, openScreen }: PluginPopoverProps) {
@@ -1397,7 +1397,7 @@ describe("HtmlFrame SDK boundary", () => {
     expect(
       typeErrors(`
       import { useRef } from "react";
-      import type { PluginClientContext, PluginSurfaceProps } from "@iYusho/plugin/client";
+      import type { PluginClientContext, PluginSurfaceProps } from "@getpaseo/plugin/client";
       import {
         HtmlFrame,
         type HtmlFrameContentHeightEvent,
@@ -1405,7 +1405,7 @@ describe("HtmlFrame SDK boundary", () => {
         type HtmlFrameErrorEvent,
         type HtmlFrameHandle,
         type HtmlFrameProps,
-      } from "@iYusho/plugin/client/ui";
+      } from "@getpaseo/plugin/client/ui";
 
       function Surface(_props: PluginSurfaceProps) {
         const ref = useRef<HtmlFrameHandle>(null);
@@ -1483,8 +1483,8 @@ describe("plugin actions and shortcuts SDK boundary", () => {
         type PluginCommandCenterItemContribution,
         type PluginKeybindingContribution,
         type PluginWorkspacePanelProps,
-      } from "@iYusho/plugin/client";
-      import { Shortcut, type ShortcutProps } from "@iYusho/plugin/client/ui";
+      } from "@getpaseo/plugin/client";
+      import { Shortcut, type ShortcutProps } from "@getpaseo/plugin/client/ui";
       import { useState } from "react";
       import { Pressable, Text, TextInput, View } from "react-native";
 
@@ -1587,7 +1587,7 @@ describe("plugin chat footer item SDK boundary", () => {
         type PluginChatFooterItemContribution,
         type PluginChatFooterItemProps,
         type PluginClientContext,
-      } from "@iYusho/plugin/client";
+      } from "@getpaseo/plugin/client";
       import { Pressable, Text } from "react-native";
 
       function AgentFooter(props: PluginChatFooterItemProps) {
@@ -1633,11 +1633,11 @@ describe("sidebarView controller SDK boundary", () => {
   it("types scoped client.sidebarView controller methods and cleanup", () => {
     expect(
       typeErrors(`
-      import type { PluginCleanup } from "@iYusho/plugin";
+      import type { PluginCleanup } from "@getpaseo/plugin";
       import type {
         PluginClientContext,
         PluginSidebarViewController,
-      } from "@iYusho/plugin/client";
+      } from "@getpaseo/plugin/client";
 
       export default function contribute(client: PluginClientContext) {
         const controller: PluginSidebarViewController = client.sidebarView;
@@ -1664,8 +1664,8 @@ describe("theme fontSize SDK boundary", () => {
   it("exposes PluginFontSizes and optional theme.fontSize matching PluginTheme", () => {
     expect(
       typeErrors(`
-      import type { PluginFontSizes, PluginTheme } from "@iYusho/plugin";
-      import type { PluginClientContext, PluginScreenProps, PluginSidebarViewProps } from "@iYusho/plugin/client";
+      import type { PluginFontSizes, PluginTheme } from "@getpaseo/plugin";
+      import type { PluginClientContext, PluginScreenProps, PluginSidebarViewProps } from "@getpaseo/plugin/client";
 
       function readSizes(theme: PluginTheme): number {
         const fontSize: PluginFontSizes | undefined = theme.fontSize;
@@ -1711,8 +1711,8 @@ describe("project icon SDK boundary", () => {
   it("exposes ProjectIcon and ProjectIconProps from client UI", () => {
     expect(
       typeErrors(`
-      import type { PluginClientContext, PluginSidebarViewProps, ProjectRef } from "@iYusho/plugin/client";
-      import { ProjectIcon, type ProjectIconProps } from "@iYusho/plugin/client/ui";
+      import type { PluginClientContext, PluginSidebarViewProps, ProjectRef } from "@getpaseo/plugin/client";
+      import { ProjectIcon, type ProjectIconProps } from "@getpaseo/plugin/client/ui";
 
       function Sidebar({ navigation }: PluginSidebarViewProps) {
         const project: ProjectRef = {

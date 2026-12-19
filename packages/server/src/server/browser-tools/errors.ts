@@ -1,7 +1,7 @@
 import type {
   BrowserAutomationErrorCode,
   BrowserAutomationExecuteResponse,
-} from "@iYusho/protocol/browser-automation/rpc-schemas";
+} from "@getpaseo/protocol/browser-automation/rpc-schemas";
 
 export interface BrowserHostTarget {
   readonly browserHostId: string;

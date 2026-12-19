@@ -4,8 +4,8 @@ import { isDeepStrictEqual } from "node:util";
 import { PluginSessionHistory } from "./plugin-session-history.js";
 import { resolve as resolvePath } from "node:path";
 import type { Logger } from "pino";
-import type { JsonValue, ProviderOptions } from "@iYusho/protocol/agent-types";
-import type { ProviderInstallationInspection } from "@iYusho/protocol/messages";
+import type { JsonValue, ProviderOptions } from "@getpaseo/protocol/agent-types";
+import type { ProviderInstallationInspection } from "@getpaseo/protocol/messages";
 import { z } from "zod";
 import {
   PROVIDER_CAPABILITIES,
@@ -36,7 +36,7 @@ import {
   type ProviderSessionConfig,
   type ProviderContent,
   type ProviderTimelineItem,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 import type {
   AgentCapabilityFlags,
   AgentClient,

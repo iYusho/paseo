@@ -1,8 +1,8 @@
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { tmpdir } from "node:os";
-import { runAcpProvider } from "@iYusho/plugin/server/acp";
-import type { ProviderEvent } from "@iYusho/plugin/server/provider";
+import { runAcpProvider } from "@getpaseo/plugin/server/acp";
+import type { ProviderEvent } from "@getpaseo/plugin/server/provider";
 import { afterEach, describe, expect, it } from "vitest";
 import { antigravityLoadReplayEndsAtResponse, createAntigravityProvider } from "./provider.js";
 

@@ -1,5 +1,5 @@
 import type { Command } from "commander";
-import { isCompleteGitRemote } from "@iYusho/protocol/git-remote";
+import { isCompleteGitRemote } from "@getpaseo/protocol/git-remote";
 import { connectToDaemon } from "../utils/client.js";
 import { resolveCallerPath } from "../utils/paths.js";
 import type { CommandError, OutputSchema, SingleResult } from "../output/index.js";

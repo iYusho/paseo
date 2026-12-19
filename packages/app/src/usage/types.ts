@@ -1,7 +1,7 @@
 import type {
   ProviderUsageTone,
   UsageReportEntry as WireUsageReportEntry,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 
 export interface UsageReportEntry extends WireUsageReportEntry {
   /** A refresh failed while this reading was cached. */

@@ -6,7 +6,7 @@ import { expect, test } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { z } from "zod";
-import { AgentSnapshotPayloadSchema } from "@iYusho/protocol/messages";
+import { AgentSnapshotPayloadSchema } from "@getpaseo/protocol/messages";
 import { AgentDiscoveryItemSchema } from "./discovery-projections.js";
 import { createTestPaseoDaemon } from "../test-utils/paseo-daemon.js";
 import { readLocalCredential } from "../local-credential.js";

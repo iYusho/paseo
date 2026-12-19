@@ -357,7 +357,7 @@ import type {
   ProviderEvent,
   ProviderInput,
   ProviderRegistration,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 
 const CAPABILITIES = ["prompt.message", "prompt.image", "session.persistence"];
 const LOG_PATH = ${JSON.stringify(promptLogPath)};

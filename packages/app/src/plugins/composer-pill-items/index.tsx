@@ -1,10 +1,10 @@
-import type { PluginTheme } from "@iYusho/plugin";
+import type { PluginTheme } from "@getpaseo/plugin";
 import type {
   PluginComposerPillItemProps,
   PluginHostProps,
   PluginOpenScreenInput,
   PluginComposerPillPopoverProps,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 import { useCallback, useMemo, useState, type ComponentType, type RefObject } from "react";
 import type { View } from "react-native";
 import { withUnistyles } from "react-native-unistyles";

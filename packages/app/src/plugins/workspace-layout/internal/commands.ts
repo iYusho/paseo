@@ -3,7 +3,7 @@ import type {
   PluginOpenTabOptions,
   PluginTabLocation,
   PluginTabPlacement,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 import {
   revealWorkspaceExplorerEntry,
   buildWorkspaceExplorerStateKey,

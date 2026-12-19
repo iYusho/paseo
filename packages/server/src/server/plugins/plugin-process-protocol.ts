@@ -1,12 +1,12 @@
-import type { JsonValue } from "@iYusho/protocol/agent-types";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
 import type {
   PluginHookAgent,
   PluginNotificationSendResult,
   TunnelEvent,
   TunnelProviderStatus,
   TunnelTarget,
-} from "@iYusho/plugin/server";
-import { UsageScopeSchema, type UsageScope } from "@iYusho/plugin/server/usage";
+} from "@getpaseo/plugin/server";
+import { UsageScopeSchema, type UsageScope } from "@getpaseo/plugin/server/usage";
 import type {
   ProviderCatalogOptions,
   ProviderCatalogRefreshMode,
@@ -16,7 +16,7 @@ import type {
   ProviderInstallationLaunch,
   ProviderStatusRequest,
   ProviderUpdateReport,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 import {
   ProviderCatalogRefreshModeSchema,
   ProviderClientInfoSchema,
@@ -24,7 +24,7 @@ import {
   ProviderEventSchema,
   ProviderInputSchema,
   ProviderLaunchSchema,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 import { z } from "zod";
 
 export interface PluginProviderMetadata {

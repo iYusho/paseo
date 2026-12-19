@@ -1,3 +1,3 @@
-import { createEntityRefs } from "@iYusho/plugin/client/host";
+import { createEntityRefs } from "@getpaseo/plugin/client/host";
 
 export const entityRefs = createEntityRefs();

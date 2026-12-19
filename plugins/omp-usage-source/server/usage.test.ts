@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
-import type { UsageScope } from "@iYusho/plugin/server/usage";
+import type { UsageScope } from "@getpaseo/plugin/server/usage";
 import { UsageSourceRegistry } from "../../../packages/server/src/server/plugins/usage-sources/index.js";
 import { discover as discoverClaude } from "../../claude-usage-source/server/usage.js";
 import { discover as discoverCodex } from "../../codex-usage-source/server/usage.js";

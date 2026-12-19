@@ -2,7 +2,7 @@ import {
   TerminalStreamOpcode,
   parseTerminalReplayMetadata,
   type TerminalStreamFrame,
-} from "@iYusho/protocol/binary-frames/terminal-wire";
+} from "@getpaseo/protocol/binary-frames/terminal-wire";
 
 export type TerminalReplayEvent =
   | { type: "begin"; rows?: number; cols?: number; retainedHistoryLines?: number }

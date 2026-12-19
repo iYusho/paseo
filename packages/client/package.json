@@ -1,5 +1,5 @@
 {
-  "name": "@iYusho/client",
+  "name": "@getpaseo/client",
   "version": "0.21.4",
   "description": "Paseo client SDK package",
   "license": "Apache-2.0",
@@ -53,7 +53,7 @@
   },
   "scripts": {
     "clean": "node ../../scripts/clean-package-dist.mjs",
-    "build": "npm run build --workspace=@iYusho/protocol && npm run build --workspace=@iYusho/relay && npm run build:only",
+    "build": "npm run build --workspace=@getpaseo/protocol && npm run build --workspace=@getpaseo/relay && npm run build:only",
     "build:only": "tsc -p tsconfig.json --incremental false",
     "build:clean": "npm run clean && npm run build",
     "prepack": "npm run build:clean",
@@ -63,8 +63,8 @@
     "measure:diff-materialization": "tsx scripts/measure-diff-materialization.ts"
   },
   "dependencies": {
-    "@iYusho/protocol": "0.21.4",
-    "@iYusho/relay": "0.21.4",
+    "@getpaseo/protocol": "0.21.4",
+    "@getpaseo/relay": "0.21.4",
     "ws": "8.23.2",
     "zod": "4.6.7"
   },

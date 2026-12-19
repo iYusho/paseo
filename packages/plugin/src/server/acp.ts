@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { InitializeResponse } from "@agentclientprotocol/sdk";
-import type { JsonValue } from "@iYusho/protocol/agent-types";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
 import type {
   ProviderCatalog,
   ProviderCatalogOptions,
@@ -18,7 +18,7 @@ import type {
 } from "./provider.js";
 import { createAcpProviderConnection } from "./acp-internal/connection.js";
 
-export { parseMcpToolName } from "@iYusho/protocol/mcp-tool-name";
+export { parseMcpToolName } from "@getpaseo/protocol/mcp-tool-name";
 
 interface RunAcpProviderBaseOptions {
   id: string;

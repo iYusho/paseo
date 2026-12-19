@@ -110,7 +110,7 @@ test("streamed Changes preserves BOM-prefixed paths and highlighted content", as
     writeFileSync(join(cwd, "\uFEFFbom.ts"), "\uFEFFexport const value = 1;\n");
     writeFileSync(join(cwd, "other.txt"), "other edit\n");
     await client.connect();
-    const states: import("@iYusho/client").DiffState[] = [];
+    const states: import("@getpaseo/client").DiffState[] = [];
     const observation = client.observeDiff({
       cwd,
       base: { kind: "empty" },
@@ -160,7 +160,7 @@ test("checkout refresh from a subdirectory updates a pinned streamed comparison"
     git("-c", "commit.gpgsign=false", "commit", "-m", "base");
     const head = git("rev-parse", "HEAD");
     await client.connect();
-    const states: import("@iYusho/client").DiffState[] = [];
+    const states: import("@getpaseo/client").DiffState[] = [];
     const observation = client.observeDiff({
       cwd: workspace,
       base: { kind: "empty" },
@@ -215,7 +215,7 @@ test("refreshing a non-Git workspace succeeds while a Git comparison is open", a
     git("add", ".");
     git("-c", "commit.gpgsign=false", "commit", "-m", "base");
     await client.connect();
-    const states: import("@iYusho/client").DiffState[] = [];
+    const states: import("@getpaseo/client").DiffState[] = [];
     const observation = client.observeDiff({
       cwd,
       base: { kind: "empty" },

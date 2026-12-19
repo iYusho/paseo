@@ -1,4 +1,4 @@
-import type { FrameCodec } from "@iYusho/protocol/frame-transport";
+import type { FrameCodec } from "@getpaseo/protocol/frame-transport";
 import { createNativeDeflateRawCodec } from "../../modules/paseo-compression";
 
 let cached: readonly FrameCodec[] | null = null;

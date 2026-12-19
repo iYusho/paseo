@@ -1,4 +1,4 @@
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { useSessionStore } from "@/stores/session-store";
 
 export type ArchivedAgentsClient = Pick<DaemonClient, "fetchAgentHistory">;

@@ -1,6 +1,6 @@
 import { stat } from "node:fs/promises";
 import { readPluginManifest } from "./manifest.js";
-import { assertPluginCompatibility } from "@iYusho/protocol/plugin-requirements";
+import { assertPluginCompatibility } from "@getpaseo/protocol/plugin-requirements";
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { isBuiltin } from "node:module";
 import path from "node:path";
@@ -206,7 +206,7 @@ function createRuntimeBoundaryPlugin(target: PluginBuildTarget, pluginDirectory:
           // Protocol types are shared host contracts, also exposed by the SDK's peer
           // dependency during development. Erased imports need no plugin-local install;
           // runtime imports still go through normal dependency resolution below.
-          if (typeOnly && specifier.startsWith("@iYusho/protocol/")) continue;
+          if (typeOnly && specifier.startsWith("@getpaseo/protocol/")) continue;
           // Host modules have separately enforced SDK boundaries and need no local installation.
           if (
             (PLUGIN_SDK_SPECIFIERS as readonly string[]).includes(specifier) ||
@@ -294,10 +294,10 @@ function runtimeSpecifierError(
   importer: string,
 ): OnResolveResult | null {
   let kind: string | null = null;
-  if (specifier === "@iYusho/plugin/client/host") kind = "host-private";
+  if (specifier === "@getpaseo/plugin/client/host") kind = "host-private";
   else if (
-    (specifier === "@iYusho/plugin" ||
-      specifier.startsWith("@iYusho/plugin/") ||
+    (specifier === "@getpaseo/plugin" ||
+      specifier.startsWith("@getpaseo/plugin/") ||
       specifier === "@paseo/plugin" ||
       specifier.startsWith("@paseo/plugin/")) &&
     !(PLUGIN_SDK_SPECIFIERS as readonly string[]).includes(specifier)

@@ -18,19 +18,19 @@ import {
   type PluginClientBundleStore,
 } from "./daemon-client";
 import { createHostChannelTransport } from "./hosts/index.js";
-import { CLIENT_CAPS } from "@iYusho/protocol/client-capabilities";
-import { ChunkedTransport } from "@iYusho/protocol/chunked-transport";
-import { BROWSER_AUTOMATION_COMMAND_NAMES } from "@iYusho/protocol/browser-automation/rpc-schemas";
+import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
+import { ChunkedTransport } from "@getpaseo/protocol/chunked-transport";
+import { BROWSER_AUTOMATION_COMMAND_NAMES } from "@getpaseo/protocol/browser-automation/rpc-schemas";
 import {
   decodeFileTransferFrame,
   encodeFileTransferFrame,
   FileTransferOpcode,
-} from "@iYusho/protocol/binary-frames/index";
+} from "@getpaseo/protocol/binary-frames/index";
 import {
   encodeTerminalSnapshotPayload,
   encodeTerminalStreamFrame,
   TerminalStreamOpcode,
-} from "@iYusho/protocol/terminal-stream-protocol";
+} from "@getpaseo/protocol/terminal-stream-protocol";
 
 expectTypeOf<"getGitDiff" extends keyof DaemonClient ? true : false>().toEqualTypeOf<false>();
 expectTypeOf<
@@ -10732,7 +10732,7 @@ import {
   openDaemonSecureChannel,
   type SecureChannel,
   type Transport as RelayWire,
-} from "@iYusho/relay/e2ee";
+} from "@getpaseo/relay/e2ee";
 
 /**
  * An in-memory socket pair: the client side is a DaemonTransport, the daemon
@@ -11291,7 +11291,7 @@ test("malformed chunk metadata still closes the client transport", async () => {
 });
 
 test("advertises host-supplied frameCodecs in hello and omits frame_codecs on explicit opt-out", async () => {
-  const { createNodeDeflateRawCodec } = await import("@iYusho/protocol/node-frame-codec");
+  const { createNodeDeflateRawCodec } = await import("@getpaseo/protocol/node-frame-codec");
   const mockWithCodec = createMockTransport();
   const clientWithCodec = new DaemonClient({
     url: "ws://test",
@@ -11359,7 +11359,7 @@ test("advertises host-supplied frameCodecs in hello and omits frame_codecs on ex
 });
 
 test("a local transport advertises no frame codecs unless the caller lists them explicitly", async () => {
-  const { createNodeDeflateRawCodec } = await import("@iYusho/protocol/node-frame-codec");
+  const { createNodeDeflateRawCodec } = await import("@getpaseo/protocol/node-frame-codec");
   const codec = createNodeDeflateRawCodec();
   const connectLocal = async (capabilities?: Record<string, unknown>) => {
     const mock = createMockTransport();

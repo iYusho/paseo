@@ -10,7 +10,7 @@ import { getAgentAttachmentPillContent } from "@/attachments/attachment-pill-con
 import type { ComposerAttachment } from "@/attachments/types";
 import { useDaemonUploadedImage } from "@/attachments/use-daemon-uploaded-image";
 import { useHostRuntimeClient } from "@/runtime/host-runtime";
-import type { UploadedFileAttachment } from "@iYusho/protocol/messages";
+import type { UploadedFileAttachment } from "@getpaseo/protocol/messages";
 
 type RestoredAttachment = Extract<ComposerAttachment, { kind: "agent_attachment" }>;
 

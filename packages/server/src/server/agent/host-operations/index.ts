@@ -1,13 +1,13 @@
 import type { AgentStreamEvent } from "../agent-sdk-types.js";
-import type { JsonValue } from "@iYusho/protocol/agent-types";
-import { parentAddressLabels } from "@iYusho/protocol/agent-labels";
-import { CLIENT_CAPS } from "@iYusho/protocol/client-capabilities";
+import type { JsonValue } from "@getpaseo/protocol/agent-types";
+import { parentAddressLabels } from "@getpaseo/protocol/agent-labels";
+import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
 import type {
   AgentActiveTurnBehavior,
   AgentSnapshotPayload,
   DaemonPermission,
-} from "@iYusho/protocol/messages";
-import { resolveWorkspaceIsolation } from "@iYusho/protocol/workspace-isolation";
+} from "@getpaseo/protocol/messages";
+import { resolveWorkspaceIsolation } from "@getpaseo/protocol/workspace-isolation";
 import { randomUUID } from "node:crypto";
 import { posix, win32 } from "node:path";
 import { z } from "zod";
@@ -17,9 +17,9 @@ import {
   type FetchAgentsEntry,
   type FetchWorkspacesEntry,
   type WaitForFinishResult,
-} from "@iYusho/client/internal/daemon-client";
-import type { DaemonTransportFactory } from "@iYusho/client/internal/daemon-client-transport-types";
-import type { HostDirectory } from "@iYusho/protocol/hosts";
+} from "@getpaseo/client/internal/daemon-client";
+import type { DaemonTransportFactory } from "@getpaseo/client/internal/daemon-client-transport-types";
+import type { HostDirectory } from "@getpaseo/protocol/hosts";
 import type { ConnectedHosts } from "../../connected-hosts/index.js";
 import { resolveRequiredProviderModel } from "../mcp-shared.js";
 import {

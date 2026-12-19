@@ -5,7 +5,7 @@ import {
   encodeNetworkTunnelFrame,
   type DecodedNetworkTunnelFrame,
   type NetworkTunnelFrame,
-} from "@iYusho/protocol/network-tunnel";
+} from "@getpaseo/protocol/network-tunnel";
 import { getBrowserPartition } from "../../browser-partition.js";
 import {
   createBrowserProxyManager,

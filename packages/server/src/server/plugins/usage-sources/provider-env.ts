@@ -1,5 +1,5 @@
-import { isWrapperLaunch } from "@iYusho/plugin/server/usage";
-import type { ProviderLaunch } from "@iYusho/plugin/server/provider";
+import { isWrapperLaunch } from "@getpaseo/plugin/server/usage";
+import type { ProviderLaunch } from "@getpaseo/plugin/server/provider";
 
 /**
  * Explicit allowlist of non-secret config-directory and credential-store locator

@@ -1,5 +1,5 @@
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
-import type { SessionOutboundMessage } from "@iYusho/protocol/messages";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
 import { expect, it } from "vitest";
 import { createPluginTerminalsSource, type TerminalHostsSource } from "./terminals";
 

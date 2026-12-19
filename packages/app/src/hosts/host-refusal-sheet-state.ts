@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import type { DaemonHelloRejection } from "@iYusho/client/internal/daemon-client";
+import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
 import { create } from "zustand";
 import { getHostRuntimeStore } from "@/runtime/host-runtime";
 

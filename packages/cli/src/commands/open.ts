@@ -1,8 +1,8 @@
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
-import { spawnProcess } from "@iYusho/server/process";
-import { buildAgentDeepLink, type AgentDeepLinkTarget } from "@iYusho/protocol/agent-deep-link";
+import { spawnProcess } from "@getpaseo/server/process";
+import { buildAgentDeepLink, type AgentDeepLinkTarget } from "@getpaseo/protocol/agent-deep-link";
 
 function findDesktopApp(): string | null {
   if (process.platform === "darwin") {
@@ -76,7 +76,7 @@ function launchDesktop(args: string[]): void {
   const desktopApp = findDesktopApp();
   if (!desktopApp) {
     throw new Error(
-      "Paseo desktop app not found. Install it from https://github.com/iYusho/paseo/releases",
+      "Paseo desktop app not found. Install it from https://github.com/getpaseo/paseo/releases",
     );
   }
 

@@ -1,4 +1,4 @@
-import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { afterEach, expect, test } from "vitest";
 
 import { createHostResolver, createToolHosts, type HostOperations } from "./index.js";

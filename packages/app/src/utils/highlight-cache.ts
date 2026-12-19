@@ -1,4 +1,4 @@
-import { highlightCode, type HighlightToken } from "@iYusho/highlight";
+import { highlightCode, type HighlightToken } from "@getpaseo/highlight";
 
 // Shared, theme-independent tokenization + cache for syntax highlighting.
 // Used by markdown code blocks, file preview, and tool-call detail blocks

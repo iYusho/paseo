@@ -1,4 +1,4 @@
-import type { SyncResponseMeta, SyncUpdatePayload } from "@iYusho/protocol/sync/descriptor";
+import type { SyncResponseMeta, SyncUpdatePayload } from "@getpaseo/protocol/sync/descriptor";
 
 /**
  * Folds a resource's wire shapes into the state callers read. Every method returns a new state, or

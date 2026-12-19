@@ -4,7 +4,7 @@ import {
   normalizeNotificationPreferences,
   type NotificationPreferences,
   type NotificationPreferencesInput,
-} from "@iYusho/protocol/notification-preferences";
+} from "@getpaseo/protocol/notification-preferences";
 
 import { ensurePrivateFile, writePrivateFileAtomicSync } from "../private-files.js";
 

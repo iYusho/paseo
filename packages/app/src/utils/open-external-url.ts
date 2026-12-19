@@ -1,6 +1,6 @@
 import * as Linking from "expo-linking";
-import type { PaseoInternalLinkTarget } from "@iYusho/protocol/internal-link";
-import { classifyLink } from "@iYusho/protocol/link-classification";
+import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
+import { classifyLink } from "@getpaseo/protocol/link-classification";
 import { isWeb } from "@/constants/platform";
 import { getDesktopHost } from "@/desktop/host";
 import { authorizeMobileExternalProtocol } from "@/external-protocol";

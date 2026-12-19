@@ -73,7 +73,7 @@ for (const workspacePath of workspacePaths) {
     }
 
     for (const name of Object.keys(deps)) {
-      if (!name.startsWith("@iYusho/")) {
+      if (!name.startsWith("@getpaseo/")) {
         continue;
       }
       if (name === pkg.name) {

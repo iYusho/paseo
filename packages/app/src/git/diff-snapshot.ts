@@ -1,9 +1,9 @@
-import type { DiffState, DiffEntry } from "@iYusho/client";
+import type { DiffState, DiffEntry } from "@getpaseo/client";
 import type {
   DiffError,
   ParsedDiffFile,
   SubscribeCheckoutDiffRequest,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 export type DiffFileHeader = Omit<ParsedDiffFile, "hunks">;
 export interface CheckoutDiffSnapshot {
   requestId: string;

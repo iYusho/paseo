@@ -1,16 +1,16 @@
 import { Command } from "commander";
-import { DaemonConnectionError } from "@iYusho/client/internal/daemon-client-core";
+import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client-core";
 import {
   readDaemonInstance,
   daemonLogPath,
   isSameDaemonInstance,
   DaemonInstanceError,
-} from "@iYusho/server/daemon-control";
+} from "@getpaseo/server/daemon-control";
 import {
   readPersistedConfig,
   resolveConfigFromPersisted,
   getMainListenAddress,
-} from "@iYusho/server/configuration";
+} from "@getpaseo/server/configuration";
 import {
   connectToDaemon,
   defaultConnectTimeout,

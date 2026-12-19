@@ -2,7 +2,7 @@ import React, { memo, useCallback, useEffect, useMemo, useRef, type ReactNode } 
 import { ScrollView } from "react-native";
 import Wrench from "lucide-react-native/icons/wrench";
 import { StyleSheet } from "react-native-unistyles";
-import type { ToolCallDetail } from "@iYusho/protocol/agent-types";
+import type { ToolCallDetail } from "@getpaseo/protocol/agent-types";
 import { useDisclosureHold } from "@/agent-stream/disclosure";
 import { IndentRail } from "@/components/indent-rail";
 import { ExpandableBadge } from "@/components/message";

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { AgentProfile } from "@iYusho/protocol/messages";
+import type { AgentProfile } from "@getpaseo/protocol/messages";
 import { selectApplicableProfiles } from "./applicable-profiles";
 
 function profile(id: string, provider: string, name = id): AgentProfile {

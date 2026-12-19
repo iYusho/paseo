@@ -34,7 +34,7 @@ async function createClosingProviderPlugin(root: string, mode: CloseMode): Promi
   ProviderEvent,
   ProviderInput,
   ProviderRegistration,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 
 const CAPABILITIES = ["prompt.message", "session.persistence"];
 const MODE = ${JSON.stringify(mode)};
@@ -212,7 +212,7 @@ import type {
   ProviderEvent,
   ProviderInput,
   ProviderRegistration,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 
 const CAPABILITIES = ["prompt.message", "session.persistence"];
 const CALLS = ${JSON.stringify(path.join(root, "calls.log"))};

@@ -1,5 +1,5 @@
-import type { DaemonHelloRejection } from "@iYusho/client/internal/daemon-client";
-import { parseConnectionOfferFromUrl } from "@iYusho/protocol/connection-offer";
+import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
+import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
 import type { ConnectionLinkImport, PasswordRequiredPairing } from "@/runtime/host-runtime";
 import { parseRelayConnectionUri } from "@/utils/daemon-endpoints";
 import { getConnectionHelloRejection } from "@/utils/test-daemon-connection";

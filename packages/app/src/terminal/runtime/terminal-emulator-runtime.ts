@@ -13,7 +13,7 @@ import {
   type TerminalInputModeState,
   TerminalInputModeTracker,
   terminalInputModeStatesEqual,
-} from "@iYusho/protocol/terminal-input-mode";
+} from "@getpaseo/protocol/terminal-input-mode";
 import {
   type PendingTerminalModifiers,
   hasPendingTerminalModifiers,
@@ -984,7 +984,7 @@ export class TerminalEmulatorRuntime {
     onFilePaste?.(file);
   }
 
-  replay(event: import("@iYusho/client").TerminalReplayEvent): void {
+  replay(event: import("@getpaseo/client").TerminalReplayEvent): void {
     if (event.type === "begin") {
       this.replayResize ??= { shouldClaim: false };
       this.restoreOutput({ data: EMPTY_TERMINAL_OUTPUT, rows: event.rows, cols: event.cols });

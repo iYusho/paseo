@@ -2,7 +2,7 @@ import type {
   ProviderCatalog,
   ProviderLaunch,
   ProviderMode,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 import type { z } from "zod";
 import { createHash } from "node:crypto";
 import { MspConnection } from "./connection.js";

@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { CLIENT_CAPS } from "@iYusho/protocol/client-capabilities";
+import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
 import { DaemonClient, type DaemonTransport } from "./daemon-client";
 
 function connection(

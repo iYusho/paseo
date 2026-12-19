@@ -3,8 +3,8 @@ import {
   FrameTransport,
   FrameTransportProtocolError,
   type FrameCodec,
-} from "@iYusho/protocol/frame-transport";
-import { createNodeDeflateRawCodec } from "@iYusho/protocol/node-frame-codec";
+} from "@getpaseo/protocol/frame-transport";
+import { createNodeDeflateRawCodec } from "@getpaseo/protocol/node-frame-codec";
 import { type WorkspaceRuntimeStore } from "./workspace-runtime-store/index.js";
 import {
   createAgentMessageDelivery,
@@ -42,7 +42,7 @@ import {
   type CreationSnapshot,
   type KnownHelloRejectedReason,
   type WSHelloRejectedMessage,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { CreationService } from "./creation/index.js";
 import { MessageReceipts } from "./message-receipts/index.js";
 import { WebSocket, WebSocketServer } from "ws";
@@ -89,13 +89,13 @@ import {
   decodeBinaryFrame,
   HOST_ROUTE_OPCODE,
   PluginFrameOpcode,
-} from "@iYusho/protocol/binary-frames/index";
-import type { TerminalActivity } from "@iYusho/protocol/terminal-activity";
-import { MAX_WEBSOCKET_MESSAGE_BYTES } from "@iYusho/protocol/websocket-message-limit";
+} from "@getpaseo/protocol/binary-frames/index";
+import type { TerminalActivity } from "@getpaseo/protocol/terminal-activity";
+import { MAX_WEBSOCKET_MESSAGE_BYTES } from "@getpaseo/protocol/websocket-message-limit";
 import {
   safeParseSkippingUnknownVariants,
   type WirePath,
-} from "@iYusho/protocol/validation/unknown-variants";
+} from "@getpaseo/protocol/validation/unknown-variants";
 import type { HostnamesConfig } from "./hostnames.js";
 import { isHostnameAllowed } from "./hostnames.js";
 import {
@@ -153,7 +153,7 @@ import {
 import {
   buildAgentAttentionNotificationPayload,
   findLatestPermissionRequest,
-} from "@iYusho/protocol/agent-attention-notification";
+} from "@getpaseo/protocol/agent-attention-notification";
 import { createGitHubService } from "../services/github-service.js";
 import type { ForgeService } from "../services/forge-service.js";
 import {
@@ -174,9 +174,9 @@ import {
   CLIENT_SHUTDOWN_RPC_REASON,
   normalizeClientRestartRpcReason,
 } from "./lifecycle-reasons.js";
-import { CLIENT_CAPS } from "@iYusho/protocol/client-capabilities";
+import { CLIENT_CAPS } from "@getpaseo/protocol/client-capabilities";
 
-import type { SecurityMode } from "@iYusho/relay/e2ee";
+import type { SecurityMode } from "@getpaseo/relay/e2ee";
 import type { BrowserToolsBroker } from "./browser-tools/broker.js";
 import type { DaemonRuntimeConfig } from "./session/daemon/daemon-session.js";
 import { DirectorySyncService } from "./directory-sync/index.js";
@@ -4041,8 +4041,8 @@ export class VoiceAssistantWebSocketServer {
     notificationId: string;
     title: string;
     body: string;
-    open?: import("@iYusho/protocol/messages").PluginNotificationOpenTarget;
-    data?: Record<string, import("@iYusho/protocol/agent-types").JsonValue>;
+    open?: import("@getpaseo/protocol/messages").PluginNotificationOpenTarget;
+    data?: Record<string, import("@getpaseo/protocol/agent-types").JsonValue>;
   }): PluginNotificationDelivery {
     const clientEntries: Array<{
       ws: WebSocketLike;

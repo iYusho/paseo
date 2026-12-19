@@ -8,7 +8,7 @@ import {
   resolveDirectSchemeTls,
   type DirectConnectionHostLabels,
 } from "@/components/direct-connection-host";
-import { parseConnectionOfferFromUrl } from "@iYusho/protocol/connection-offer";
+import { parseConnectionOfferFromUrl } from "@getpaseo/protocol/connection-offer";
 import {
   parseConnectionUri,
   parseRelayConnectionUri,

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { FORGE_IDS } from "@iYusho/protocol/forge-manifest";
+import { FORGE_IDS } from "@getpaseo/protocol/forge-manifest";
 import type { Logger } from "pino";
 import { z } from "zod";
 import type { ChangeRequestRouter } from "../../../services/change-request-router.js";

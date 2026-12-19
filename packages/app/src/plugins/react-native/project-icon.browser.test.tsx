@@ -1,7 +1,7 @@
-import { createPaseoApi } from "@iYusho/client";
-import { DaemonClient } from "@iYusho/client/internal/daemon-client";
-import type { ProjectRef } from "@iYusho/plugin/client";
-import { PluginTranslationRuntime } from "@iYusho/plugin/client/host";
+import { createPaseoApi } from "@getpaseo/client";
+import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
+import type { ProjectRef } from "@getpaseo/plugin/client";
+import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
 import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -115,12 +115,12 @@ afterEach(async () => {
 });
 
 describe("plugin <ProjectIcon />", () => {
-  it("exposes ProjectIcon from @iYusho/plugin/client/ui, renders fallback, and reuses Paseo icon cache", async () => {
+  it("exposes ProjectIcon from @getpaseo/plugin/client/ui, renders fallback, and reuses Paseo icon cache", async () => {
     const evaluated = runPluginClientBundle(
       { serverId: HOST_ID, pluginId: "project-icon-test" },
       `(function(require) {
         const React = require("react");
-        const { ProjectIcon } = require("@iYusho/plugin/client/ui");
+        const { ProjectIcon } = require("@getpaseo/plugin/client/ui");
         return {
           default: function(client) {
             client.addScreen({

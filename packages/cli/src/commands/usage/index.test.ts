@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { UsageReportEntry } from "@iYusho/protocol/messages";
+import type { UsageReportEntry } from "@getpaseo/protocol/messages";
 import { render } from "../../output/render.js";
 import { createCliForArgv } from "../../cli.js";
 import { runUsageCommand } from "./index.js";

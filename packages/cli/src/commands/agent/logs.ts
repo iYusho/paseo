@@ -15,13 +15,13 @@ import type {
   DaemonClient,
   FetchAgentTimelineCursor,
   FetchAgentTimelinePayload,
-} from "@iYusho/client/internal/daemon-client";
-import type { AgentTimelineItem } from "@iYusho/protocol/agent-types";
+} from "@getpaseo/client/internal/daemon-client";
+import type { AgentTimelineItem } from "@getpaseo/protocol/agent-types";
 import {
   curateAgentActivity,
   curateProjectedActivityEntries,
   projectAgentActivityItems,
-} from "@iYusho/server/agent-activity";
+} from "@getpaseo/server/agent-activity";
 
 export function addLogsOptions(cmd: Command): Command {
   return cmd

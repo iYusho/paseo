@@ -6,7 +6,7 @@ import type {
   ProviderInstallation,
   ProviderInstallationUpdate,
   ProviderInstallationUpdateCheck,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { SettingsCard, SettingsRow, SettingsSection } from "@/components/settings";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/ui/external-link";

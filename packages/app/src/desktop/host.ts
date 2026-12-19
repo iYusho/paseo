@@ -2,9 +2,9 @@ import { Platform } from "react-native";
 import { getElectronHost } from "@/desktop/electron/host";
 import type { BrowserKeyboardPolicy } from "@/keyboard";
 import type { IdentityColorName } from "@/styles/identity-colors";
-import type { HostTransportSpec } from "@iYusho/protocol/host-target";
-import type { PaseoInternalLinkTarget } from "@iYusho/protocol/internal-link";
-import type { SessionInboundMessage, SessionOutboundMessage } from "@iYusho/protocol/messages";
+import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
+import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
+import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";
 
 type BrowserAutomationExecuteRequest = Extract<
   SessionOutboundMessage,

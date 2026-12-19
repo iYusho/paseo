@@ -1,4 +1,4 @@
-import type { TailscaleStatus } from "@iYusho/protocol/messages";
+import type { TailscaleStatus } from "@getpaseo/protocol/messages";
 
 export type TailscaleErrorKey =
   | "devices.tailscale.turnOnError"

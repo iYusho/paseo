@@ -1,11 +1,11 @@
-import { requirePluginText } from "@iYusho/plugin/client/host";
+import { requirePluginText } from "@getpaseo/plugin/client/host";
 import type { createPluginHosts } from "./hosts";
 import { openExternalUrl } from "@/utils/open-external-url";
 import * as pluginUiRuntime from "./react-native/ui";
 import { useRevealedText } from "@/hooks/use-revealed-text";
 import { useSettings } from "./settings/use-settings";
-import * as pluginSharedRuntime from "@iYusho/plugin";
-import * as pluginClientRuntime from "@iYusho/plugin/client";
+import * as pluginSharedRuntime from "@getpaseo/plugin";
+import * as pluginClientRuntime from "@getpaseo/plugin/client";
 import * as React from "react";
 import * as ReactJsxRuntime from "react/jsx-runtime";
 // eslint-disable-next-line no-restricted-imports -- plugin client runtime injects host ReactNative.
@@ -13,7 +13,7 @@ import * as ReactNative from "react-native";
 // eslint-disable-next-line no-restricted-imports -- plugin bundles receive TanStack's real runtime, not Paseo's query wrappers.
 import * as ReactQuery from "@tanstack/react-query";
 import * as Zod from "zod";
-import { type PluginCleanup } from "@iYusho/plugin";
+import { type PluginCleanup } from "@getpaseo/plugin";
 import {
   type PluginClientContext,
   type PluginAgentPanelContribution,
@@ -29,7 +29,7 @@ import {
   type PluginButtonRegistration,
   type PluginActionContribution,
   type PluginKeybindingContribution,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 import type {
   EvaluatedPlugin,
   PluginSidebarSection,
@@ -119,7 +119,7 @@ function isComponentType(value: unknown): boolean {
   );
 }
 
-function normalizePluginText(text: import("@iYusho/plugin/client").PluginText) {
+function normalizePluginText(text: import("@getpaseo/plugin/client").PluginText) {
   return typeof text === "string" ? text.trim() : requirePluginText(text);
 }
 
@@ -963,16 +963,16 @@ export function runPluginClientBundle(
   const uiRuntime = { ...pluginUiRuntime, Shortcut: shortcutRuntime.Shortcut };
   const runtimeRequire = (name: string): unknown => {
     // COMPAT(pluginReactNativeEntrypoint): added in v0.13.0, remove after 2027-04-20
-    if (name === "@iYusho/plugin/client/react-native") return pluginReactNativeCompatRuntime;
-    if (name === "@iYusho/plugin/client/ui") return uiRuntime;
+    if (name === "@getpaseo/plugin/client/react-native") return pluginReactNativeCompatRuntime;
+    if (name === "@getpaseo/plugin/client/ui") return uiRuntime;
     if (name === "react") return React;
     if (name === "react/jsx-runtime") return ReactJsxRuntime;
     if (name === "react-native") return pluginReactNativeRuntime;
-    if (name === "@iYusho/plugin") return pluginSharedRuntime;
-    if (name === "@iYusho/plugin/client")
+    if (name === "@getpaseo/plugin") return pluginSharedRuntime;
+    if (name === "@getpaseo/plugin/client")
       return {
         ...pluginClientRuntime,
-        useSettings: (definition: import("@iYusho/plugin").SettingsDefinition) =>
+        useSettings: (definition: import("@getpaseo/plugin").SettingsDefinition) =>
           useSettings(definition, id),
         useActionScope: shortcutRuntime.useActionScope,
         useActionHandler: shortcutRuntime.useActionHandler,

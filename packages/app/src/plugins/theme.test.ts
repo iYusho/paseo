@@ -1,6 +1,6 @@
-import { PluginTranslationRuntime } from "@iYusho/plugin/client/host";
+import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
-import type { PluginThemeContribution } from "@iYusho/plugin";
+import type { PluginThemeContribution } from "@getpaseo/plugin";
 import { describe, expect, it, vi } from "vitest";
 import { darkTheme, lightTheme } from "@/styles/theme";
 import { contrastRatio } from "@/utils/color";

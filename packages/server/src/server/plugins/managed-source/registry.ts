@@ -8,8 +8,8 @@ import {
   type PluginRegistries,
   type PluginRegistryIndex,
   type PluginRegistryIdentity,
-} from "@iYusho/protocol/plugin-registry";
-import type { PluginUpdateTarget } from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/plugin-registry";
+import type { PluginUpdateTarget } from "@getpaseo/protocol/messages";
 import { z } from "zod";
 
 // Install reads only these fields; the rest of a published plugin is the directory's display data.

@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
   spawnProcess: vi.fn(),
 }));
 
-vi.mock("@iYusho/server/process", () => ({
+vi.mock("@getpaseo/server/process", () => ({
   spawnProcess: mocks.spawnProcess,
 }));
 

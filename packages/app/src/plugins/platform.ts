@@ -1,4 +1,4 @@
-import type { PluginHostProps } from "@iYusho/plugin/client";
+import type { PluginHostProps } from "@getpaseo/plugin/client";
 import { Platform } from "react-native";
 
 /** The platform plugins see in `layout.platform`. */

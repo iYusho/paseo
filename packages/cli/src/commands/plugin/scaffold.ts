@@ -1,6 +1,6 @@
 import { mkdir, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { PluginIdSchema } from "@iYusho/protocol/messages";
+import { PluginIdSchema } from "@getpaseo/protocol/messages";
 import { resolveCliVersion } from "../../version.js";
 
 const OVERVIEW = `<!--
@@ -83,7 +83,7 @@ function createPackageJson(id: string, version: string, serverOnly: boolean) {
         ],
     scripts: { typecheck: "tsc --noEmit" },
     devDependencies: {
-      "@iYusho/plugin": version,
+      "@getpaseo/plugin": version,
       ...(serverOnly
         ? {}
         : {
@@ -103,8 +103,8 @@ function createPackageJson(id: string, version: string, serverOnly: boolean) {
   };
 }
 
-const CLIENT_ENTRY = `import type { PluginClientContext, PluginSidebarItemProps } from "@iYusho/plugin/client";
-import { SidebarRow } from "@iYusho/plugin/client/ui";
+const CLIENT_ENTRY = `import type { PluginClientContext, PluginSidebarItemProps } from "@getpaseo/plugin/client";
+import { SidebarRow } from "@getpaseo/plugin/client/ui";
 import { GreetingScreen } from "./client/greeting";
 
 function GreetingItem({ currentScreen, openScreen }: PluginSidebarItemProps) {
@@ -124,7 +124,7 @@ export default function contribute(client: PluginClientContext) {
 }
 `;
 
-const SERVER_ENTRY = `import type { PluginServerContext } from "@iYusho/plugin/server";
+const SERVER_ENTRY = `import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { createGreeting } from "./server/greeting";
 import { greetingRpc } from "./shared/greeting";
 
@@ -134,7 +134,7 @@ export default function contribute(server: PluginServerContext) {
 }
 `;
 
-const SHARED_GREETING = `import { defineRpc } from "@iYusho/plugin";
+const SHARED_GREETING = `import { defineRpc } from "@getpaseo/plugin";
 import { z } from "zod";
 
 export const greetingRpc = defineRpc({
@@ -144,7 +144,7 @@ export const greetingRpc = defineRpc({
 });
 `;
 
-const SERVER_GREETING = `import type { RpcInput } from "@iYusho/plugin";
+const SERVER_GREETING = `import type { RpcInput } from "@getpaseo/plugin";
 import { greetingRpc } from "../shared/greeting";
 
 export function createGreeting({ name }: RpcInput<typeof greetingRpc>) {
@@ -152,8 +152,8 @@ export function createGreeting({ name }: RpcInput<typeof greetingRpc>) {
 }
 `;
 
-const CLIENT_GREETING = `import type { PluginScreenProps } from "@iYusho/plugin/client";
-import { useRpc } from "@iYusho/plugin/client";
+const CLIENT_GREETING = `import type { PluginScreenProps } from "@getpaseo/plugin/client";
+import { useRpc } from "@getpaseo/plugin/client";
 import { useMutation } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -214,7 +214,7 @@ export async function openExternal(url: string): Promise<void> {
 }
 `;
 
-const SERVER_ONLY_ENTRY = `import type { PluginServerContext } from "@iYusho/plugin/server";
+const SERVER_ONLY_ENTRY = `import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { createGreeting } from "./server/greeting";
 
 export default function contribute(server: PluginServerContext) {

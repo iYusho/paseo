@@ -4,7 +4,7 @@ import { Text, View } from "react-native";
 import { useFocusEffect } from "expo-router/react-navigation";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
 import Settings2 from "lucide-react-native/icons/settings-2";
-import type { AgentSkillOperation, AgentSkillsStatus } from "@iYusho/protocol/messages";
+import type { AgentSkillOperation, AgentSkillsStatus } from "@getpaseo/protocol/messages";
 import type { TFunction } from "i18next";
 import { SettingsCard, SettingsRow, SettingsSection } from "@/components/settings";
 import { Button } from "@/components/ui/button";

@@ -6,7 +6,7 @@ import type {
   PluginButtonRegistration,
   PluginHeaderButtonContribution,
   PluginComposerPillContribution,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 import type { InstalledPlugin } from "../types";
 import {
   requireButtonId,

@@ -3,7 +3,7 @@ import {
   PluginFileDeletedError,
   type PluginFile,
   type PluginFileEvent,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 
 export type FileEditorStatus =
   | "loading"

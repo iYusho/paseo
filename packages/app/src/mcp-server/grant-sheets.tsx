@@ -6,7 +6,7 @@ import { StyleSheet } from "react-native-unistyles";
 import {
   MCP_SERVER_PERMISSION_PRESETS,
   type McpServerPermissionPreset,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { AdaptiveModalSheet, type SheetHeader } from "@/components/adaptive-modal-sheet";
 import { Alert as InlineAlert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";

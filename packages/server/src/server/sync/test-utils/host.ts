@@ -1,5 +1,5 @@
-import type { SyncRequest, SyncResource } from "@iYusho/protocol/sync/descriptor";
-import type { SessionInboundMessage, SessionOutboundMessage } from "@iYusho/protocol/messages";
+import type { SyncRequest, SyncResource } from "@getpaseo/protocol/sync/descriptor";
+import type { SessionInboundMessage, SessionOutboundMessage } from "@getpaseo/protocol/messages";
 import { SessionDelivery } from "../../session/owned-subscriptions/index.js";
 import { handleSyncRequest, type SyncBackend, type SyncReadResult } from "../handler.js";
 
@@ -46,7 +46,7 @@ export function syncRoute<TSession, TArgs, TSnapshot, TDelta, TLive, TPage>(opti
   };
 }
 
-/** The transport contract of `@iYusho/client`, restated so the server never imports it. */
+/** The transport contract of `@getpaseo/client`, restated so the server never imports it. */
 export interface InMemoryTransport {
   send(data: string | Uint8Array | ArrayBuffer): void;
   close(code?: number, reason?: string): void;

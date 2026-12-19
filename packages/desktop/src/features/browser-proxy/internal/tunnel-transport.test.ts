@@ -6,16 +6,16 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { WebSocket, WebSocketServer, type RawData } from "ws";
-import { createHostChannelTransport, createHostClient } from "@iYusho/client/node";
-import { createPaseoApi } from "@iYusho/client";
-import { serializeRelayConnectionUri } from "@iYusho/protocol/daemon-endpoints";
-import type { HostTransportSpec } from "@iYusho/protocol/host-target";
-import type { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import { createHostChannelTransport, createHostClient } from "@getpaseo/client/node";
+import { createPaseoApi } from "@getpaseo/client";
+import { serializeRelayConnectionUri } from "@getpaseo/protocol/daemon-endpoints";
+import type { HostTransportSpec } from "@getpaseo/protocol/host-target";
+import type { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import {
   decodeNetworkTunnelFrame,
   encodeNetworkTunnelFrame,
   type DecodedNetworkTunnelFrame,
-} from "@iYusho/protocol/network-tunnel";
+} from "@getpaseo/protocol/network-tunnel";
 // Real isolated daemons; the same fixture the server's e2e suites use.
 import {
   createTestPaseoDaemon,

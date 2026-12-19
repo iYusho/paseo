@@ -3,7 +3,7 @@ import {
   normalizeHost,
   parseGitRemoteLocation,
   type GitRemoteLocation,
-} from "@iYusho/protocol/git-remote";
+} from "@getpaseo/protocol/git-remote";
 import { resolveSshHostname, type SshHostnameResolver } from "../utils/ssh-hostname.js";
 import { defaultResolveRemoteUrl } from "./forge-cli-command.js";
 import type { ForgeService } from "./forge-service.js";

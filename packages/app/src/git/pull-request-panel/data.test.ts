@@ -3,7 +3,7 @@ import type {
   CheckoutPipelineJob,
   CheckoutPrStatusResponse,
   PullRequestTimelineResponse,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import {
   countGitlabPipelineJobs,
   isPipelineActiveStatus,

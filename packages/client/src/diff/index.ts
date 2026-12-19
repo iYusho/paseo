@@ -2,7 +2,7 @@ import {
   decodeDiffFrame,
   type DiffEntry as WireEntry,
   type DiffBegin,
-} from "@iYusho/protocol/binary-frames/diff";
+} from "@getpaseo/protocol/binary-frames/diff";
 import type {
   DiffSubscribeRequest,
   SubscribeCheckoutDiffRequest,
@@ -10,10 +10,10 @@ import type {
   DiffSubscribeResponse,
   SubscribeCheckoutDiffResponse,
   ParsedDiffFile,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import type { OwnedSubscription, SubscriptionObserver } from "../connection/index.js";
 import { DiffStream } from "./stream.js";
-export type { DiffEndpoint } from "@iYusho/protocol/messages";
+export type { DiffEndpoint } from "@getpaseo/protocol/messages";
 export type DiffCompare = Omit<DiffSubscribeRequest, "type" | "requestId">;
 
 export type DiffEntry = Omit<WireEntry, "body">;

@@ -6,7 +6,7 @@ import {
   type UsageBalance,
   type UsageReport,
   type UsageScope,
-} from "@iYusho/plugin/server/usage";
+} from "@getpaseo/plugin/server/usage";
 import { z } from "zod";
 
 const meters = {

@@ -3,7 +3,7 @@ import type {
   WebSocketFactory,
   WebSocketLike,
 } from "./daemon-client-transport-types.js";
-import { isLocalWebSocketUrl } from "@iYusho/protocol/daemon-endpoints";
+import { isLocalWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
 import { DaemonConnectionError } from "./daemon-connection-error.js";
 import { extractRelayMessage } from "./daemon-client-transport-utils.js";
 

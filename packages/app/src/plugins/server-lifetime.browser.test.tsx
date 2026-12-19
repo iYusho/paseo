@@ -1,4 +1,4 @@
-import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React, { act, createRef, useCallback, useEffect, useState } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -448,7 +448,7 @@ describe("mounted plugin UI surfaces stay mounted across C1 -> null -> C2", () =
           id: PLUGIN_ID,
           requirements: { paseo: ">=0.8.0" },
           clientBundle: `(function(require) {
-            const { defineRpc } = require("@iYusho/plugin");
+            const { defineRpc } = require("@getpaseo/plugin");
             const { z } = require("zod");
             const search = defineRpc({
               name: "issues.search",

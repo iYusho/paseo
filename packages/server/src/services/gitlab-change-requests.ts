@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { normalizeHost } from "@iYusho/protocol/git-remote";
-import { GITLAB_ACTIVE_PIPELINE_STATUS_SET } from "@iYusho/protocol/gitlab-pipeline";
+import { normalizeHost } from "@getpaseo/protocol/git-remote";
+import { GITLAB_ACTIVE_PIPELINE_STATUS_SET } from "@getpaseo/protocol/gitlab-pipeline";
 import {
   ChangeRequestRateLimitError,
   createPerHostChangeRequestPoller,

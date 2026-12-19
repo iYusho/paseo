@@ -1,7 +1,7 @@
 import {
   getPaseoToolLeafName,
   normalizeToolName,
-} from "@iYusho/protocol/tool-name-normalization";
+} from "@getpaseo/protocol/tool-name-normalization";
 import type { ToolCallTimelineItem } from "../../agent-sdk-types.js";
 
 export type SubscriptionActivityEvent =

@@ -1,4 +1,4 @@
-import type { ComposerPillProps } from "@iYusho/plugin/client/ui";
+import type { ComposerPillProps } from "@getpaseo/plugin/client/ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";

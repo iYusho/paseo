@@ -1,4 +1,4 @@
-import type { McpServerCredential, McpServerStatus } from "@iYusho/protocol/messages";
+import type { McpServerCredential, McpServerStatus } from "@getpaseo/protocol/messages";
 
 export function fakeStatus(overrides: Partial<McpServerStatus> = {}): McpServerStatus {
   return {

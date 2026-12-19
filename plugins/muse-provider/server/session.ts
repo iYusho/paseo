@@ -11,7 +11,7 @@ import type {
   ProviderCatalog,
   ProviderToolCallDetail,
   ProviderUsage,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 import type { z } from "zod";
 import { MspConnection, commandId, type Notification } from "./connection.js";
 import { MuseError, actionableError } from "./errors.js";

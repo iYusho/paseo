@@ -1,17 +1,17 @@
-import { createPaseoApi, type PaseoApi } from "@iYusho/client";
-import { createHostClient } from "@iYusho/client/node";
+import { createPaseoApi, type PaseoApi } from "@getpaseo/client";
+import { createHostClient } from "@getpaseo/client/node";
 import { hashSync } from "bcryptjs";
 import { once } from "node:events";
 import {
   decodeTerminalStreamFrame,
   encodeTerminalStreamFrame,
   TerminalStreamOpcode,
-} from "@iYusho/protocol/binary-frames/index";
+} from "@getpaseo/protocol/binary-frames/index";
 import {
   getDaemonAuthFailureReason,
   DaemonClient as HostClient,
-} from "@iYusho/client/internal/daemon-client";
-import type { SessionOutboundMessage } from "@iYusho/protocol/messages";
+} from "@getpaseo/client/internal/daemon-client";
+import type { SessionOutboundMessage } from "@getpaseo/protocol/messages";
 import { describe, expect, test } from "vitest";
 import { withTimeout } from "../../utils/promise-timeout.js";
 import { DaemonClient } from "../test-utils/daemon-client.js";
@@ -34,7 +34,7 @@ import {
   openClientSecureChannel,
   type SecureChannel,
   type Transport,
-} from "@iYusho/relay/e2ee";
+} from "@getpaseo/relay/e2ee";
 import {
   deriveSharedKey,
   decrypt,
@@ -42,10 +42,10 @@ import {
   exportPublicKey,
   generateKeyPair,
   importPublicKey,
-} from "@iYusho/relay";
-import { buildRelayWebSocketUrl } from "@iYusho/protocol/daemon-endpoints";
-import { ConnectionOfferSchema } from "@iYusho/protocol/connection-offer";
-import { WSOutboundMessageSchema } from "@iYusho/protocol/messages";
+} from "@getpaseo/relay";
+import { buildRelayWebSocketUrl } from "@getpaseo/protocol/daemon-endpoints";
+import { ConnectionOfferSchema } from "@getpaseo/protocol/connection-offer";
+import { WSOutboundMessageSchema } from "@getpaseo/protocol/messages";
 
 const nodeMajor = Number((process.versions.node ?? "0").split(".")[0] ?? "0");
 const shouldRunRelayE2e = process.env.FORCE_RELAY_E2E === "1" || nodeMajor < 25;

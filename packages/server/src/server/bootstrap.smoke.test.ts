@@ -1917,8 +1917,8 @@ process.on("SIGTERM", () => {
   );
   await writeFile(
     path.join(pluginDirectory, "index.server.ts"),
-    `import { runAcpProvider } from "@iYusho/plugin/server/acp";
-import type { ProviderRegistration } from "@iYusho/plugin/server/provider";
+    `import { runAcpProvider } from "@getpaseo/plugin/server/acp";
+import type { ProviderRegistration } from "@getpaseo/plugin/server/provider";
 
 const provider: ProviderRegistration = runAcpProvider({
   id: ${JSON.stringify(providerId)},

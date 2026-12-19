@@ -3,7 +3,7 @@ import {
   spawnProcess as spawnCli,
   execCommand as execCli,
   type SpawnProcessOptions as CliSpawnOptions,
-} from "@iYusho/plugin/server";
+} from "@getpaseo/plugin/server";
 import {
   createExternalCommandProcessEnv,
   createPaseoInternalEnv,

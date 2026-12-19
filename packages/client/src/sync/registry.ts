@@ -7,7 +7,7 @@ import type {
   SyncResponsePayload,
   SyncStreamDescriptor,
   SyncUpdatePayload,
-} from "@iYusho/protocol/sync/descriptor";
+} from "@getpaseo/protocol/sync/descriptor";
 import type { OwnedSubscription } from "../connection/owned.js";
 import { type CollectionState, createCollectionReducer } from "./collection-reducer.js";
 import type { SyncReducer } from "./reducer.js";

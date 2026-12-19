@@ -1,12 +1,12 @@
 import { expect, test } from "vitest";
 import { z } from "zod";
-import { createPaseoApi } from "@iYusho/client";
-import { DaemonClient } from "@iYusho/client/internal/daemon-client";
+import { createPaseoApi } from "@getpaseo/client";
+import { DaemonClient } from "@getpaseo/client/internal/daemon-client";
 import {
   defineAgentTool,
   type PluginNotificationSendInput,
   type PluginNotifications,
-} from "@iYusho/plugin/server";
+} from "@getpaseo/plugin/server";
 import { PluginAgentTools, serializeAgentTool } from "./agent-tools.js";
 import { serializePaseoToolInputParameters } from "../agent/tools/paseo-tool-serialization.js";
 

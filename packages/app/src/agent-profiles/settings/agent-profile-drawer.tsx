@@ -8,7 +8,7 @@ import MoreVertical from "lucide-react-native/icons/ellipsis-vertical";
 import Trash2 from "lucide-react-native/icons/trash";
 import X from "lucide-react-native/icons/x";
 import { StyleSheet, withUnistyles } from "react-native-unistyles";
-import type { AgentProfile } from "@iYusho/protocol/messages";
+import type { AgentProfile } from "@getpaseo/protocol/messages";
 import { TitlebarDragSurface } from "@/components/desktop/titlebar-drag-surface";
 import { Button } from "@/components/ui/button";
 import { DismissBackdrop } from "@/components/ui/dismiss-backdrop";

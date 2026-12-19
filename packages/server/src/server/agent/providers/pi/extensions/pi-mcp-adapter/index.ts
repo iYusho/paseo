@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { parseMcpToolName } from "@iYusho/protocol/mcp-tool-name";
+import { parseMcpToolName } from "@getpaseo/protocol/mcp-tool-name";
 import type { McpToolIdentity } from "../../../../agent-sdk-types.js";
 import type { PiExtension, PiExtensionToolCall, PiExtensionToolMapping } from "../contract.js";
 

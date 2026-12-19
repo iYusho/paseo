@@ -3,7 +3,7 @@ import type {
   PluginUpdateResult,
   PluginUpdateSelection,
   PluginUpdateProposal,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 
 interface UpdateClient {
   previewPluginUpdates(input: {

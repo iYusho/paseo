@@ -52,8 +52,8 @@ import type {
   AgentMode,
   AgentModelDefinition,
   AgentProvider,
-} from "@iYusho/protocol/agent-types";
-import type { AgentProviderDefinition } from "@iYusho/protocol/provider-manifest";
+} from "@getpaseo/protocol/agent-types";
+import type { AgentProviderDefinition } from "@getpaseo/protocol/provider-manifest";
 import {
   getAgentControlHintKey,
   resolveAgentModelSelection,

@@ -5,7 +5,7 @@ import {
   type NotificationKind,
   type NotificationPreferences,
   type NotificationPreferencesInput,
-} from "@iYusho/protocol/notification-preferences";
+} from "@getpaseo/protocol/notification-preferences";
 
 import { PushService, type PushPayload } from "./push-service.js";
 import { PushTokenStore } from "./token-store.js";

@@ -2,7 +2,7 @@ import { createInstance } from "i18next";
 import { renderToStaticMarkup } from "react-dom/server";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import { describe, expect, it } from "vitest";
-import type { PluginListing } from "@iYusho/protocol/plugin-registry";
+import type { PluginListing } from "@getpaseo/protocol/plugin-registry";
 import { en } from "@/i18n/resources/en";
 import { zhCN } from "@/i18n/resources/zh-CN";
 import { DetailsCard } from "./plugin-sidebar";

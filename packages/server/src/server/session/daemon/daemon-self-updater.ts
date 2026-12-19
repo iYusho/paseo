@@ -1,5 +1,5 @@
-import { getErrorMessage } from "@iYusho/protocol/error-utils";
-import { isNightlyVersion } from "@iYusho/protocol/release-track";
+import { getErrorMessage } from "@getpaseo/protocol/error-utils";
+import { isNightlyVersion } from "@getpaseo/protocol/release-track";
 import {
   daemonInstallOriginRuntime,
   resolveNpmGlobalPrefix,

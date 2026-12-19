@@ -1,4 +1,4 @@
-import type { TailscaleStatus } from "@iYusho/protocol/messages";
+import type { TailscaleStatus } from "@getpaseo/protocol/messages";
 import type { TFunction } from "i18next";
 
 /** The line under the Tailscale label for each state the host reports, most specific first. */

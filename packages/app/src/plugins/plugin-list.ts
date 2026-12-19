@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import type { PluginListItem } from "@iYusho/protocol/messages";
+import type { PluginListItem } from "@getpaseo/protocol/messages";
 import { useFetchQueries, useFetchQuery } from "@/data/query";
 import { useHostFeature, useHostFeatureMap } from "@/runtime/host-features";
 import {

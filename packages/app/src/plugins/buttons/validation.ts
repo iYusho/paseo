@@ -1,9 +1,9 @@
-import type { PluginText } from "@iYusho/plugin/client";
+import type { PluginText } from "@getpaseo/plugin/client";
 import type {
   PluginButton as SDKPluginButton,
   PluginButtonBehavior as SDKPluginButtonBehavior,
   PluginButtonIcon,
-} from "@iYusho/plugin/client";
+} from "@getpaseo/plugin/client";
 
 type PluginButton = SDKPluginButton<PluginText>;
 type PluginButtonBehavior = SDKPluginButtonBehavior<PluginText>;

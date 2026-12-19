@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { createServer } from "node:http";
 import { once } from "node:events";
 import { afterEach, expect, test, vi } from "vitest";
-import { UsageReportChangedStatusPayloadSchema } from "@iYusho/protocol/messages";
+import { UsageReportChangedStatusPayloadSchema } from "@getpaseo/protocol/messages";
 import type {
   AgentClient,
   AgentSession,

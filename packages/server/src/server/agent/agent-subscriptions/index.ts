@@ -1,7 +1,7 @@
 import { setTimeout as pause } from "node:timers/promises";
 import type { Logger } from "pino";
-import type { AgentSnapshotPayload } from "@iYusho/protocol/messages";
-import { getParentAddressFromLabels } from "@iYusho/protocol/agent-labels";
+import type { AgentSnapshotPayload } from "@getpaseo/protocol/messages";
+import { getParentAddressFromLabels } from "@getpaseo/protocol/agent-labels";
 
 type AgentStatus = AgentSnapshotPayload["status"];
 import type {

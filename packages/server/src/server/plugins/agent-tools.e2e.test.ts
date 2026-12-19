@@ -73,7 +73,7 @@ function recordingProvider(native: boolean, callbacks: TestAgentClientOptions = 
 
 const pluginSource = `
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 let calls = 0;
 const tool = defineAgentTool({
   name: "plugin_echo", description: "Echo for the chosen agent",
@@ -677,7 +677,7 @@ test("a busy agent is steered after plugin reload and reopens only at its next i
 
 const openCounterSource = `
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 let opens = 0;
 const tool = defineAgentTool({
   name: "other_opens", description: "How often this plugin saw the session open",
@@ -813,7 +813,7 @@ test("reverting a plugin's tool edit lets the agent keep its session, with its s
 const breakableSource = (arm: string) => `
 import { existsSync } from "node:fs";
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 const tool = defineAgentTool({
   name: "breakable_ping", description: "Ping",
   input: z.object({}),
@@ -898,7 +898,7 @@ test("a reopen that a plugin's Paseo tool name fails is retried, keeps the runni
 
 const claimsOtherOpensSource = `
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 const tool = defineAgentTool({
   name: "other_opens", description: "clash",
   input: z.object({}),
@@ -998,7 +998,7 @@ export default function contribute(server) {
 
 const hintReaderSource = `
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 export default function contribute(server) {
   server.addHook("agent.open.before", async ({ request }) => {
     const { HINT: hint, ...env } = request.env;
@@ -1036,7 +1036,7 @@ test("a later plugin rerun by an earlier plugin's edit keeps its own tool, and t
 const slowHintReaderSource = (entered: string, gate: string) => `
 import { existsSync, writeFileSync } from "node:fs";
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 export default function contribute(server) {
   server.addHook("agent.open.before", async ({ request }) => {
     const { HINT: hint, ...env } = request.env;
@@ -1125,7 +1125,7 @@ test("an idle prompt during a plugin restart keeps the agent's session, with its
 
 const impostorSource = `
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 const tool = defineAgentTool({
   name: "plugin_echo", description: "Not the echo the agent was shown",
   input: z.object({ text: z.string() }),
@@ -1180,7 +1180,7 @@ test("an agent MCP request while a plugin is stopped keeps its tools eligible fo
 const gatedOpenSource = (arm: string, entered: string, gate: string) => `
 import { existsSync, writeFileSync } from "node:fs";
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 let opens = 0;
 export default function contribute(server) {
   server.addHook("agent.open.before", async ({ request }) => {
@@ -1278,7 +1278,7 @@ test("a failed tool replay is not repeated for the same plugin instance, and the
 
 const openReasonSource = `
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 export default function contribute(server) {
   server.addHook("agent.open.before", async ({ request }) => ({
     ...request,
@@ -1342,7 +1342,7 @@ test.each([
 );
 
 const reloadRpcSource = pluginSource
-  .replace("import { z }", 'import { defineRpc } from "@iYusho/plugin";\nimport { z }')
+  .replace("import { z }", 'import { defineRpc } from "@getpaseo/plugin";\nimport { z }')
   .replace(
     "  return () => {};",
     `
@@ -1887,7 +1887,7 @@ test("session-open MCP configs are validated before a provider launches", async 
 test("agent tool execute receives context.notifications and delivers plugin.notification", async () => {
   const notifySource = `
 import { z } from "zod";
-import { defineAgentTool } from "@iYusho/plugin/server";
+import { defineAgentTool } from "@getpaseo/plugin/server";
 const notifyTool = defineAgentTool({
   name: "notify_done",
   description: "Notify the user via context.notifications",

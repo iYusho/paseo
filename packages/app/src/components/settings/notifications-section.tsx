@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import { normalizeNotificationPreferences } from "@iYusho/protocol/notification-preferences";
+import { normalizeNotificationPreferences } from "@getpaseo/protocol/notification-preferences";
 import { SettingsCard, SettingsRow, SettingsSection } from "@/components/settings";
 import {
   collectNotificationPlugins,

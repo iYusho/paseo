@@ -37,7 +37,7 @@ extraResources:
     to: editor-target-icons
 publish:
   provider: github
-  owner: iYusho
+  owner: getpaseo
   repo: paseo
 mac:
   artifactName: "Paseo-${version}-${arch}.${ext}"

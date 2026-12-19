@@ -1,4 +1,4 @@
-import type { WorkspaceRowBadgeProps } from "@iYusho/plugin/client/ui";
+import type { WorkspaceRowBadgeProps } from "@getpaseo/plugin/client/ui";
 import { createContext, useCallback, useContext, useMemo } from "react";
 import { withUnistyles } from "react-native-unistyles";
 import {

@@ -1,8 +1,8 @@
 import { validateWorktreePath } from "../../utils/worktree-path.js";
-import type { PluginHookPayload } from "@iYusho/plugin/server";
+import type { PluginHookPayload } from "@getpaseo/plugin/server";
 import type { PluginLifecycleBeforeName, PluginWireBeforeRequests } from "./lifecycle/index.js";
 import { SessionAttachments, type SessionOpenPlugin } from "./session-attachments.js";
-import type { UsageScope } from "@iYusho/plugin/server/usage";
+import type { UsageScope } from "@getpaseo/plugin/server/usage";
 import {
   ProviderInspectionSchema,
   ProviderUpdateCheckSchema,
@@ -17,7 +17,7 @@ import {
   type ProviderUpdateCheckContext,
   type ProviderStatus,
   type ProviderStatusRequest,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 import type {
   PluginHookEvents,
   PluginHookAgent,
@@ -28,7 +28,7 @@ import type {
   TunnelEvent,
   TunnelProviderStatus,
   TunnelTarget,
-} from "@iYusho/plugin/server";
+} from "@getpaseo/plugin/server";
 import { z } from "zod";
 import { validateBeforeRequest, validateBeforeResult } from "./lifecycle/index.js";
 import { fork } from "node:child_process";
@@ -44,10 +44,10 @@ import {
   type ProviderConnection,
   type ProviderEvent,
   type ProviderInput,
-} from "@iYusho/plugin/server/provider";
-import type { PluginLogEntry } from "@iYusho/protocol/messages";
+} from "@getpaseo/plugin/server/provider";
+import type { PluginLogEntry } from "@getpaseo/protocol/messages";
 import { compileDirectoryPlugin } from "./compiler.js";
-import type { PluginRequirements } from "@iYusho/protocol/messages";
+import type { PluginRequirements } from "@getpaseo/protocol/messages";
 import type {
   PluginProcessMessage,
   PluginProcessRequest,

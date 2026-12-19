@@ -1,5 +1,5 @@
-import { forgeWebHost } from "@iYusho/protocol/git-remote";
-import type { ForgeWeb } from "@iYusho/protocol/messages";
+import { forgeWebHost } from "@getpaseo/protocol/git-remote";
+import type { ForgeWeb } from "@getpaseo/protocol/messages";
 import type { ForgeResolution } from "../services/forge-resolver.js";
 
 // A failed reference-repository lookup (signed out, network down, rate limit) is retried after this long.

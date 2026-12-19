@@ -1,9 +1,9 @@
-import type { ProviderOptions } from "@iYusho/protocol/agent-types";
-import { parseMcpToolName } from "@iYusho/protocol/mcp-tool-name";
+import type { ProviderOptions } from "@getpaseo/protocol/agent-types";
+import { parseMcpToolName } from "@getpaseo/protocol/mcp-tool-name";
 import {
   createBoundedNdJsonStream,
   type ProviderStreamLimitError,
-} from "@iYusho/protocol/provider-line-reader";
+} from "@getpaseo/protocol/provider-line-reader";
 import { ACPProviderOptionsSchema } from "./acp-options.js";
 import { applyProviderOptionsPatch } from "../option-controls.js";
 import { assertChangesAreLive } from "../provider-options.js";
@@ -16,7 +16,7 @@ import path from "node:path";
 import { Readable, Writable } from "node:stream";
 import { setImmediate } from "node:timers/promises";
 
-import type { ProviderCatalogRefreshMode } from "@iYusho/plugin/server/provider";
+import type { ProviderCatalogRefreshMode } from "@getpaseo/plugin/server/provider";
 import { resolveDaemonVersion } from "../../daemon-version.js";
 import { terminateWithTreeKill } from "../../../utils/tree-kill.js";
 import type { ProcessTerminator } from "../../../utils/tree-kill.js";

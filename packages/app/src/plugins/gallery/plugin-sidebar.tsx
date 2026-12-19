@@ -3,14 +3,14 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Text, View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
-import type { PluginListItem } from "@iYusho/protocol/messages";
+import type { PluginListItem } from "@getpaseo/protocol/messages";
 import {
   pluginFundingLinks,
   pluginSafeHttpsUrl,
   type PluginListing,
   type PluginListingDetail,
-} from "@iYusho/protocol/plugin-registry";
-import { formatPluginInstallation } from "@iYusho/protocol/plugin-source-reference";
+} from "@getpaseo/protocol/plugin-registry";
+import { formatPluginInstallation } from "@getpaseo/protocol/plugin-source-reference";
 import { SettingsCard } from "@/components/settings";
 import { ExternalLink } from "@/components/ui/external-link";
 import { FundingButton } from "./funding-button";

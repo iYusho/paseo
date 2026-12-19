@@ -1,9 +1,9 @@
-import { encodeHostRouteFrame, type HostRouteFrame } from "@iYusho/protocol/binary-frames/index";
+import { encodeHostRouteFrame, type HostRouteFrame } from "@getpaseo/protocol/binary-frames/index";
 import type {
   SessionInboundMessage,
   SessionOutboundMessage,
   DaemonPermission,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { ConnectedHosts, HostError, type HostActor } from "./index.js";
 import type { SessionDelivery } from "../session/owned-subscriptions/index.js";
 

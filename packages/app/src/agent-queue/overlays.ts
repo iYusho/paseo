@@ -3,7 +3,7 @@ import {
   type CollectionState,
   type PaseoAgentQueueItem,
   type SyncOptimisticHandle,
-} from "@iYusho/client";
+} from "@getpaseo/client";
 import type { SyncClient } from "@/sync";
 
 type QueueCollectionState = CollectionState<PaseoAgentQueueItem, { held: boolean }>;

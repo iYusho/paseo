@@ -2,7 +2,7 @@ import {
   compareMatchScores,
   scoreTextFields,
   type MatchScore,
-} from "@iYusho/protocol/search/text-match";
+} from "@getpaseo/protocol/search/text-match";
 import type { SearchBatches, SearchHit, SearchSource } from "@/search";
 import { onOnlineHostFeaturesChange, selectHostFeature } from "@/runtime/host-features";
 import { getHostRuntimeStore } from "@/runtime/host-runtime";

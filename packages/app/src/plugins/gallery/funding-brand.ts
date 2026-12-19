@@ -2,7 +2,7 @@ import type { TFunction } from "i18next";
 import type {
   KnownPluginFundingPlatform,
   ResolvedPluginFundingLink,
-} from "@iYusho/protocol/plugin-registry";
+} from "@getpaseo/protocol/plugin-registry";
 
 export interface FundingBrandPalette {
   icon: string;

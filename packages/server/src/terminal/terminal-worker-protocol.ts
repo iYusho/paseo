@@ -1,6 +1,6 @@
 import type { TerminalExitInfo, ServerMessage, ClientMessage } from "./terminal.js";
 import type { TerminalReplayEvent, TerminalReplayOptions } from "./terminal-replay.js";
-import type { TerminalDefaultColors } from "@iYusho/protocol/messages";
+import type { TerminalDefaultColors } from "@getpaseo/protocol/messages";
 export interface WorkerTerminalState {
   createdAt?: string;
   rows: number;
@@ -10,7 +10,7 @@ export interface WorkerTerminalState {
   /** COMPAT(terminal-worker-v6-drain): v7; v6 draining workers omit this, remove when bumping to v8. */
   defaultColors?: TerminalDefaultColors;
 }
-import type { TerminalActivity, TerminalActivityState } from "@iYusho/protocol/terminal-activity";
+import type { TerminalActivity, TerminalActivityState } from "@getpaseo/protocol/terminal-activity";
 import type { CaptureTerminalLinesResult } from "./terminal-capture.js";
 
 export interface WorkerTerminalInfo {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defineSettings } from "@iYusho/plugin";
+import { defineSettings } from "@getpaseo/plugin";
 import { z } from "zod";
 import { createDeviceSettings } from "./device";
 

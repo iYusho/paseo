@@ -4,8 +4,8 @@ import type {
   PluginOpenScreenInput,
   PluginScreenProps,
   PluginWorkspacePanelProps,
-} from "@iYusho/plugin/client";
-import { PluginTranslationRuntime } from "@iYusho/plugin/client/host";
+} from "@getpaseo/plugin/client";
+import { PluginTranslationRuntime } from "@getpaseo/plugin/client/host";
 import { QueryClient } from "@tanstack/react-query";
 import { afterEach, describe, expect, it } from "vitest";
 import type { BuiltinFilePanelProps } from "@/file-panels/panels";

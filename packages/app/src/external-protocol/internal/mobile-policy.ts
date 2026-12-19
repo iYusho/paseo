@@ -6,7 +6,7 @@ import {
   type ExternalProtocolPolicy,
   type ExternalProtocolPromptResult,
   type ExternalProtocolStorage,
-} from "@iYusho/protocol/external-protocol-policy";
+} from "@getpaseo/protocol/external-protocol-policy";
 
 export const MOBILE_EXTERNAL_PROTOCOLS_STORAGE_KEY = "@paseo:external-protocols";
 

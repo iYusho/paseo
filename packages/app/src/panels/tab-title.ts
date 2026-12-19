@@ -1,4 +1,4 @@
-import type { ListTerminalsResponse } from "@iYusho/protocol/messages";
+import type { ListTerminalsResponse } from "@getpaseo/protocol/messages";
 import { queryClient } from "@/data/query-client";
 import { useBrowserStore } from "@/desktop/browser/store";
 import type { CheckoutPrStatusPayload } from "@/git/pr-status";

@@ -1,5 +1,5 @@
-import { runAcpProvider } from "@iYusho/plugin/server/acp";
-import type { ProviderRegistration } from "@iYusho/plugin/server/provider";
+import { runAcpProvider } from "@getpaseo/plugin/server/acp";
+import type { ProviderRegistration } from "@getpaseo/plugin/server/provider";
 import { gooseModels } from "./models.js";
 
 export function createGooseProvider(): ProviderRegistration {

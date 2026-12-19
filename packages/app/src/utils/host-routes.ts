@@ -1,9 +1,9 @@
 import { Buffer } from "buffer";
-import { buildAgentDeepLinkRoute } from "@iYusho/protocol/agent-deep-link";
+import { buildAgentDeepLinkRoute } from "@getpaseo/protocol/agent-deep-link";
 import {
   INTERNAL_SETTINGS_SECTION_SLUGS,
   type InternalSettingsSectionSlug,
-} from "@iYusho/protocol/internal-link";
+} from "@getpaseo/protocol/internal-link";
 
 type NullableString = string | null | undefined;
 const BASE64_WORKSPACE_ID_PREFIX = "b64_";

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import {
   normalizeLoopbackToLocalhost,
   parseConnectionUri,
-} from "@iYusho/protocol/daemon-endpoints";
+} from "@getpaseo/protocol/daemon-endpoints";
 
 const FILE_NAME = "local-credential";
 

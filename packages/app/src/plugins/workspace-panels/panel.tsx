@@ -4,8 +4,8 @@ import type {
   PluginHostProps,
   PluginPanelTargetParams,
   PluginWorkspacePanelProps,
-} from "@iYusho/plugin/client";
-import type { PluginTheme } from "@iYusho/plugin";
+} from "@getpaseo/plugin/client";
+import type { PluginTheme } from "@getpaseo/plugin";
 import CircleAlert from "lucide-react-native/icons/circle-alert";
 import { useMemo } from "react";
 import { Text, View } from "react-native";

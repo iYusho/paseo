@@ -1,4 +1,4 @@
-import type { PaseoInternalLinkTarget } from "@iYusho/protocol/internal-link";
+import type { PaseoInternalLinkTarget } from "@getpaseo/protocol/internal-link";
 import { describe, expect, it, vi } from "vitest";
 import { createLinkOpener, openExternalUrl } from "./open-external-url";
 

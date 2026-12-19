@@ -1,4 +1,4 @@
-import type { DaemonHelloRejection } from "@iYusho/client/internal/daemon-client";
+import type { DaemonHelloRejection } from "@getpaseo/client/internal/daemon-client";
 import { Text, View } from "react-native";
 import ArrowLeftToLine from "lucide-react-native/icons/arrow-left-to-line";
 import RotateCw from "lucide-react-native/icons/rotate-cw";

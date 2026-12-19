@@ -13,16 +13,16 @@ import {
   type ProviderSwitchContextSummary,
   type ProviderSwitchTimelineItem,
   type ToolPolicy,
-} from "@iYusho/protocol/agent-types";
-import type { AgentMessage } from "@iYusho/protocol/agent-message";
-import type { AgentAttachment, ProviderInstallationInspection } from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/agent-types";
+import type { AgentMessage } from "@getpaseo/protocol/agent-message";
+import type { AgentAttachment, ProviderInstallationInspection } from "@getpaseo/protocol/messages";
 import type {
   ProviderCatalogRefreshMode,
   ProviderInspection,
   ProviderUpdateCheck,
   ProviderUpdateReport,
   ProviderUpdateResult,
-} from "@iYusho/plugin/server/provider";
+} from "@getpaseo/plugin/server/provider";
 import type { PaseoToolCatalog } from "./tools/types.js";
 
 export { AGENT_MODE_PERMISSION_TIERS };
@@ -551,8 +551,8 @@ export type AgentStreamEvent =
       provider: AgentProvider;
       /** The usage source whose report the windows belong to. */
       sourceId: string;
-      windows: import("@iYusho/plugin/server/usage").UsageWindow[];
-      balances?: import("@iYusho/plugin/server/usage").UsageBalance[];
+      windows: import("@getpaseo/plugin/server/usage").UsageWindow[];
+      balances?: import("@getpaseo/plugin/server/usage").UsageBalance[];
       planLabel?: string;
     };
 
@@ -832,7 +832,7 @@ export interface AgentPermissionResult {
 }
 
 export interface AgentUsageSession {
-  launch?: import("@iYusho/plugin/server/provider").ProviderLaunch;
+  launch?: import("@getpaseo/plugin/server/provider").ProviderLaunch;
   provider: string;
   model?: string;
   env: Record<string, string>;
@@ -850,7 +850,7 @@ export interface ProviderUsageEnvironment {
   /** Keys explicitly configured in the provider's own `env` override, when known. */
   configuredEnvKeys?: readonly string[];
   /** Resolved command/args for the provider, used daemon-side to suppress wrapper disk fallback. */
-  launch?: Pick<import("@iYusho/plugin/server/provider").ProviderLaunch, "command" | "args">;
+  launch?: Pick<import("@getpaseo/plugin/server/provider").ProviderLaunch, "command" | "args">;
 }
 
 export interface AgentSession {
@@ -1032,7 +1032,7 @@ export interface AgentClient {
   nativeSessionStoreKey?(): string;
 
   resolveUsageLaunch?(): Promise<
-    import("@iYusho/plugin/server/provider").ProviderLaunch | undefined
+    import("@getpaseo/plugin/server/provider").ProviderLaunch | undefined
   >;
   readonly provider: AgentProvider;
   readonly capabilities: AgentCapabilityFlags;

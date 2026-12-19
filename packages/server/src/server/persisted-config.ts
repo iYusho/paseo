@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { PluginRegistriesSchema } from "@iYusho/protocol/plugin-registry";
+import { PluginRegistriesSchema } from "@getpaseo/protocol/plugin-registry";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
@@ -16,11 +16,11 @@ import {
   writePrivateFileAtomic,
   writePrivateFileAtomicSync,
 } from "./private-files.js";
-import { AgentProfileSchema, AgentSkillSelectionSchema } from "@iYusho/protocol/agent-profile";
-import { DirectoryPluginSourceSchema, PluginIdSchema } from "@iYusho/protocol/plugin-config";
-import { TerminalProfileSchema } from "@iYusho/protocol/terminal-profile";
-import { DaemonPermissionSchema } from "@iYusho/protocol/daemon-permissions";
-import { PaseoServicePortAllocationSchema } from "@iYusho/protocol/paseo-config-schema";
+import { AgentProfileSchema, AgentSkillSelectionSchema } from "@getpaseo/protocol/agent-profile";
+import { DirectoryPluginSourceSchema, PluginIdSchema } from "@getpaseo/protocol/plugin-config";
+import { TerminalProfileSchema } from "@getpaseo/protocol/terminal-profile";
+import { DaemonPermissionSchema } from "@getpaseo/protocol/daemon-permissions";
+import { PaseoServicePortAllocationSchema } from "@getpaseo/protocol/paseo-config-schema";
 
 // config.json rejects unknown keys so a typo fails at load. The shapes it shares with the
 // protocol are wire schemas there, which ignore unknown keys, so tighten them here.

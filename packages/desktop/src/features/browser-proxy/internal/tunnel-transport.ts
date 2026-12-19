@@ -3,11 +3,11 @@ import {
   type DaemonTransport,
   type HostTransportOptions,
   type HostTransportSpec,
-} from "@iYusho/client/node/lean";
+} from "@getpaseo/client/node/lean";
 import {
   WSTunnelHandshakeResponseSchema,
   type WSTunnelHandshakeResponse,
-} from "@iYusho/protocol/messages";
+} from "@getpaseo/protocol/messages";
 import { buildSshSpawnEnv } from "../../../daemon/ssh-proxy.js";
 
 export interface TunnelReadyLimits {

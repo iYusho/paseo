@@ -14,20 +14,20 @@ import {
   resolveAdapter,
   withLegacyProfileFeatureValues,
 } from "./agent/option-controls.js";
-import type { AgentProfile } from "@iYusho/protocol/agent-profile";
+import type { AgentProfile } from "@getpaseo/protocol/agent-profile";
 import {
   MutableDaemonConfigSchema,
   MutableDaemonConfigPatchSchema,
-} from "@iYusho/protocol/messages";
-import type { AgentSkillSelection } from "@iYusho/protocol/messages";
-import type { SpeechSettingsPatch } from "@iYusho/protocol/speech/rpc-schemas";
+} from "@getpaseo/protocol/messages";
+import type { AgentSkillSelection } from "@getpaseo/protocol/messages";
+import type { SpeechSettingsPatch } from "@getpaseo/protocol/speech/rpc-schemas";
 import { mergeSpeechSettingsPatch, type SpeechSettingsOwner } from "./speech/speech-settings.js";
 import { resolveDaemonToolsFromMutableConfig } from "./tools-config.js";
 
-export type { MutableDaemonConfig, MutableDaemonConfigPatch } from "@iYusho/protocol/messages";
+export type { MutableDaemonConfig, MutableDaemonConfigPatch } from "@getpaseo/protocol/messages";
 
-type MutableDaemonConfig = import("@iYusho/protocol/messages").MutableDaemonConfig;
-type MutableDaemonConfigPatch = import("@iYusho/protocol/messages").MutableDaemonConfigPatch;
+type MutableDaemonConfig = import("@getpaseo/protocol/messages").MutableDaemonConfig;
+type MutableDaemonConfigPatch = import("@getpaseo/protocol/messages").MutableDaemonConfigPatch;
 type ProviderOverride = import("./agent/provider-launch-config.js").ProviderOverride;
 
 interface SupportedMutableConfigPatch {
