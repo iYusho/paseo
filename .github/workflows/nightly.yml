@@ -146,7 +146,7 @@ jobs:
         id: upload_state
         if: steps.mode.outputs.publish == 'true' && steps.plan.outputs.action == 'build' && contains(format(' {0} ', steps.plan.outputs.platforms), ' ios ')
         continue-on-error: true
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nightly-state-${{ github.run_id }}-${{ github.run_attempt }}
           path: nightly/nightly.json
@@ -410,7 +410,7 @@ jobs:
 
       - name: Upload macOS GPUI artifact
         id: upload_macos
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: gpui-macos-arm64-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/gpui-experimental-macos-arm64
@@ -524,7 +524,7 @@ jobs:
 
       - name: Upload Linux GPUI artifact
         id: upload_linux
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: gpui-linux-x64-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/gpui-experimental-linux-x64
