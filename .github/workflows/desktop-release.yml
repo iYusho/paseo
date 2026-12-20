@@ -215,7 +215,9 @@ jobs:
           build_args+=("-c.publish.channel=$RELEASE_CHANNEL")
           if [[ -z "${CSC_LINK:-}" ]]; then
             export CSC_IDENTITY_AUTO_DISCOVERY=false
+            export PASEO_DESKTOP_SMOKE="0"
             build_args+=("-c.mac.identity=null")
+            build_args+=("-c.mac.hardenedRuntime=false")
           fi
           if [[ -z "${APPLE_ID:-}" && -z "${APPLE_API_KEY:-}" ]]; then
             build_args+=("-c.mac.notarize=false")
@@ -359,6 +361,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EP_GH_IGNORE_TIME: true
+          NODE_OPTIONS: --max-old-space-size=6144
           PASEO_DESKTOP_SMOKE: "1"
           PASEO_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
         run: |
@@ -498,6 +501,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EP_GH_IGNORE_TIME: true
+          NODE_OPTIONS: --max-old-space-size=6144
           PASEO_DESKTOP_SMOKE: "1"
           PASEO_DESKTOP_SMOKE_ARTIFACT_DIR: ${{ runner.temp }}/desktop-smoke
         run: |

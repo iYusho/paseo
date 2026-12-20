@@ -161,12 +161,30 @@ jobs:
           fs.writeFileSync(easPath, `${JSON.stringify(eas, null, 2)}\n`);
           NODE
 
+      - name: Free disk space for Android build
+        shell: bash
+        run: |
+          df -h
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /opt/ghc \
+            /usr/local/.ghcup \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/boost \
+            /usr/share/swift \
+            /usr/local/julia* \
+            /root/.npm \
+            "$HOME/.npm" \
+            || true
+          df -h
+
       - name: Build Android APK locally
         id: artifact
         shell: bash
         run: |
           set -euo pipefail
 
+          export NODE_OPTIONS="--max-old-space-size=6144"
           export JAVA_HOME="${JAVA_HOME_17_X64:-$JAVA_HOME}"
           export PATH="$JAVA_HOME/bin:$PATH"
           export APP_VARIANT=production
