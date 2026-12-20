@@ -339,3 +339,57 @@ test.each(["user:@", ":secret@", "user:secret@"])(
     expect(authorizations).toEqual([expected, expected]);
   },
 );
+
+test("PASEO_* proxy variables work independently and override standard proxy variables", async () => {
+  const paseoProxy = await proxy();
+  const standardProxy = await proxy();
+
+  initializeEnvironmentProxy({ PASEO_HTTPS_PROXY: paseoProxy.url });
+  await expect(
+    fetch("https://vendor.invalid/", { signal: AbortSignal.timeout(500) }),
+  ).rejects.toThrow();
+  const directWs = new WebSocket("wss://vendor.invalid", {
+    agent: webSocketProxyAgent("wss://vendor.invalid"),
+  });
+  await once(directWs, "error");
+  expect(
+    paseoProxy.tunnels.filter((host) => host === "vendor.invalid:443").length,
+  ).toBeGreaterThanOrEqual(2);
+
+  initializeEnvironmentProxy({
+    PASEO_HTTP_PROXY: paseoProxy.url,
+    PASEO_HTTPS_PROXY: paseoProxy.url,
+    PASEO_NO_PROXY: "",
+    HTTP_PROXY: standardProxy.url,
+    HTTPS_PROXY: standardProxy.url,
+    NO_PROXY: "*",
+  });
+  expect(webSocketProxyAgent("wss://override.invalid")).toBeDefined();
+  await expect(
+    fetch("https://override.invalid/", { signal: AbortSignal.timeout(500) }),
+  ).rejects.toThrow();
+  const overrideWs = new WebSocket("wss://override.invalid", {
+    agent: webSocketProxyAgent("wss://override.invalid"),
+  });
+  await once(overrideWs, "error");
+  expect(paseoProxy.tunnels).toContain("override.invalid:443");
+  expect(standardProxy.tunnels).toEqual([]);
+});
+
+test("invalid PASEO_HTTPS_PROXY is reported as ignored and Windows mixed-case PASEO_* works", async () => {
+  const recorder = await proxy();
+  expect(
+    initializeEnvironmentProxy({
+      PASEO_HTTPS_PROXY: "socks5://127.0.0.1:10022",
+      HTTPS_PROXY: recorder.url,
+    }),
+  ).toEqual(["PASEO_HTTPS_PROXY"]);
+  expect(webSocketProxyAgent("wss://vendor.invalid")).toBeDefined();
+
+  initializeEnvironmentProxy(
+    { Paseo_Https_Proxy: recorder.url, Paseo_No_Proxy: "bypass.invalid" },
+    "win32",
+  );
+  expect(webSocketProxyAgent("wss://bypass.invalid")).toBeUndefined();
+  expect(webSocketProxyAgent("wss://vendor.invalid")).toBeDefined();
+});

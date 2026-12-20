@@ -41,12 +41,29 @@ function readEnvironment(
       return undefined;
     }
   }
-  const httpProxy = proxy("http_proxy") ?? proxy("HTTP_PROXY") ?? "";
+  const pickValue = (...variables: string[]): string | undefined => {
+    for (const variable of variables) {
+      const value = values.get(variable);
+      if (value !== undefined) return value;
+    }
+    return undefined;
+  };
+  const pickProxy = (...variables: string[]): string | undefined => {
+    for (const variable of variables) {
+      const parsed = proxy(variable);
+      if (parsed !== undefined) return parsed;
+    }
+    return undefined;
+  };
+  const httpProxy =
+    pickProxy("PASEO_HTTP_PROXY", "paseo_http_proxy", "http_proxy", "HTTP_PROXY") ?? "";
   return {
     environment: {
       httpProxy,
-      httpsProxy: proxy("https_proxy") ?? proxy("HTTPS_PROXY") ?? httpProxy,
-      noProxy: values.get("no_proxy") ?? values.get("NO_PROXY") ?? "",
+      httpsProxy:
+        pickProxy("PASEO_HTTPS_PROXY", "paseo_https_proxy", "https_proxy", "HTTPS_PROXY") ??
+        httpProxy,
+      noProxy: pickValue("PASEO_NO_PROXY", "paseo_no_proxy", "no_proxy", "NO_PROXY") ?? "",
     },
     ignored,
   };
