@@ -707,20 +707,21 @@ async function tryResolveMergeBase(cwd: string, baseRef: string): Promise<string
 type FileStat = { additions: number; deletions: number; isBinary: boolean } | null;
 
 // Parsed patches need a stable wire format regardless of terminal presentation settings.
-export const GIT_PATCH_FORMAT_ARGS = [
-  "--no-ext-diff",
-  "--no-color",
-  "--src-prefix=a/",
-  "--dst-prefix=b/",
-] as const;
+export function buildGitPatchArgs(command: "diff" | "show", extra: string[]): string[] {
+  return [
+    "-c",
+    "diff.suppressBlankEmpty=false",
+    command,
+    "--no-ext-diff",
+    "--no-color",
+    "--src-prefix=a/",
+    "--dst-prefix=b/",
+    ...extra,
+  ];
+}
 
 function buildGitDiffArgs(args: { ignoreWhitespace?: boolean; extra: string[] }): string[] {
-  return [
-    "diff",
-    ...GIT_PATCH_FORMAT_ARGS,
-    ...(args.ignoreWhitespace ? ["-w"] : []),
-    ...args.extra,
-  ];
+  return buildGitPatchArgs("diff", [...(args.ignoreWhitespace ? ["-w"] : []), ...args.extra]);
 }
 
 const TRACKED_DIFF_NUMSTAT_MAX_BYTES = 2 * 1024 * 1024; // 2MB
@@ -1405,9 +1406,13 @@ export function parseWorktreeList(output: string): GitWorktreeEntry[] {
   return entries;
 }
 
+function localBranchRef(branchName: string): string {
+  return branchName.startsWith("refs/heads/") ? branchName : `refs/heads/${branchName}`;
+}
+
 async function getWorktreePathForBranch(cwd: string, branchName: string): Promise<string | null> {
   try {
-    const ref = branchName.startsWith("refs/heads/") ? branchName : `refs/heads/${branchName}`;
+    const ref = localBranchRef(branchName);
     const { stdout } = await runGitCommand(
       ["for-each-ref", "--format=%(refname)%00%(worktreepath)%00", ref],
       { cwd, envOverlay: READ_ONLY_GIT_ENV },
@@ -3464,6 +3469,7 @@ async function getCheckoutCommitRecords({
     "--diff-merges=first-parent",
     // Signature diagnostics would prefix the NUL-delimited commit header.
     "--no-show-signature",
+    "--no-relative",
     "-z",
     `--format=${COMMIT_LOG_FORMAT}`,
     "--raw",
@@ -3667,7 +3673,7 @@ export async function getCommitFileDiff({
   const oldPath = renames.get(path);
   const paths = oldPath === undefined ? [path] : [oldPath, path];
   const { stdout } = await runGitWithLiteralPaths(
-    ["show", sha, "--format=", "--diff-merges=first-parent", "-M", ...GIT_PATCH_FORMAT_ARGS],
+    buildGitPatchArgs("show", [sha, "--format=", "--diff-merges=first-parent", "-M"]),
     paths,
     {
       cwd: worktreeRoot,
@@ -5115,6 +5121,7 @@ export async function mergeToBase(
   const operationCwd = baseWorktree ?? currentWorktreeRoot;
   const isSameCheckout = resolve(operationCwd) === resolve(currentWorktreeRoot);
   const originalBranch = await getCurrentBranch(operationCwd);
+  const sourceRef = `refs/heads/${currentBranch}`;
   const mode = options.mode ?? "merge";
   try {
     await runGitCommand(["checkout", normalizedBaseRef], {
@@ -5122,7 +5129,7 @@ export async function mergeToBase(
       timeout: 120_000,
     });
     if (mode === "squash") {
-      await runGitCommand(["merge", "--squash", currentBranch], {
+      await runGitCommand(["merge", "--squash", sourceRef], {
         cwd: operationCwd,
         timeout: 120_000,
       });
@@ -5133,7 +5140,7 @@ export async function mergeToBase(
         timeout: 120_000,
       });
     } else {
-      await runGitCommand(["merge", currentBranch], { cwd: operationCwd, timeout: 120_000 });
+      await runGitCommand(["merge", sourceRef], { cwd: operationCwd, timeout: 120_000 });
     }
   } catch (error) {
     await detectAndThrowMergeToBaseConflict({
@@ -5331,7 +5338,7 @@ export async function pushCurrentBranch(
       });
       break;
     case "publish":
-      await runGitCommand(["push", "-u", target.remoteName, currentBranch], {
+      await runGitCommand(["push", "-u", target.remoteName, `refs/heads/${storedBranchName}`], {
         cwd,
         timeout: 120_000,
       });
@@ -5698,7 +5705,8 @@ export async function createPullRequest(
   // the forge resolver has already matched the origin remote to a forge. If the
   // adapter still fails after the push, retrying is safe — the non-force push
   // of the head branch is idempotent.
-  await runGitCommand(["push", "-u", "origin", head], { cwd, timeout: 120_000 });
+  const headRef = localBranchRef(head);
+  await runGitCommand(["push", "-u", "origin", headRef], { cwd, timeout: 120_000 });
 
   const result = await forgeService.createPullRequest({
     cwd,
