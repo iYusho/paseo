@@ -283,7 +283,7 @@ jobs:
       # sometimes serves them at under 100 kB/s, which turns a 1-minute step into 25 minutes.
       # Keep the downloaded .deb files in the Actions cache so apt installs them without the mirror.
       - name: Restore website browser system packages
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/website-browser-debs
           key: website-browser-debs-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -504,7 +504,7 @@ jobs:
 
       - name: Restore Metro transform cache
         if: ${{ runner.os == 'Linux' }}
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/metro-cache
           key: metro-cache-desktop-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/app/metro.config.cjs', 'packages/app/babel.config.js', 'packages/app/app.config.js') }}-${{ github.sha }}
@@ -601,7 +601,7 @@ jobs:
         run: npm run test --workspace=@getpaseo/app
 
       - name: Restore Metro transform cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/metro-cache
           key: metro-cache-web-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/app/metro.config.cjs', 'packages/app/babel.config.js', 'packages/app/app.config.js') }}-${{ github.sha }}
@@ -632,7 +632,7 @@ jobs:
           cache: "npm"
 
       - name: Restore Metro transform cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/metro-cache
           key: metro-cache-web-profiling-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/app/metro.config.cjs', 'packages/app/babel.config.js', 'packages/app/app.config.js') }}-${{ github.sha }}
@@ -716,7 +716,7 @@ jobs:
       # Their worker fixtures currently land on the last shard. A move costs a cold build.
       - name: Cache development Metro transforms
         if: env.PLAYWRIGHT_SHARD == '8/8'
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: /tmp/metro-cache
           key: metro-cache-dev-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/app/metro.config.cjs', 'packages/app/babel.config.js', 'packages/app/app.config.js') }}-${{ github.sha }}
