@@ -2,36 +2,19 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FileFind, FileFindModel } from "../find/index.web";
 import { Annotation, Compartment, EditorState, Transaction } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
-import { useHighlightEngine } from "@/utils/highlight-cache";
 import { getCM, vim } from "@replit/codemirror-vim";
-import type { WorkspaceFileLocation } from "@/workspace/file-open";
-import type { FileEditorModel } from "./model";
-import { editorBaseExtensions, editorTheme, type EditorVisualTheme } from "./extensions.web";
-
-interface FileEditorViewProps {
-  model: FileEditorModel;
-  filename: string;
-  location: WorkspaceFileLocation;
-  navigationRevision: number;
-  vimEnabled: boolean;
-  theme: EditorVisualTheme;
-  onCursorChange(position: { line: number; column: number }): void;
-  onVimModeChange(mode: string | null): void;
-  /** The editor shows the file's content. */
-  onReady(): void;
-}
+import type { FileEditorViewProps } from "./contract";
+import { editorBaseExtensions, editorTheme } from "./extensions.web";
+import { shouldSoftWrapFile } from "./language/detect";
+import { getLanguageForFile } from "./language/index.web";
 
 const languageCompartment = new Compartment();
 const wrappingCompartment = new Compartment();
 const themeCompartment = new Compartment();
 const vimCompartment = new Compartment();
 
-/** Markdown is prose, so its paragraphs wrap; code keeps its lines. */
-const WRAPPED_EXTENSIONS = new Set(["md", "markdown"]);
-
 function wrappingForFile(filename: string) {
-  const extension = filename.split(".").pop()?.toLowerCase() ?? "";
-  return WRAPPED_EXTENSIONS.has(extension) ? EditorView.lineWrapping : [];
+  return shouldSoftWrapFile(filename) ? EditorView.lineWrapping : [];
 }
 
 export function FileEditorView({
@@ -48,7 +31,6 @@ export function FileEditorView({
   const [find] = useState(() => new FileFindModel());
   const hostRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<EditorView | null>(null);
-  const highlightEngine = useHighlightEngine();
   const snapshot = useSyncExternalStore(model.subscribe, model.getSnapshot, model.getSnapshot);
   const initial = useRef({
     filename,
@@ -56,7 +38,6 @@ export function FileEditorView({
     theme,
     vimEnabled,
     content: snapshot.content,
-    highlightEngine,
     onReady,
   });
   const onCursorChangeRef = useRef(onCursorChange);
@@ -73,11 +54,9 @@ export function FileEditorView({
           vimCompartment.of(values.vimEnabled ? vim() : []),
           find.extension,
           ...editorBaseExtensions(() => void values.model.save()),
-          languageCompartment.of(
-            values.highlightEngine?.getLanguageForFile(values.filename)?.extension ?? [],
-          ),
+          languageCompartment.of(getLanguageForFile(values.filename)?.extension ?? []),
           wrappingCompartment.of(wrappingForFile(values.filename)),
-          themeCompartment.of(editorTheme(values.theme, values.highlightEngine)),
+          themeCompartment.of(editorTheme(values.theme)),
           EditorView.updateListener.of((update) => {
             if (
               update.docChanged &&
@@ -133,19 +112,17 @@ export function FileEditorView({
   useEffect(() => {
     viewRef.current?.dispatch({
       effects: [
-        languageCompartment.reconfigure(
-          highlightEngine?.getLanguageForFile(filename)?.extension ?? [],
-        ),
+        languageCompartment.reconfigure(getLanguageForFile(filename)?.extension ?? []),
         wrappingCompartment.reconfigure(wrappingForFile(filename)),
       ],
     });
-  }, [filename, highlightEngine]);
+  }, [filename]);
 
   useEffect(() => {
     viewRef.current?.dispatch({
-      effects: themeCompartment.reconfigure(editorTheme(theme, highlightEngine)),
+      effects: themeCompartment.reconfigure(editorTheme(theme)),
     });
-  }, [theme, highlightEngine]);
+  }, [theme]);
 
   useEffect(() => {
     const view = viewRef.current;

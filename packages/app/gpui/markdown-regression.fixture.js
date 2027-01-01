@@ -1,8 +1,26 @@
 /* oxlint-disable react-perf/jsx-no-new-function-as-prop, react-perf/jsx-no-new-object-as-prop -- Minimal markdown native regression scene. */
+import { QueryClientProvider } from "@tanstack/react-query";
 import React, { useCallback, useState } from "react";
 import { AppRegistry, Pressable, Text, TextInput, View } from "react-native";
 import { EnrichedMarkdownText } from "react-native-enriched-markdown";
+import { useMarkdownSource } from "../src/components/markdown/images";
+import { queryClient } from "../src/data/query-client";
 import { MAGENTA_RING_PNG_DATA_URI, RED_PNG_DATA_URI } from "./markdown-image-fixtures";
+
+const SELECTION_MARKDOWN = `## Selection heading
+
+Alpha paragraph with a few words in it.
+
+- Item one
+- Item two
+
+\`\`\`ts
+const answer = 42;
+\`\`\`
+
+| Name | Role |
+| --- | --- |
+| Ada | Maths |`;
 
 const BASE_MARKDOWN = `# Phase 1 Heading
 
@@ -175,6 +193,11 @@ function ImageCase({ id, markdown, onImagePress, width = 320 }) {
   );
 }
 
+function ChatImage({ url, onImagePress }) {
+  const { markdown } = useMarkdownSource(`![Http alt](${url})`, {});
+  return <ImageCase id="image-http" markdown={markdown} onImagePress={onImagePress} />;
+}
+
 // The test types "<http image url> <file image url>" here once its server and temp file exist.
 function MarkdownImages() {
   const [sources, setSources] = useState("");
@@ -197,7 +220,11 @@ function MarkdownImages() {
       </Text>
       <ImageCase id="image-data" markdown={`![Data alt](${RED_PNG_DATA_URI})`} />
       {fileUrl ? <ImageCase id="image-file" markdown={`![File alt](${fileUrl})`} /> : null}
-      {httpUrl ? <ImageCase id="image-http" markdown={`![Http alt](${httpUrl})`} /> : null}
+      {httpUrl ? (
+        <QueryClientProvider client={queryClient}>
+          <ChatImage url={httpUrl} onImagePress={handleImagePress} />
+        </QueryClientProvider>
+      ) : null}
       <ImageCase
         id="image-unreachable"
         markdown="![Unreachable alt](http://127.0.0.1:1/none.png)"
@@ -229,6 +256,7 @@ function MarkdownRegression() {
   const [taskEvent, setTaskEvent] = useState("none");
   const [codeEvent, setCodeEvent] = useState("none");
   const [layoutText, setLayoutText] = useState("{}");
+  const [selectionLink, setSelectionLink] = useState("none");
 
   const handleLinkPress = useCallback((event) => {
     setPressedLink(event?.url ?? "missing");
@@ -460,6 +488,32 @@ function MarkdownRegression() {
         </View>
       </View>
       <MarkdownImages />
+      <View style={{ width: 320, gap: 6, backgroundColor: "#ffffff" }}>
+        <EnrichedMarkdownText
+          testID="selection-md"
+          flavor="github"
+          markdown={SELECTION_MARKDOWN}
+          markdownStyle={MARKDOWN_STYLE}
+          allowTrailingMargin={false}
+        />
+        <EnrichedMarkdownText
+          testID="selection-link-md"
+          flavor="github"
+          markdown="[Selection link](https://example.com/selection)"
+          markdownStyle={MARKDOWN_STYLE}
+          onLinkPress={(event) => setSelectionLink(event?.url ?? "missing")}
+          selectionColor="#ff00ff"
+          allowTrailingMargin={false}
+          style={{ alignSelf: "flex-start" }}
+        />
+        <Text testID="selection-link-event" style={{ fontSize: 11 }}>
+          {selectionLink}
+        </Text>
+        <Text testID="selection-outside" style={{ fontSize: 13 }}>
+          Outside text
+        </Text>
+        <TextInput testID="selection-composer" style={{ fontSize: 13, borderWidth: 1 }} />
+      </View>
     </View>
   );
 }

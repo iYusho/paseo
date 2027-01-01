@@ -6,7 +6,12 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { connectGpuiDriver, type GpuiDriver } from "./driver-client";
+import {
+  connectGpuiDriver,
+  scanPixels,
+  type GpuiDriver,
+  type PixelPredicate,
+} from "./driver-client";
 import { MAGENTA_RING_PNG_DATA_URI, RED_PNG_DATA_URI } from "./markdown-image-fixtures";
 
 const endpoint = process.env.PASEO_GPUI_TEST_URL;
@@ -28,28 +33,8 @@ async function nodeWithId(testID: string) {
   return driver.nodeWithId(testID, true);
 }
 
-async function captureRaw(tag: number) {
-  let png: string | undefined;
-  await expect
-    .poll(
-      async () => {
-        try {
-          const res = await driver.request<{ png: string }>("screenshot", { tag });
-          png = res.png;
-          return true;
-        } catch {
-          return false;
-        }
-      },
-      { timeout: 10_000, interval: 100 },
-    )
-    .toBe(true);
-  const bytes = Buffer.from(png!, "base64");
-  const { data, info } = await sharp(bytes)
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  return { bytes, data, width: info.width, height: info.height, channels: info.channels };
+function captureRaw(tag: number) {
+  return driver.captureElement(tag);
 }
 
 function diffPixelCount(
@@ -81,30 +66,6 @@ interface Rgb {
   r: number;
   g: number;
   b: number;
-}
-type PixelPredicate = (r: number, g: number, b: number, x: number, y: number) => boolean;
-
-/** Walks the frame once and reports how many pixels match and the box around them. */
-function scanPixels(img: Raw, pred: PixelPredicate) {
-  let count = 0;
-  let minX = img.width;
-  let minY = img.height;
-  let maxX = -1;
-  let maxY = -1;
-  for (let y = 0; y < img.height; y++) {
-    for (let x = 0; x < img.width; x++) {
-      const i = (y * img.width + x) * img.channels;
-      if (!pred(img.data[i]!, img.data[i + 1]!, img.data[i + 2]!, x, y)) continue;
-      count++;
-      minX = Math.min(minX, x);
-      minY = Math.min(minY, y);
-      maxX = Math.max(maxX, x);
-      maxY = Math.max(maxY, y);
-    }
-  }
-  const bounds =
-    count === 0 ? null : { width: maxX - minX + 1, height: maxY - minY + 1, minX, maxX };
-  return { count, bounds };
 }
 
 function countMatchingPixels(img: Raw, pred: PixelPredicate) {
@@ -364,12 +325,14 @@ test.skipIf(!endpoint || !markdownFixture)(
       await expectContainedWideImage("image-data", isRed);
 
       const sources = await nodeWithId("image-sources");
-      await driver.replaceText(
-        sources.tag,
-        `http://127.0.0.1:${(imageServer.address() as AddressInfo).port}/blue.png ${pathToFileURL(filePath).href}`,
-      );
+      const httpUrl = `http://127.0.0.1:${(imageServer.address() as AddressInfo).port}/blue.png`;
+      await driver.replaceText(sources.tag, `${httpUrl} ${pathToFileURL(filePath).href}`);
       await expectContainedWideImage("image-file", isGreen);
       await expectContainedWideImage("image-http", isBlue);
+      await driver.click((await nodeWithId("image-http")).tag);
+      await expect
+        .poll(async () => (await nodeWithId("image-event")).text)
+        .toBe(`Http alt:${httpUrl}`);
 
       // An unreachable URL and a relative path both end on the alt text and never paint a
       // picture. The unreachable load fails on its own schedule, so wait for its fallback.
@@ -423,4 +386,135 @@ test.skipIf(!endpoint || !markdownFixture)(
     }
   },
   60_000,
+);
+
+test.skipIf(!endpoint || !markdownFixture)(
+  "markdown text can be dragged, double and triple clicked, copied and cleared, and links still press",
+  async () => {
+    const directory = path.resolve(
+      import.meta.dirname,
+      "../../../.artifacts/gpui/markdown-selection",
+    );
+    mkdirSync(directory, { recursive: true });
+
+    const view = await nodeWithId("selection-md");
+    // `query` reports the frame in window coordinates; the tree's frames are relative to the parent.
+    const [match] = await driver.query("testID", "selection-md");
+    const { x: left, y: top, height } = match!.frame;
+    const at = (dx: number, dy: number) => ({ x: left + dx, y: top + dy });
+    const copy = async () => {
+      await driver.request("setClipboardText", { text: "" });
+      await driver.pressKey("secondary-c");
+      // An emptied clipboard reads back as null on X11.
+      await expect.poll(driver.clipboardText).toBeTruthy();
+      return driver.clipboardText();
+    };
+    const releaseAt = async (point: { x: number; y: number }) => driver.request("mouseUp", point);
+    const clickAt = async (point: { x: number; y: number }, clickCount: number) => {
+      await driver.request("mouseDown", { ...point, clickCount });
+      await releaseAt(point);
+    };
+    // Pixels that differ from a capture taken with nothing selected, so the checks
+    // hold whatever color the highlight is.
+    const changedSince = async (from: Raw, tag: number) =>
+      diffPixelCount(from, await captureRaw(tag));
+
+    const before = await captureRaw(view.tag);
+    writeFileSync(path.join(directory, "01-before.png"), before.bytes);
+
+    // Start from a focused text input, as a chat composer is: the press must take focus from it,
+    // or Copy and Select All stay with the input.
+    await driver.click((await nodeWithId("selection-composer")).tag);
+
+    // Drag from the start of the heading to below the table's first column, outside the text.
+    // The highlight follows the very first move, while the button is still held.
+    await driver.request("mouseDown", at(2, 6));
+    await driver.request("mouseMove", at(8, height + 40));
+    await expect.poll(() => changedSince(before, view.tag)).toBeGreaterThan(2000);
+    await releaseAt(at(8, height + 40));
+
+    const after = await captureRaw(view.tag);
+    writeFileSync(path.join(directory, "02-after-drag.png"), after.bytes);
+    expect(diffPixelCount(before, after)).toBeGreaterThan(2000);
+
+    expect(await copy()).toBe(
+      [
+        "Selection heading",
+        "Alpha paragraph with a few words in it.",
+        "Item one",
+        "Item two",
+        "const answer = 42;",
+        "Name\tRole",
+        "Ada\tMaths",
+      ].join("\n"),
+    );
+
+    // A right click keeps the selection and offers to copy it.
+    const [copyItem, selectAllItem] = await driver.openContextMenu(at(14, 6));
+    expect([copyItem, selectAllItem]).toMatchObject([
+      { label: "Copy", enabled: true },
+      { label: "Select All", enabled: true },
+    ]);
+    await driver.request("setClipboardText", { text: "" });
+    await driver.chooseMenuItem(copyItem!.id);
+    await expect.poll(driver.clipboardText).toContain("Ada\tMaths");
+
+    // A drag that starts on a link selects its text and does not follow it.
+    const linkView = await nodeWithId("selection-link-md");
+    const [linkMatch] = await driver.query("testID", "selection-link-md");
+    const linkFrame = linkMatch!.frame;
+    const onLink = { x: linkFrame.x + 2, y: linkFrame.y + linkFrame.height / 2 };
+    const pastLink = { x: linkFrame.x + linkFrame.width + 60, y: onLink.y };
+    const linkBefore = await captureRaw(linkView.tag);
+    await driver.request("mouseDown", onLink);
+    await driver.request("mouseMove", pastLink);
+    await releaseAt(pastLink);
+    expect(await copy()).toBe("Selection link");
+    expect((await nodeWithId("selection-link-event")).text).toBe("none");
+    // This view asks for a magenta highlight.
+    expect(
+      countMatchingPixels(
+        await captureRaw(linkView.tag),
+        (r, g, b) => r > 230 && g < 30 && b > 230,
+      ),
+    ).toBeGreaterThan(200);
+
+    // Pressing a link without dragging clears the selection and follows the link.
+    await driver.click(linkView.tag);
+    await expect
+      .poll(async () => (await nodeWithId("selection-link-event")).text)
+      .toBe("https://example.com/selection");
+    await expect.poll(() => changedSince(linkBefore, linkView.tag)).toBeLessThan(50);
+    const cleared = await captureRaw(view.tag);
+    writeFileSync(path.join(directory, "03-after-clearing.png"), cleared.bytes);
+    expect(diffPixelCount(before, cleared)).toBeLessThan(50);
+
+    // A double click takes a word, a triple click the block.
+    await clickAt(at(14, 6), 2);
+    expect(await copy()).toBe("Selection");
+    const word = await captureRaw(view.tag);
+    writeFileSync(path.join(directory, "04-double-click.png"), word.bytes);
+    expect(diffPixelCount(before, word)).toBeGreaterThan(100);
+    await clickAt(at(14, 6), 3);
+    expect(await copy()).toBe("Selection heading");
+
+    // A press that does not drag clears it, and Select All takes the lot.
+    await clickAt(at(14, 6), 1);
+    expect(await changedSince(before, view.tag)).toBeLessThan(50);
+    await driver.pressKey("secondary-a");
+    await expect.poll(() => changedSince(before, view.tag)).toBeGreaterThan(2000);
+    expect(await copy()).toContain("Ada\tMaths");
+    writeFileSync(path.join(directory, "05-select-all.png"), (await captureRaw(view.tag)).bytes);
+
+    // With nothing selected the menu cannot copy, and its Select All takes the lot.
+    await clickAt(at(14, 6), 1);
+    const [emptyCopy, emptySelectAll] = await driver.openContextMenu(at(14, 6));
+    expect(emptyCopy).toMatchObject({ label: "Copy", enabled: false });
+    await driver.chooseMenuItem(emptySelectAll!.id);
+    await expect.poll(() => changedSince(before, view.tag)).toBeGreaterThan(2000);
+
+    // Pressing outside the view clears it.
+    await driver.click((await nodeWithId("selection-outside")).tag);
+    await expect.poll(() => changedSince(before, view.tag)).toBeLessThan(50);
+  },
 );

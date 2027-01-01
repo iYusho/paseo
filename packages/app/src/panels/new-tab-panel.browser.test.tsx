@@ -4,9 +4,10 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { userEvent } from "vitest/browser";
+import { useOverlayRegistration } from "@/keyboard";
 import { CoreRegistriesProvider } from "@/core-actions/testing";
 import { i18n } from "@/i18n/i18next";
-import { defaultHostAppearance } from "@/hosts/appearance";
 import { PaneFocusProvider, PaneProvider } from "@/panels/pane-context";
 import { ensurePanelsRegistered } from "@/panels/register-panels";
 import { pluginExecutionApprovals } from "@/plugins/execution-approval";
@@ -15,17 +16,20 @@ import {
   getHostRuntimeStore,
   HostRuntimeStore,
   HostRuntimeStoreProvider,
-  type HostRuntimeControllerDeps,
-  type HostRuntimeStorage,
 } from "@/runtime/host-runtime";
 import { useKeyboardShortcutsStore } from "@/stores/keyboard-shortcuts-store";
 import { useSessionStore } from "@/stores/session-store";
 import { NewTabLauncherProvider } from "@/workspace-tabs/launcher";
 import { workspaceRef } from "@/workspace/ref";
 import { newTabPanelRegistration } from "./new-tab-panel";
+import { testPane } from "@/test/pane";
+import { connectHostRuntime, createConnectedHostClient } from "@/test/connected-host";
+import { catalogFixture } from "@/plugins/catalog-fixture";
+
+const routerPushSpy = vi.hoisted(() => vi.fn());
 
 vi.mock("expo-router", () => ({
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ push: routerPushSpy }),
 }));
 
 ensurePanelsRegistered();
@@ -34,56 +38,6 @@ const SERVER_ID = "new-tab-spacing-server";
 const WORKSPACE_ID = "new-tab-spacing-workspace";
 const TAB_ID = "tab-new";
 const noop = () => undefined;
-
-function createMemoryHostRuntimeStorage(): HostRuntimeStorage {
-  const data = new Map<string, string>();
-  return {
-    getItem: async (key) => data.get(key) ?? null,
-    setItem: async (key, value) => {
-      data.set(key, value);
-    },
-    removeItem: async (key) => {
-      data.delete(key);
-    },
-  };
-}
-
-function createConnectedRuntimeStore(daemonClient: DaemonClient): HostRuntimeStore {
-  const deps: HostRuntimeControllerDeps = {
-    getClientId: async () => "new-tab-panel-browser-test",
-    createClient: () => daemonClient,
-    connectToDaemon: async () => ({
-      client: daemonClient,
-      serverId: SERVER_ID,
-      hostname: "Local",
-    }),
-    mountClientHandlers: () => noop,
-  };
-  const runtimeStore = new HostRuntimeStore({
-    storage: createMemoryHostRuntimeStorage(),
-    deps,
-  });
-  runtimeStore.syncHosts([
-    {
-      serverId: SERVER_ID,
-      label: "Local",
-      appearance: defaultHostAppearance(),
-      lifecycle: {},
-      connections: [
-        {
-          id: "conn-direct",
-          type: "directTcp",
-          endpoint: "127.0.0.1:6768",
-          useTls: false,
-        },
-      ],
-      preferredConnectionId: "conn-direct",
-      createdAt: "2026-11-01T00:00:00.000Z",
-      updatedAt: "2026-11-01T00:00:00.000Z",
-    },
-  ]);
-  return runtimeStore;
-}
 
 function makeArchivedEntry(id: string, minutesAgo: number) {
   const archivedAt = new Date(Date.now() - minutesAgo * 60_000).toISOString();
@@ -98,91 +52,12 @@ function makeArchivedEntry(id: string, minutesAgo: number) {
   };
 }
 
-const createdClients: DaemonClient[] = [];
-
-function createFakeClient(fetchAgentHistory?: () => Promise<unknown>): DaemonClient {
-  const client = new DaemonClient({
-    url: "ws://127.0.0.1:1/new-tab-panel",
-    clientId: "new-tab-panel-browser-test",
-    reconnect: { enabled: false },
+function createFakeClient(fetchAgentHistory?: DaemonClient["fetchAgentHistory"]): DaemonClient {
+  return createConnectedHostClient({
+    serverId: SERVER_ID,
+    features: { workspaceArchiveList: true, archivedAgentsFilter: true },
+    answers: fetchAgentHistory ? { fetchAgentHistory } : {},
   });
-  Object.assign(client, {
-    observeEvents: () => ({
-      subscriptionId: "events-new-tab",
-      ready: Promise.resolve({ subscriptionId: "events-new-tab" }),
-      subscribe: () => () => undefined,
-      release: async () => undefined,
-    }),
-    connect: async () => undefined,
-    close: async () => undefined,
-    setReconnectEnabled: () => undefined,
-    measureLatency: async () => 5,
-    ping: async () => ({ rttMs: 5 }),
-    getConnectionState: () => ({ status: "connected" as const }),
-    subscribeConnectionStatus: (listener: (state: { status: "connected" }) => void) => {
-      listener({ status: "connected" });
-      return () => undefined;
-    },
-    getLastServerInfoMessage: () => ({
-      status: "server_info" as const,
-      serverId: SERVER_ID,
-      hostname: "Local",
-      version: "0.21.0",
-      features: { workspaceArchiveList: true, archivedAgentsFilter: true },
-    }),
-    listProjects: async () => ({
-      requestId: "projects",
-      projects: [],
-      sync: { generation: "g", headSeq: 1, mode: "snapshot" as const, removals: [] },
-    }),
-    fetchWorkspaces: async () => ({
-      requestId: "workspaces",
-      entries: [],
-      emptyProjects: [],
-      pageInfo: { hasMore: false, nextCursor: null, prevCursor: null },
-      sync: { generation: "g", headSeq: 1, mode: "snapshot" as const, removals: [] },
-    }),
-    observeWorkspaces: () => ({
-      subscriptionId: "workspaces-new-tab",
-      ready: Promise.resolve({
-        subscriptionId: "workspaces-new-tab",
-        entries: [],
-        emptyProjects: [],
-        pageInfo: { hasMore: false, nextCursor: null, prevCursor: null },
-        sync: { generation: "g", headSeq: 1, mode: "snapshot" as const, removals: [] },
-      }),
-      subscribe: () => () => undefined,
-      release: async () => undefined,
-    }),
-    fetchAgents: async () => ({
-      requestId: "agents",
-      entries: [],
-      pageInfo: { hasMore: false, nextCursor: null, prevCursor: null },
-      totalCount: 0,
-      hasMore: false,
-      oldestCursor: null,
-      newestCursor: null,
-      sync: { generation: "g", headSeq: 1, mode: "snapshot" as const, removals: [] },
-    }),
-    observeAgents: () => ({
-      subscriptionId: "agents-new-tab",
-      ready: Promise.resolve({
-        subscriptionId: "agents-new-tab",
-        entries: [],
-        pageInfo: { hasMore: false, nextCursor: null, prevCursor: null },
-        totalCount: 0,
-        hasMore: false,
-        oldestCursor: null,
-        newestCursor: null,
-        sync: { generation: "g", headSeq: 1, mode: "snapshot" as const, removals: [] },
-      }),
-      subscribe: () => () => undefined,
-      release: async () => undefined,
-    }),
-    ...(fetchAgentHistory ? { fetchAgentHistory } : {}),
-  });
-  createdClients.push(client);
-  return client;
 }
 
 const fakeDaemon = createFakeClient();
@@ -196,27 +71,49 @@ const PANE_FOCUS_VALUE = {
   focusPane: noop,
 };
 
-const PANE_VALUE = {
-  host: "main" as const,
+const PANE = testPane({
   workspace: workspaceRef(SERVER_ID, WORKSPACE_ID),
   tabId: TAB_ID,
-  target: { kind: "new_tab" as const },
-  openTab: noop,
-  openPreferredTarget: noop,
-  closeCurrentTab: noop,
-  retargetCurrentTab: noop,
-  setCurrentTabState: noop,
-  openFileInWorkspace: noop,
-  openImportSheet: noop,
-};
+  target: { kind: "new_tab" },
+});
 
 const LAUNCHER_VALUE = {
   showChanges: true,
   showPullRequest: false,
   showBrowser: true,
-  terminalDisabled: false,
   launch: noop,
 };
+
+function NewTabKeyboardHarness({
+  queryClient,
+  onFocusPane,
+  onLaunch,
+}: {
+  queryClient: QueryClient;
+  onFocusPane: () => void;
+  onLaunch: (request: unknown, intent: unknown) => void;
+}) {
+  const paneFocusValue = React.useMemo(
+    () => ({ ...PANE_FOCUS_VALUE, focusPane: onFocusPane }),
+    [onFocusPane],
+  );
+  const launcherValue = React.useMemo(() => ({ ...LAUNCHER_VALUE, launch: onLaunch }), [onLaunch]);
+  return (
+    <QueryClientProvider client={queryClient}>
+      <I18nextProvider i18n={i18n}>
+        <CoreRegistriesProvider>
+          <PaneFocusProvider value={paneFocusValue}>
+            <PaneProvider {...PANE}>
+              <NewTabLauncherProvider value={launcherValue}>
+                <NewTabPanel />
+              </NewTabLauncherProvider>
+            </PaneProvider>
+          </PaneFocusProvider>
+        </CoreRegistriesProvider>
+      </I18nextProvider>
+    </QueryClientProvider>
+  );
+}
 
 describe("NewTabPanel spacing and plugin panel grouping", () => {
   let root: Root;
@@ -224,6 +121,7 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
   const createdRuntimeStores: HostRuntimeStore[] = [];
 
   beforeEach(() => {
+    routerPushSpy.mockClear();
     vi.stubGlobal("React", React);
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
     host = document.createElement("div");
@@ -237,7 +135,7 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
     pluginRegistry.installCatalog(
       SERVER_ID,
       [
-        {
+        catalogFixture({
           id: "launcher-plugin",
           requirements: { paseo: ">=0.8.0" },
           clientBundle: `(function() {
@@ -252,7 +150,7 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
               return function() {};
             }};
           })`,
-        },
+        }),
       ],
       { client: fakeDaemon, audio: { play: async () => 0 } },
     );
@@ -268,7 +166,6 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
       store.syncHosts([]);
     }
     void getHostRuntimeStore();
-    createdClients.length = 0;
     useKeyboardShortcutsStore.setState({ commandCenterOpen: false });
     vi.unstubAllGlobals();
   });
@@ -282,7 +179,7 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
           <I18nextProvider i18n={i18n}>
             <CoreRegistriesProvider>
               <PaneFocusProvider value={PANE_FOCUS_VALUE}>
-                <PaneProvider value={PANE_VALUE}>
+                <PaneProvider {...PANE}>
                   <NewTabLauncherProvider value={LAUNCHER_VALUE}>
                     <NewTabPanel />
                   </NewTabLauncherProvider>
@@ -333,23 +230,40 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
   function PaneProviders({ children }: { children: React.ReactNode }) {
     return (
       <PaneFocusProvider value={PANE_FOCUS_VALUE}>
-        <PaneProvider value={PANE_VALUE}>
+        <PaneProvider {...PANE}>
           <NewTabLauncherProvider value={LAUNCHER_VALUE}>{children}</NewTabLauncherProvider>
         </PaneProvider>
       </PaneFocusProvider>
     );
   }
 
-  async function renderPanel(queryClient: QueryClient, daemonClient = fakeDaemon) {
-    renderIteration += 1;
-    const runtimeStore = createConnectedRuntimeStore(daemonClient);
-    createdRuntimeStores.push(runtimeStore);
-    useSessionStore.getState().updateSessionServerInfo(SERVER_ID, {
-      serverId: SERVER_ID,
-      hostname: "Local",
-      version: "0.21.0",
-      features: { workspaceArchiveList: true, archivedAgentsFilter: true },
+  function PassiveHoverOverlay({ active, onEscape }: { active: boolean; onEscape: () => void }) {
+    useOverlayRegistration({
+      name: "test.hover-card",
+      keys: ["Escape"],
+      active,
+      layer: 1000,
+      manageFocus: false,
+      onKeyDown: (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          onEscape();
+          return true;
+        }
+        return false;
+      },
     });
+    return null;
+  }
+
+  async function renderPanel(
+    queryClient: QueryClient,
+    daemonClient = fakeDaemon,
+    extra: React.ReactNode = null,
+  ) {
+    renderIteration += 1;
+    const runtimeStore = await connectHostRuntime({ serverId: SERVER_ID, client: daemonClient });
+    createdRuntimeStores.push(runtimeStore);
 
     act(() => {
       root.render(
@@ -358,6 +272,7 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
             <I18nextProvider i18n={i18n}>
               <CoreRegistriesProvider>
                 <PaneProviders>
+                  {extra}
                   <NewTabPanel />
                 </PaneProviders>
               </CoreRegistriesProvider>
@@ -480,5 +395,133 @@ describe("NewTabPanel spacing and plugin panel grouping", () => {
     expect(document.activeElement).toBe(
       host.querySelector('[data-testid="workspace-new-tab-archived-many-0"]'),
     );
+  });
+
+  it("auto-selects item 0, supports Arrow/Home/End/Enter, coordinates hover without fighting, and respects non-row focus", async () => {
+    const onLaunch = vi.fn();
+    const focusPane = vi.fn();
+    const queryClient = new QueryClient();
+
+    act(() => {
+      root.render(
+        <NewTabKeyboardHarness
+          queryClient={queryClient}
+          onFocusPane={focusPane}
+          onLaunch={onLaunch}
+        />,
+      );
+    });
+
+    const allRows = Array.from(
+      host.querySelectorAll('[data-new-tab-launcher-row="true"]'),
+    ) as HTMLElement[];
+    expect(allRows.length).toBeGreaterThanOrEqual(4);
+    const firstRow = allRows[0]!;
+    const secondRow = allRows[1]!;
+    const thirdRow = allRows[2]!;
+    const lastRow = allRows[allRows.length - 1]!;
+
+    // Auto-selects and focuses item 0 on mount.
+    await expect.poll(() => document.activeElement).toBe(firstRow);
+
+    // ArrowUp wraps to the last row; ArrowDown wraps back to the first row.
+    await userEvent.keyboard("{ArrowUp}");
+    expect(document.activeElement).toBe(lastRow);
+    await userEvent.keyboard("{ArrowDown}");
+    expect(document.activeElement).toBe(firstRow);
+
+    // End jumps to last row; Home jumps back to first row.
+    await userEvent.keyboard("{End}");
+    expect(document.activeElement).toBe(lastRow);
+    await userEvent.keyboard("{Home}");
+    expect(document.activeElement).toBe(firstRow);
+
+    // Pointer hover moves active selection, and ArrowDown continues from the hovered row.
+    const secondRect = secondRow.getBoundingClientRect();
+    act(() => {
+      secondRow.dispatchEvent(
+        new PointerEvent("pointermove", {
+          bubbles: true,
+          pointerType: "mouse",
+          clientX: secondRect.left + 10,
+          clientY: secondRect.top + 10,
+        }),
+      );
+    });
+    await expect.poll(() => document.activeElement).toBe(secondRow);
+    await userEvent.keyboard("{ArrowDown}");
+    expect(document.activeElement).toBe(thirdRow);
+
+    // Enter launches the active third row ("Diff") exactly once with replace intent.
+    await userEvent.keyboard("{Enter}");
+    expect(onLaunch).toHaveBeenCalledTimes(1);
+    expect(onLaunch.mock.calls[0]?.[0]).toMatchObject({
+      kind: "target",
+      target: { kind: "working_diff" },
+    });
+    expect(onLaunch.mock.calls[0]?.[1]).toEqual({ kind: "replace", tabId: TAB_ID });
+
+    // Focusing an accessory button lets Enter activate Edit Profiles instead of launching a row.
+    const editProfiles = host.querySelector(
+      '[data-testid="workspace-new-tab-edit-terminal-profiles"]',
+    ) as HTMLElement | null;
+    expect(editProfiles).not.toBeNull();
+    routerPushSpy.mockClear();
+    act(() => {
+      editProfiles!.focus();
+    });
+    await userEvent.keyboard("{Enter}");
+    expect(onLaunch).toHaveBeenCalledTimes(1);
+    expect(routerPushSpy).toHaveBeenCalledTimes(1);
+    expect(routerPushSpy).toHaveBeenCalledWith(expect.stringContaining("/settings/hosts/"));
+
+    // Clicking empty panel background calls focusPane and restores focus to row 0.
+    focusPane.mockClear();
+    const panel = host.querySelector('[data-testid="workspace-new-tab-panel"]') as HTMLElement;
+    act(() => {
+      panel.dispatchEvent(
+        new PointerEvent("pointerdown", {
+          bubbles: true,
+          pointerType: "mouse",
+          clientX: 4,
+          clientY: 4,
+        }),
+      );
+    });
+    expect(focusPane).toHaveBeenCalledTimes(1);
+    await expect.poll(() => document.activeElement).toBe(firstRow);
+  });
+
+  it("navigates with arrows while a passive HoverCard overlay is open and still lets Escape dismiss the HoverCard", async () => {
+    const onEscape = vi.fn();
+    const emptyClient = createFakeClient(
+      vi.fn().mockResolvedValue({
+        entries: [],
+        pageInfo: { hasMore: false, nextCursor: null },
+      }),
+    );
+
+    await renderPanel(
+      new QueryClient(),
+      emptyClient,
+      <PassiveHoverOverlay active onEscape={onEscape} />,
+    );
+
+    const firstRow = host.querySelector('[data-testid="workspace-new-tab-agent"]') as HTMLElement;
+    const secondRow = host.querySelector(
+      '[data-testid="workspace-new-tab-terminal"]',
+    ) as HTMLElement;
+    const thirdRow = host.querySelector('[data-testid="workspace-new-tab-diff"]') as HTMLElement;
+
+    await expect.poll(() => document.activeElement).toBe(firstRow);
+    await userEvent.keyboard("{ArrowDown}");
+    expect(document.activeElement).toBe(secondRow);
+    await userEvent.keyboard("{ArrowDown}");
+    expect(document.activeElement).toBe(thirdRow);
+    await userEvent.keyboard("{ArrowUp}");
+    expect(document.activeElement).toBe(secondRow);
+
+    await userEvent.keyboard("{Escape}");
+    expect(onEscape).toHaveBeenCalledTimes(1);
   });
 });
