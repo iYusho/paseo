@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Configure git
         run: |
@@ -60,7 +60,7 @@ jobs:
       - name: Open or update conflict issue
         if: steps.merge.outputs.state == 'conflict'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           title="Fork sync conflict — upstream/main did not merge cleanly"
           body=$(printf 'The daily fork sync hit a merge conflict.\n\nConflicting files:\n```\n%s\n```\n\nResolve locally:\n```\ngit fetch upstream --no-tags main\ngit merge upstream/main\n# fix, then\ngit push origin main\n```\n' "$(cat /tmp/conflicts.txt)")
@@ -75,7 +75,7 @@ jobs:
       - name: Cut a stable release when upstream shipped a new version
         if: steps.merge.outputs.state == 'merged' || steps.merge.outputs.state == 'uptodate'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           version=$(node -p "require('./package.json').version")
