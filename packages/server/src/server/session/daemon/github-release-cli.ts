@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream, createWriteStream } from "node:fs";
-import { access, mkdir, readdir, readFile, rename, rm } from "node:fs/promises";
+import { access, mkdir, readdir, readFile, rename } from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -67,8 +67,10 @@ async function pathExists(targetPath: string): Promise<boolean> {
 }
 
 async function hasDesktopLayout(rootDir: string): Promise<boolean> {
+  // Check a file inside app.asar rather than app.asar itself because Electron's
+  // ASAR-patched fs rejects access() on an archive root path with ENOENT.
   const [hasAsar, hasCli, hasBinary, hasWrapperBinary] = await Promise.all([
-    pathExists(path.join(rootDir, "resources", "app.asar")),
+    pathExists(path.join(rootDir, "resources", "app.asar", "package.json")),
     pathExists(path.join(rootDir, "resources", "bin", "paseo")),
     pathExists(path.join(rootDir, "Paseo")),
     pathExists(path.join(rootDir, "Paseo.bin")),
@@ -316,7 +318,9 @@ export class DefaultGithubReleaseTarballCli implements GithubReleaseTarballCli {
 
       return targetVersion;
     } finally {
-      await rm(workDir, { recursive: true, force: true });
+      // Use rm -rf because Electron's ASAR-patched fs.rm fails with ENOTEMPTY
+      // when deleting a directory containing an app.asar archive.
+      await execFileAsync("rm", ["-rf", workDir]);
     }
   }
 
